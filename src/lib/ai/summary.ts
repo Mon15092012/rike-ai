@@ -160,7 +160,9 @@ export function computeSummarySourceDigest(input: unknown): string {
 }
 
 function tokenize(text: string): string[] {
-  return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((token) => token.length >= 2);
+  return (text.toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu) ?? []).filter(
+    (token) => token.length >= 2,
+  );
 }
 
 function contentTokens(text: string): string[] {

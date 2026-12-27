@@ -68,7 +68,7 @@ export interface SummaryRetrievalHit {
 }
 
 export function tokenizeQuery(text: string): string[] {
-  const tokens = (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(
+  const tokens = (text.toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu) ?? []).filter(
     (token) => token.length >= 2,
   );
   const meaningful = tokens.filter((token) => !STOPWORDS.has(token));

@@ -93,6 +93,11 @@ tag.
   backend, adapter, model feasibility, model strategy, and UX/accessibility.
   The runner now includes them, plus the new acceptance suite.
 - No product source behaviour change was needed for the acceptance cases.
+- A later verification check found a real summary retrieval gap: Bengali query
+  tokens split at vowel signs because combining marks were not in the token
+  pattern. The pattern now includes combining marks, and
+  `tests/summary-retrieval.test.mjs` has a Bengali regression test. The tag was
+  moved to include this fix.
 
 Remaining gaps that are not fixed in this step are listed in section 8.
 
@@ -100,9 +105,10 @@ Remaining gaps that are not fixed in this step are listed in section 8.
 
 Tag: `v0.1.0-phase1` (local annotated Git tag).
 
-The tag points at the commit created at the end of this step. The folder was
-not a Git repository before this step, so this is the first commit baseline.
-No remote, push, or deploy is used. Reproduce the tree with:
+The tag points at the latest handoff commit. The folder was not a Git
+repository before this step, so this is the first commit baseline. The tag was
+later moved to include the Bengali summary tokenization fix. No remote, push,
+or deploy is used. Reproduce the tree with:
 
 ```bash
 git show v0.1.0-phase1 --stat
@@ -141,7 +147,7 @@ each run. No result is predicted.
 | Command | Outcome |
 | --- | --- |
 | `npm run test:phase1-acceptance` | Exit 0. 9 tests, 9 pass, 0 fail. Duration 3165.7957 ms. |
-| `npm run test:phase1` | Exit 0. `Phase 1 tests passed.` 137 Node tests across 21 suites and 40 Python tests across 7 modules, all pass. |
+| `npm run test:phase1` | Exit 0. `Phase 1 tests passed.` 138 Node tests across 21 suites and 40 Python tests across 7 modules, all pass. |
 | `npm run format:check` | Exit 0. `All matched files use Prettier code style!` |
 | `npm run lint` | Exit 0. No lint output. |
 | `npm run typecheck` | Exit 0. No type errors. |

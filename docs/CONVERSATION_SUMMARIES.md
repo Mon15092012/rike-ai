@@ -69,9 +69,10 @@ belongs to a later step.
    the current messages for its own conversation. Missing current messages
    means the summary is not returned.
 10. For stored summaries, retrieval relevance is measured by query-term
-    coverage. Terms are lower-cased letter or digit runs, with a small
-    stopword list. Zero-overlap summaries are not returned. Ties break by
-    matched term count, generated time, then id.
+    coverage. Terms are lower-cased runs of letters, digits, or combining
+    marks, with a small stopword list. Bengali vowel signs stay inside their
+    word. Zero-overlap summaries are not returned. Ties break by matched term
+    count, generated time, then id.
 11. Summaries are derived records. They are not written to
     `user_memory_records`, are not saved memory notes, and do not replace
     working memory.
@@ -134,7 +135,7 @@ command output.
 
 | Command | Outcome |
 | --- | --- |
-| `npm run test:summary` | Exit 0. 6 tests, 6 pass, 0 fail. |
+| `npm run test:summary` | Exit 0. 7 tests, 7 pass, 0 fail. |
 | `npm run test:context` | Exit 0. 11 tests, 11 pass, 0 fail. |
 | `npm run test:memory` | Exit 0. 7 tests, 7 pass, 0 fail. |
 | `npm run test:prefs` | Exit 0. 8 tests, 8 pass, 0 fail. |
@@ -150,6 +151,11 @@ The first summary test run had two failures: a tie-break expectation in the
 retrieval test and a wrapped phrase in the document check. The test expectation
 and document wording were corrected, then the full command set above ran and
 passed.
+
+A later verification run found a real gap: Bengali query tokens split at vowel
+signs because combining marks were not in the token pattern. The pattern now
+includes combining marks, and a Bengali retrieval regression test was added.
+The recorded test count above reflects the 7-test run after that fix.
 
 ## 8. Known limitations
 
@@ -223,7 +229,7 @@ See section 5.
   messages, plus scope and shape checks.
 - User-scoped and freshness-filtered summary retrieval ranked by query-term
   coverage.
-- Six tests covering the pre-stated criteria and regressions.
+- Seven tests covering the pre-stated criteria and regressions, including Bengali query tokenization.
 
 ### Tests
 

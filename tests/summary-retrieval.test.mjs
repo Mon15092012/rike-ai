@@ -422,6 +422,35 @@ test("retrieval ranks relevant fresh summaries and excludes stale or foreign one
   assert.equal(limited[0]?.summary.id, "sum-dhaka");
 });
 
+test("Bengali query tokens keep combining marks and retrieve matching summaries", async () => {
+  const messages = [
+    { id: "bn1", role: "user", content: "আমি ঢাকায় যাব। বিমানের টিকিট কিনতে হবে।" },
+    { id: "bn2", role: "assistant", content: "ঢাকার টিকিট আগে কিনে রাখা ভালো।" },
+  ];
+  assert.deepEqual(tokenizeQuery("ঢাকা টিকিট the"), ["ঢাকা", "টিকিট"]);
+  const created = await createSummary({
+    userId: "user-a",
+    conversationId: "conv-bn",
+    messages,
+    nowMs: NOW,
+    id: "sum-bn",
+  });
+  assert.equal(created.ok, true);
+  if (!created.ok) return;
+  assert.match(created.value.text, /টিকিট/);
+  assert.ok(created.value.selectedMessageIds.includes("bn1"));
+  const hits = retrieveSummaries({
+    userId: "user-a",
+    query: "ঢাকা টিকিট",
+    summaries: [created.value],
+    currentMessagesByConversation: { "conv-bn": messages },
+  });
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0]?.summary.id, "sum-bn");
+  assert.ok(hits[0]?.matchedTerms.includes("টিকিট"));
+  assert.ok((hits[0]?.score ?? 0) > 0);
+});
+
 test("summary capability stays local, has no hosted SDK, and is documented", () => {
   const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
   for (const name of Object.keys(packageJson.dependencies ?? {})) {
