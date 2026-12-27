@@ -1,0 +1,2 @@
+{"id": "fx-test-01", "source": "fixture", "lang": "en", "messages": [{"role": "user", "content": "Opposite of hot?"}, {"role": "assistant", "content": "Cold."}]}
+{"id": "fx-test-02", "source": "fixture", "lang": "mixed", "messages": [{"role": "user", "content": "Ei code ta ki kore?"}, {"role": "assistant", "content": "It explains the code."}]}

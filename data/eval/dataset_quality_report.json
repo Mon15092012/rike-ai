@@ -1,0 +1,155 @@
+{
+  "schema_version": "dataset-quality-v1",
+  "audit_policy": "review-only; source rows and evaluation split are unchanged",
+  "config": {
+    "normalization": "Unicode NFKC, casefold, collapse whitespace",
+    "language_id": "script-ratio heuristic; bn/en/mixed/other/unknown; not a language model",
+    "minimum_combined_characters": 12,
+    "maximum_combined_characters": 40000,
+    "repeated_character_run": 12,
+    "repeated_word_run": 8,
+    "symbol_ratio_review_threshold": 0.45,
+    "url_only_review": true,
+    "near_duplicate": "64-bit word-trigram SimHash; candidate if Hamming distance <= 3",
+    "near_duplicate_policy": "review only; never auto-drop",
+    "near_duplicate_bucket_review_cap": 8
+  },
+  "config_sha256": "a69b90f0bdb5d3b385ebf9b9a4d7d6c2716651f309716181adb9865d7cec5694",
+  "split_summary": {
+    "train": {
+      "rows": 58078,
+      "rows_by_source": {
+        "aya": 2469,
+        "banglaquad": 14725,
+        "bquad": 9884,
+        "dolly": 13489,
+        "gsm8k": 6718,
+        "mbpp": 418,
+        "oasst2": 4840,
+        "tydiqa": 5497,
+        "user": 38
+      },
+      "rows_by_declared_language": {
+        "bn": 27450,
+        "en": 30590,
+        "und": 38
+      },
+      "rows_by_script_signal": {
+        "bn": 27220,
+        "en": 30583,
+        "mixed": 245,
+        "other": 28,
+        "unknown": 2
+      },
+      "normalized_exact_duplicate_excess_rows": 1,
+      "quality_review_flags": {
+        "repeated_character": 253,
+        "repeated_word": 8,
+        "symbol_heavy": 4
+      },
+      "total_characters": 61130006,
+      "empty_or_whitespace_messages": 0
+    },
+    "validation": {
+      "rows": 6454,
+      "rows_by_source": {
+        "aya": 285,
+        "banglaquad": 1627,
+        "bquad": 1128,
+        "dolly": 1506,
+        "gsm8k": 755,
+        "mbpp": 46,
+        "oasst2": 517,
+        "tydiqa": 588,
+        "user": 2
+      },
+      "rows_by_declared_language": {
+        "bn": 3048,
+        "en": 3404,
+        "und": 2
+      },
+      "rows_by_script_signal": {
+        "bn": 3027,
+        "en": 3406,
+        "mixed": 21
+      },
+      "normalized_exact_duplicate_excess_rows": 0,
+      "quality_review_flags": {
+        "repeated_character": 33
+      },
+      "total_characters": 6767249,
+      "empty_or_whitespace_messages": 0
+    },
+    "test": {
+      "rows": 6190,
+      "rows_by_source": {
+        "aya": 117,
+        "banglaquad": 2952,
+        "bquad": 515,
+        "gsm8k": 1319,
+        "mbpp": 500,
+        "oasst2": 234,
+        "tydiqa": 553
+      },
+      "rows_by_declared_language": {
+        "bn": 3611,
+        "en": 2579
+      },
+      "rows_by_script_signal": {
+        "bn": 3601,
+        "en": 2580,
+        "mixed": 9
+      },
+      "normalized_exact_duplicate_excess_rows": 1,
+      "quality_review_flags": {
+        "repeated_character": 115,
+        "repeated_word": 1
+      },
+      "total_characters": 5955200,
+      "empty_or_whitespace_messages": 0
+    }
+  },
+  "cross_split_exact_duplicate_rows": {
+    "train_validation": 1,
+    "train_test": 56,
+    "validation_test": 7
+  },
+  "cross_split_near_duplicate_candidate_pairs": {
+    "train_validation": 2497,
+    "train_test": 110,
+    "validation_test": 12
+  },
+  "within_split_near_duplicate_candidate_pairs": {
+    "train": 13571,
+    "validation": 220,
+    "test": 3593
+  },
+  "dense_near_duplicate_buckets_over_review_cap": {
+    "cross_split": 1518,
+    "within_split": 621
+  },
+  "rows_in_dense_near_duplicate_buckets": {
+    "cross_split": 18413,
+    "within_split": 7557
+  },
+  "near_duplicate_distance_threshold": 3,
+  "hosted_ai_api_calls": 0,
+  "audit_elapsed_seconds": 184.989171,
+  "source_files": {
+    "train": {
+      "path": "data\\train.jsonl",
+      "sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa",
+      "rows": 58078
+    },
+    "validation": {
+      "path": "data\\validation.jsonl",
+      "sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9",
+      "rows": 6454
+    },
+    "test": {
+      "path": "data\\eval\\eval_full.jsonl",
+      "sha256": "a2ff5d9606f40bd5b72996175e65487a9ab3bcc76d1550df92c1cd970d5fd608",
+      "rows": 6190
+    }
+  }
+}

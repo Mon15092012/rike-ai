@@ -1,0 +1,154 @@
+{
+  "step": 42,
+  "date": "2026-12-28",
+  "preliminary": true,
+  "final_preference_optimization": false,
+  "preference_optimization_ran": false,
+  "inference_calls": 0,
+  "hosted_ai_api_calls": 0,
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "torch_version": "2.16.0+cpu",
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "transformers_present": false,
+  "trl_present": false,
+  "schema_path": "data/preference_schema.json",
+  "schema_sha256": "96853eb389bc7f4032ff1fb65a9407802e3efe48b527c5c64e9fdf4a7837c0e8",
+  "existing_preference_pair_files": [],
+  "existing_preference_pair_file_count": 0,
+  "lawful_reviewed_pairs": 0,
+  "fixture_accepted": 1,
+  "fixture_rejected": 6,
+  "fixtures": [
+    {
+      "file": "identical_answers.json",
+      "id": "fixture-identical",
+      "candidate_ok": false,
+      "errors": [
+        "chosen and rejected must differ"
+      ]
+    },
+    {
+      "file": "live_chat_silent.json",
+      "id": "fixture-live-chat-silent",
+      "candidate_ok": false,
+      "errors": [
+        "live chat capture blocked"
+      ]
+    },
+    {
+      "file": "missing_consent.json",
+      "id": "fixture-missing-consent",
+      "candidate_ok": false,
+      "errors": [
+        "consent required"
+      ]
+    },
+    {
+      "file": "model_written.json",
+      "id": "fixture-model-written",
+      "candidate_ok": false,
+      "errors": [
+        "human_written required"
+      ]
+    },
+    {
+      "file": "unreviewed.json",
+      "id": "fixture-unreviewed",
+      "candidate_ok": false,
+      "errors": [
+        "review not accepted"
+      ]
+    },
+    {
+      "file": "unsafe_chosen.json",
+      "id": "fixture-unsafe-chosen",
+      "candidate_ok": false,
+      "errors": [
+        "safety flags present"
+      ]
+    },
+    {
+      "file": "valid_accepted.json",
+      "id": "fixture-valid-accepted",
+      "candidate_ok": true,
+      "errors": []
+    }
+  ],
+  "oasst2": {
+    "raw_present": true,
+    "raw_bytes": 75076341,
+    "messages": 208584,
+    "bn_en_messages": 85243,
+    "assistant_with_rank": 76636,
+    "parents_with_two_ranked_assistants": 28259,
+    "used_as_preference_train": false
+  },
+  "oasst2_used_as_preference_train": false,
+  "methods": [
+    {
+      "method": "ppo_rlhf",
+      "suitable_now": false,
+      "blockers": [
+        "cuda_unavailable",
+        "trl_missing",
+        "transformers_missing",
+        "lawful_reviewed_pairs_zero"
+      ]
+    },
+    {
+      "method": "reward_model",
+      "suitable_now": false,
+      "blockers": [
+        "cuda_unavailable",
+        "trl_missing",
+        "transformers_missing",
+        "lawful_reviewed_pairs_zero"
+      ]
+    },
+    {
+      "method": "dpo",
+      "suitable_now": false,
+      "blockers": [
+        "cuda_unavailable",
+        "trl_missing",
+        "transformers_missing",
+        "lawful_reviewed_pairs_zero"
+      ]
+    },
+    {
+      "method": "ipo",
+      "suitable_now": false,
+      "blockers": [
+        "cuda_unavailable",
+        "trl_missing",
+        "transformers_missing",
+        "lawful_reviewed_pairs_zero"
+      ]
+    },
+    {
+      "method": "kto",
+      "suitable_now": false,
+      "blockers": [
+        "cuda_unavailable",
+        "trl_missing",
+        "transformers_missing",
+        "lawful_reviewed_pairs_zero"
+      ]
+    },
+    {
+      "method": "orpo",
+      "suitable_now": false,
+      "blockers": [
+        "cuda_unavailable",
+        "trl_missing",
+        "transformers_missing",
+        "lawful_reviewed_pairs_zero"
+      ]
+    }
+  ],
+  "decision": "do_not_run_preference_optimization",
+  "study_seconds": 10.251304499999605,
+  "live_chat_capture_enabled": false
+}

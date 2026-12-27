@@ -1,0 +1,49 @@
+{
+  "checked_utc": "2026-12-27T19:43:32Z",
+  "currency": "USD",
+  "rates": {
+    "runpodSecureA100Pcie80PerGpuHour": 2.09,
+    "runpodSecureH100Pcie80PerGpuHour": 2.89,
+    "runpodSecureH100Sxm80PerGpuHour": 4.39,
+    "runpodClusterA100Sxm80PerGpuHour": 2.63,
+    "runpodClusterH100Sxm80PerGpuHour": 5.27,
+    "runpodSecureL4PerGpuHour": 0.69,
+    "runpodNetworkStorageStandardPerGbMonth": 0.09,
+    "lambdaH100HgxPerGpuHour": 4.59,
+    "awsP5EightH100InstancePerHour": 47.757
+  },
+  "sourceUrls": {
+    "runpodPricing": "https://www.runpod.io/pricing",
+    "runpodA100Availability": "https://www.runpod.io/gpu-models/a100",
+    "runpodH100Availability": "https://www.runpod.io/gpu-models/h100",
+    "lambdaInstances": "https://lambda.com/instances",
+    "awsCapacityBlocks": "https://aws.amazon.com/ec2/capacityblocks/pricing/",
+    "awsP5Specs": "https://aws.amazon.com/ec2/instance-types/accelerated-computing/",
+    "nvidiaA100Specs": "https://www.nvidia.com/en-us/data-center/a100/",
+    "nvidiaH100Specs": "https://resources.nvidia.com/en-us-gpu-resources/h100-datasheet-24306?download=1"
+  },
+  "modelSizesBillions": [1.5, 7, 14, 32, 70],
+  "trainingAssumptions": {
+    "fullTrainingStateBytesPerParameter": 16,
+    "gpuMemoryGb": 80,
+    "usableGpuMemoryFraction": 0.75,
+    "checkpointCopiesForStorageFloor": 3,
+    "denseTrainingFlopsPerParameterToken": 6,
+    "h100SxmFp16PeakTflops": 1513,
+    "sustainedComputeUtilizationScenarios": [0.3, 0.45],
+    "checkpointValidationIoOverheadFactor": 1.15
+  },
+  "projectMeasurements": {
+    "packedTrainTokens": 30766043,
+    "trainBytes": 109255163,
+    "validationBytes": 12066509,
+    "heldOutEvalBytes": 12168046,
+    "dataPipelineResult": "data/eval/training_pipeline_results.json",
+    "trainingConfig": "training/finetune_colab.py"
+  },
+  "planningCapsGpuHours": {
+    "benchmarkSmoke": 8,
+    "pilotExperimentTotal": 40
+  },
+  "referenceMonthHours": 730
+}

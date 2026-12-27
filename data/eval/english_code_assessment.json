@@ -1,0 +1,448 @@
+{
+  "schema_version": "english-code-assessment-v1",
+  "policy": {
+    "minimum_user_plus_assistant_characters": 12,
+    "maximum_user_plus_assistant_characters": 40000,
+    "repeated_character_run_review_threshold": 12,
+    "repeated_word_run_review_threshold": 8,
+    "auto_exclude": [
+      "source_not_approved_for_current_training",
+      "missing_user_or_assistant_turn",
+      "empty_user_or_assistant_turn",
+      "above_maximum_length",
+      "credential_or_private_key_pattern"
+    ],
+    "manual_review": [
+      "email_or_phone_pattern",
+      "high_risk_shell_or_reverse_shell_pattern",
+      "repeated_character_run",
+      "repeated_word_run",
+      "below_minimum_length",
+      "benchmark_near_duplicate_candidate"
+    ],
+    "never_auto_exclude_for": [
+      "language_script_heuristic",
+      "source_domain",
+      "technical_keyword"
+    ]
+  },
+  "approved_current_source_ids": [
+    "aya",
+    "banglaquad",
+    "bquad",
+    "dolly",
+    "gsm8k",
+    "mbpp",
+    "oasst2",
+    "tydiqa",
+    "user"
+  ],
+  "english_code_source_review": [
+    {
+      "id": "aya",
+      "status": "used_for_training",
+      "domains": [
+        "bengali",
+        "english",
+        "general_knowledge"
+      ],
+      "license": "Apache-2.0",
+      "rights_status": "clear",
+      "permitted_use": "Training and product use under Apache-2.0. Use only original-annotations in Bengali and English. Do not use re-annotations.",
+      "pii_risk": "medium",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "data/raw/aya_train.parquet"
+      ]
+    },
+    {
+      "id": "dolly",
+      "status": "used_for_training",
+      "domains": [
+        "english",
+        "general_knowledge"
+      ],
+      "license": "CC BY-SA 3.0",
+      "rights_status": "clear",
+      "permitted_use": "Training and product use under CC BY-SA 3.0. Attribution and share-alike apply. Wikipedia context passages keep Wikipedia attribution.",
+      "pii_risk": "low",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "data/raw/databricks-dolly-15k.jsonl"
+      ]
+    },
+    {
+      "id": "english_synthetic",
+      "status": "used_not_in_current_sft_build",
+      "domains": [
+        "english",
+        "code",
+        "math",
+        "general_knowledge"
+      ],
+      "license": "project-original",
+      "rights_status": "clear",
+      "permitted_use": "Project use as rule-based English rows labeled self-generated. Do not present these rows as human data.",
+      "pii_risk": "low",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "datasets/english/english_train.jsonl"
+      ]
+    },
+    {
+      "id": "gsm8k",
+      "status": "used_for_training",
+      "domains": [
+        "english",
+        "math"
+      ],
+      "license": "MIT",
+      "rights_status": "clear",
+      "permitted_use": "Training and product use under MIT, with copyright notice. Train split trains. Test split is eval only.",
+      "pii_risk": "unknown",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "data/raw/gsm8k_train.jsonl",
+        "data/raw/gsm8k_test.jsonl"
+      ]
+    },
+    {
+      "id": "mbpp",
+      "status": "used_for_training",
+      "domains": [
+        "english",
+        "code"
+      ],
+      "license": "CC-BY-4.0",
+      "rights_status": "clear",
+      "permitted_use": "Training and product use under CC-BY-4.0, with attribution. Task IDs 511-974 train. Task IDs 11-510 eval only. Task IDs 1-10 unused.",
+      "pii_risk": "low",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "data/raw/mbpp.jsonl"
+      ]
+    },
+    {
+      "id": "oasst2",
+      "status": "used_for_training",
+      "domains": [
+        "bengali",
+        "english",
+        "general_knowledge"
+      ],
+      "license": "Apache-2.0",
+      "rights_status": "clear",
+      "permitted_use": "Training and product use under Apache-2.0, with attribution. Only bn and en rank-0 assistant paths. Drop deleted, synthetic, and failed-review messages.",
+      "pii_risk": "medium",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "data/raw/oasst2_all.messages.jsonl.gz"
+      ]
+    },
+    {
+      "id": "tydiqa",
+      "status": "used_for_training",
+      "domains": [
+        "bengali",
+        "english",
+        "general_knowledge"
+      ],
+      "license": "Apache-2.0",
+      "rights_status": "clear_dataset_license_wikipedia_passages_need_legal_review",
+      "permitted_use": "Training and product use of the recorded dataset under Apache-2.0. Wikipedia passage text needs a separate legal review. Train split trains. Validation split is eval only.",
+      "pii_risk": "medium",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "data/raw/tydiqa_secondary_train.parquet",
+        "data/raw/tydiqa_secondary_validation.parquet"
+      ]
+    },
+    {
+      "id": "user",
+      "status": "used_for_training",
+      "domains": [
+        "bengali",
+        "english",
+        "general_knowledge"
+      ],
+      "license": "owner-provided",
+      "rights_status": "clear",
+      "permitted_use": "Training use of owner-written question and answer rows. Answers are not rewritten.",
+      "pii_risk": "unknown",
+      "consent_note_present": true,
+      "provenance_note_present": true,
+      "attribution_note_present": true,
+      "local_files": [
+        "data/my_examples.csv"
+      ]
+    }
+  ],
+  "english_synthetic_status": {
+    "inventory_status": "used_not_in_current_sft_build",
+    "inventory_source": "english_synthetic",
+    "rows_in_current_sft_splits": 0,
+    "dataset_report_verified_unique_samples": 10271,
+    "dataset_report_complete": false,
+    "policy": "Do not merge as human data; retain self-generated labeling and provenance."
+  },
+  "split_summary": {
+    "train": {
+      "rows": 58078,
+      "english_rows_by_source": {
+        "aya": 1820,
+        "dolly": 13489,
+        "gsm8k": 6718,
+        "mbpp": 418,
+        "oasst2": 4816,
+        "tydiqa": 3329
+      },
+      "all_rows_by_source": {
+        "aya": 2469,
+        "banglaquad": 14725,
+        "bquad": 9884,
+        "dolly": 13489,
+        "gsm8k": 6718,
+        "mbpp": 418,
+        "oasst2": 4840,
+        "tydiqa": 5497,
+        "user": 38
+      }
+    },
+    "validation": {
+      "rows": 6454,
+      "english_rows_by_source": {
+        "aya": 216,
+        "dolly": 1506,
+        "gsm8k": 755,
+        "mbpp": 46,
+        "oasst2": 514,
+        "tydiqa": 367
+      },
+      "all_rows_by_source": {
+        "aya": 285,
+        "banglaquad": 1627,
+        "bquad": 1128,
+        "dolly": 1506,
+        "gsm8k": 755,
+        "mbpp": 46,
+        "oasst2": 517,
+        "tydiqa": 588,
+        "user": 2
+      }
+    },
+    "test": {
+      "rows": 6190,
+      "english_rows_by_source": {
+        "aya": 87,
+        "gsm8k": 1319,
+        "mbpp": 500,
+        "oasst2": 233,
+        "tydiqa": 440
+      },
+      "all_rows_by_source": {
+        "aya": 117,
+        "banglaquad": 2952,
+        "bquad": 515,
+        "gsm8k": 1319,
+        "mbpp": 500,
+        "oasst2": 234,
+        "tydiqa": 553
+      }
+    }
+  },
+  "screening_summary": {
+    "hard_exclusion_candidate_counts": {},
+    "manual_review_flag_counts": {
+      "below_minimum_length": 3,
+      "email_or_phone_pattern": 826,
+      "repeated_character_run": 355,
+      "repeated_word_run": 7
+    },
+    "credential_pattern_counts": {},
+    "rows_removed_from_source_files": 0,
+    "policy_note": "No source files were rewritten; hard exclusions are measurable candidates for the next derived build."
+  },
+  "screening_by_split_source": {
+    "train": {
+      "hard_exclusion_candidates_by_source": {},
+      "manual_review_flags_by_source": {
+        "aya": {
+          "email_or_phone_pattern": 7,
+          "repeated_character_run": 7
+        },
+        "banglaquad": {
+          "email_or_phone_pattern": 50
+        },
+        "bquad": {
+          "email_or_phone_pattern": 107,
+          "repeated_word_run": 1
+        },
+        "dolly": {
+          "below_minimum_length": 2,
+          "email_or_phone_pattern": 72,
+          "repeated_character_run": 4
+        },
+        "gsm8k": {
+          "email_or_phone_pattern": 328,
+          "repeated_character_run": 3,
+          "repeated_word_run": 1
+        },
+        "mbpp": {
+          "repeated_character_run": 74
+        },
+        "oasst2": {
+          "below_minimum_length": 1,
+          "email_or_phone_pattern": 66,
+          "repeated_character_run": 126,
+          "repeated_word_run": 4
+        },
+        "tydiqa": {
+          "email_or_phone_pattern": 26
+        }
+      },
+      "secret_pattern_counts_by_source": {}
+    },
+    "validation": {
+      "hard_exclusion_candidates_by_source": {},
+      "manual_review_flags_by_source": {
+        "aya": {
+          "email_or_phone_pattern": 1
+        },
+        "banglaquad": {
+          "email_or_phone_pattern": 4
+        },
+        "bquad": {
+          "email_or_phone_pattern": 13
+        },
+        "dolly": {
+          "email_or_phone_pattern": 5
+        },
+        "gsm8k": {
+          "email_or_phone_pattern": 39
+        },
+        "mbpp": {
+          "repeated_character_run": 10
+        },
+        "oasst2": {
+          "email_or_phone_pattern": 4,
+          "repeated_character_run": 17
+        },
+        "tydiqa": {
+          "repeated_character_run": 1
+        }
+      },
+      "secret_pattern_counts_by_source": {}
+    },
+    "test": {
+      "hard_exclusion_candidates_by_source": {},
+      "manual_review_flags_by_source": {
+        "aya": {
+          "email_or_phone_pattern": 2
+        },
+        "banglaquad": {
+          "email_or_phone_pattern": 27
+        },
+        "bquad": {
+          "email_or_phone_pattern": 5
+        },
+        "gsm8k": {
+          "email_or_phone_pattern": 61
+        },
+        "mbpp": {
+          "email_or_phone_pattern": 3,
+          "repeated_character_run": 106
+        },
+        "oasst2": {
+          "email_or_phone_pattern": 2,
+          "repeated_character_run": 7,
+          "repeated_word_run": 1
+        },
+        "tydiqa": {
+          "email_or_phone_pattern": 4
+        }
+      },
+      "secret_pattern_counts_by_source": {}
+    }
+  },
+  "exact_english_cross_split_overlaps_by_source_pair": {
+    "train_validation": {},
+    "train_test": {
+      "aya:aya": 3,
+      "mbpp:mbpp": 1
+    },
+    "validation_test": {
+      "aya:aya": 1
+    }
+  },
+  "benchmark_id_audit": {
+    "gsm8k": {
+      "expected_id_split_component": {
+        "train": "train",
+        "validation": "train",
+        "test": "test"
+      },
+      "rows_with_unexpected_id_split_component": {},
+      "train_and_validation_source_ids_disjoint_from_test_by_id_split": true
+    },
+    "mbpp": {
+      "documented_train_validation_id_range": [
+        511,
+        974
+      ],
+      "documented_test_id_range": [
+        11,
+        510
+      ],
+      "rows_outside_documented_id_ranges": {},
+      "train_validation_and_test_id_intersection_sizes": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      }
+    }
+  },
+  "near_duplicate_candidate_counts_from_quality_audit": {
+    "train_validation": 2497,
+    "train_test": 110,
+    "validation_test": 12
+  },
+  "near_duplicate_dense_bucket_counts": {
+    "cross_split": 1518,
+    "within_split": 621
+  },
+  "source_file_fingerprints": {
+    "train": {
+      "path": "data/train.jsonl",
+      "sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa",
+      "rows": 58078
+    },
+    "validation": {
+      "path": "data/validation.jsonl",
+      "sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9",
+      "rows": 6454
+    },
+    "test": {
+      "path": "data/eval/eval_full.jsonl",
+      "sha256": "a2ff5d9606f40bd5b72996175e65487a9ab3bcc76d1550df92c1cd970d5fd608",
+      "rows": 6190
+    }
+  },
+  "hosted_ai_api_calls": 0,
+  "assessment_elapsed_seconds": 22.973261,
+  "inventory_sha256": "9148a0353343bdd4979bc870d8e3cde4a1c491c3605174b37604558c3f55557e",
+  "synthetic_report_sha256": "a8387eaa87099a14f9150893028b5926a2fa5f52c260e524b9e766ce737ca6c1"
+}

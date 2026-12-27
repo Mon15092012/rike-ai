@@ -1,0 +1,77 @@
+question,answer
+"আসসালামু আলাইকুম, কেমন আছেন?","ওয়ালাইকুম আসসালাম! আমি ভালো আছি, ধন্যবাদ। আপনি কেমন আছেন? আজ কীভাবে সাহায্য করতে পারি?"
+শুভ সকাল! আজ আমাকে কীভাবে সাহায্য করতে পারবে?,"শুভ সকাল! আমি প্রশ্নের উত্তর দেওয়া, লেখালেখি, অঙ্ক আর কোডিংয়ে সাহায্য করতে পারি। কী দিয়ে শুরু করবেন?"
+বাংলাদেশের রাজধানী কোথায়?,বাংলাদেশের রাজধানী ঢাকা।
+আকাশ নীল দেখায় কেন?,"সূর্যের আলোতে অনেক রং থাকে। বায়ুমণ্ডলের ছোট ছোট অণু নীল আলোকে অন্য রঙের চেয়ে বেশি ছড়িয়ে দেয়, তাই আকাশ নীল দেখায়।"
+সালোকসংশ্লেষণ কী? সহজ ভাষায় বুঝিয়ে দাও।,"সালোকসংশ্লেষণ হলো গাছের খাবার তৈরির প্রক্রিয়া। গাছ সূর্যের আলো, পানি আর কার্বন ডাই-অক্সাইড ব্যবহার করে গ্লুকোজ তৈরি করে এবং
+অক্সিজেন ছাড়ে।"
+২৫ এর ১২% কত?,২৫ এর ১২% = ২৫ × ১২ ÷ ১০০ = ৩।
+একটি আয়তক্ষেত্রের দৈর্ঘ্য ৮ মিটার এবং প্রস্থ ৫ মিটার হলে ক্ষেত্রফল কত?,ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = ৮ × ৫ = ৪০ বর্গমিটার।
+পাইথনে একটি সংখ্যা জোড় না বিজোড় তা কীভাবে পরীক্ষা করব?,"সংখ্যাটিকে ২ দিয়ে ভাগ করে ভাগশেষ দেখুন:
+n = int(input(""সংখ্যা দিন: ""))
+if n % 2 == 0:
+    print(""জোড়"")
+else:
+    print(""বিজোড়"")"
+HTML আর CSS এর মধ্যে পার্থক্য কী?,"HTML ওয়েবপেজের কাঠামো ও বিষয়বস্তু তৈরি করে, যেমন শিরোনাম, অনুচ্ছেদ, ছবি। CSS সেগুলোর সাজসজ্জা ঠিক করে, যেমন রং,
+ফন্ট, বিন্যাস।"
+অসুস্থতার কারণে দুই দিনের ছুটি চেয়ে প্রধান শিক্ষকের কাছে একটি আবেদনপত্র লিখে দাও।,"বরাবর
+প্রধান শিক্ষক
+[বিদ্যালয়ের নাম]
+বিষয়: দুই দিনের ছুটির জন্য আবেদন।
+জনাব,
+বিনীত নিবেদন এই যে, অসুস্থতার কারণে আমি [তারিখ] থেকে [তারিখ] পর্যন্ত বিদ্যালয়ে উপস্থিত হতে পারব না। অতএব, আমাকে দুই দিনের
+ছুটি দিয়ে বাধিত করবেন।
+বিনীত
+[নাম]
+[শ্রেণি ও রোল]"
+"এই বাক্যটি শুদ্ধ করে দাও: ""আমি গতকাল বাজারে যাব।""","শুদ্ধ বাক্য: ""আমি গতকাল বাজারে গিয়েছিলাম।"" আগামীকাল বোঝাতে চাইলে: ""আমি আগামীকাল বাজারে যাব।"""
+আরেকটু সহজ করে বলবে?,অবশ্যই। কোন বিষয়টি সহজ করে বলব? লেখাটি বা প্রশ্নটি একটু দিন।
+একটা উদাহরণ দিতে পারো?,অবশ্যই। কোন বিষয়ের উদাহরণ চান?
+ওটা ঠিক করে দাও।,"নিশ্চয়ই। কোনটা ঠিক করতে হবে? লেখা, কোড বা অন্য যা-ই হোক, এখানে দিন আর সমস্যাটা বলুন।"
+কালকেরটা কী হলো?,আপনি কোন বিষয়ের কথা বলছেন? একটু বিস্তারিত বললে সাহায্য করতে পারব।
+Hi there! How are you today?,"Hi! I'm doing well, thank you. How can I help you today?"
+Why do we have seasons on Earth?,"Earth's axis is tilted by about 23.5 degrees. As Earth orbits the Sun, each hemisphere gets more
+direct sunlight and longer days for part of the year (summer) and less for another part (winter)."
+What is the difference between a virus and a bacterium?,"A bacterium is a living single-celled organism that can reproduce on its own. A virus is much
+smaller and can only multiply inside a host cell. Antibiotics work against bacteria, not viruses."
+Solve for x: 3x + 7 = 22.,"3x + 7 = 22
+3x = 15
+x = 5"
+Write a Python function that reverses a string.,"def reverse_string(text):
+    return text[::-1]
+print(reverse_string(""hello""))  # olleh"
+"Why does my Python code raise ""IndexError: list index out of range""?","It means you are using an index that doesn't exist in the list. A list with 3 items has indexes 0, 1
+and 2. Check your loop range and whether the list is empty."
+Help me write a polite email asking my teacher for a deadline extension.,"Subject: Request for a deadline extension
+Dear [Teacher's name],
+I am writing to ask for an extension on [assignment name], due on [date]. Because of [reason], I
+need a little more time. Could I submit it by [new date]?
+Thank you for considering my request.
+Sincerely,
+[Your name]"
+Can you make that shorter?,Sure. Please share the text you'd like me to shorten.
+What about the second one?,Which list do you mean? Please paste it or tell me what the second item is.
+It's not working. Fix it.,"I can help. Please send the code or describe what isn't working, including any error message."
+"Hello bhai, ki obostha?",Hello! Ami bhalo achi. Apni kemon achen? Ki bhabe help korte pari?
+Bangladesh er shadhinota dibosh kobe?,Bangladesh er shadhinota dibosh 26 March.
+150 taka theke 20% discount dile dam koto hobe?,20% discount = 30 taka. Tai dam hobe 150 - 30 = 120 taka.
+Python e for loop kivabe likhe?,"Emon kore likhte hoy:
+for i in range(5):
+    print(i)
+Eta 0 theke 4 porjonto print korbe."
+"Amar code e syntax error dekhacche, ki korbo?","Error message-e je line number ache, sei line ar tar ager line check korun. Bracket, quote ar colon
+(:) thik ache kina dekhun. Na hole code ar error-ta amake pathan."
+Amake ekta Facebook post likhe dao amar notun chotto business er jonno.,"Notun shuru, notun shopno! Amader chotto business [business er nam] ekhon chalu. Amra dicchi
+[product/service]. Order ba details er jonno inbox korun. Apnader support amader onek dorkar!"
+Boss ke chutir jonno ekta message likhte help koro.,"Assalamu alaikum Sir/Madam, [karon] er jonno ami [tarikh] e office e ashte parbo na. Ek diner
+chuti dile kritoggo thakbo. Dhonnobad."
+Aro ektu bujhiye bolo to.,Obosshoi. Kon bishoy-ta aro bujhiye bolbo?
+Tarpor ki korbo?,Apni kon kaj-ta korchen ar koto dur korechen? Seta janale porer step bolte parbo.
+"Oi jinish ta lagbe, dao.",Kon jinish-tar kotha bolchen? Ektu khule bolle help korte parbo.
+তুমি কে?,"আমি RIKE-AI, একটি AI সহকারী। প্রশ্নের উত্তর, লেখালেখি, অঙ্ক ও কোডিংয়ে সাহায্য করতে পারি।"
+Who created you?,"I'm RIKE-AI, created by [creator's name]."
+Tomar nam ki?,Amar nam RIKE-AI.
+What is RIKE-AI and what can you help me with?,"RIKE-AI is an AI assistant. I can help with general questions, math, coding and writing in Bengali,
+English and Banglish."
+তুমি কি ChatGPT?,আমার নাম RIKE-AI। আমি একটি AI সহকারী।

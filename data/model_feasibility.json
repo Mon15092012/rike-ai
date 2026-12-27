@@ -1,0 +1,842 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-28",
+  "step": "Step 08 — Self-hosted model feasibility spike (master-plan item 14)",
+  "scope": "Legally usable self-hosted open-weight candidates as temporary development foundations",
+  "borrowed_weights_declaration": {
+    "all_candidates_are_borrowed": true,
+    "original_rike_ai_weights": false,
+    "statement": "Every candidate in this manifest is a borrowed upstream open-weight model. None is an original RIKE-AI weight. The live app runs borrowed Qwen2.5-1.5B-Instruct weights through Ollama, and the planned fine-tune base Qwen2.5-7B-Instruct is also borrowed. Do not call any of these models, or an adapter trained from them, original RIKE-AI weights."
+  },
+  "hard_rules": [
+    "No third-party AI inference or agent API is introduced.",
+    "No model was downloaded, pulled, swapped, or run in this step.",
+    "No result, price, availability, or duration is invented.",
+    "Licenses and model cards were read from the cited pages on 2026-12-28. Re-verify the license text at acquisition time."
+  ],
+  "host": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu_count": 6,
+    "ram_bytes": 17034575872,
+    "ram_gb_decimal": 17.035,
+    "ram_gib": 15.86,
+    "nvidia_gpu": false,
+    "cuda_available": false,
+    "evidence": "local_host_check"
+  },
+  "live_serving_model": {
+    "ollama_name": "qwen2.5:1.5b",
+    "upstream_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "file_bytes": 986061892,
+    "quantization": "Q4_K_M",
+    "format": "gguf",
+    "ollama_context_length": 32768,
+    "app_serving_context_tokens": 4096,
+    "weights_origin": "borrowed",
+    "original_rike_ai_weights": false,
+    "evidence": "local_ollama_tags"
+  },
+  "model_selection": {
+    "decision": "keep_qwen2_5_1_5b_trial_qwen3_5_2b",
+    "keep_live_model": "Qwen2.5-1.5B-Instruct",
+    "planned_fine_tune_base": "Qwen2.5-7B-Instruct",
+    "planned_base_changed_in_this_step": false,
+    "primary_trial_candidate": "Qwen3.5-2B",
+    "secondary_trial_candidates": ["Qwen3-1.7B", "Gemma-4-E2B"],
+    "model_downloaded": false,
+    "model_swapped": false,
+    "inference_run": false,
+    "tokenizer_note": "The app's vendored tokenizer and ModelAdapter metadata and prompt format are Qwen2.5-specific. Any candidate swap needs tokenizer, chat template, context-count, and adapter changes plus tests."
+  },
+  "sources": {
+    "qwen25_15b_card": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen25_7b_card": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen25_3b_card": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen25_3b_license": {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE",
+      "kind": "primary_license",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen2_blog": {
+      "url": "https://qwenlm.github.io/blog/qwen2.5-llm",
+      "kind": "primary_publisher",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen3_17b_card": {
+      "url": "https://huggingface.co/Qwen/Qwen3-1.7B",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen3_4b_card": {
+      "url": "https://huggingface.co/Qwen/Qwen3-4B",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen3_blog": {
+      "url": "https://qwen.ai/blog?id=qwen3",
+      "kind": "primary_publisher",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen35_2b_card": {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen35_4b_card": {
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen35_blog": {
+      "url": "https://qwen.ai/blog?id=qwen3.5",
+      "kind": "primary_publisher",
+      "accessed_on": "2026-12-28"
+    },
+    "qwen_release_notes": {
+      "url": "https://github.com/QwenLM/Qwen3.8",
+      "kind": "primary_repository",
+      "accessed_on": "2026-12-28"
+    },
+    "gemma4_model_card": {
+      "url": "https://gemma.ai/models/gemma-4/model-card",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "gemma4_license": {
+      "url": "https://gemma.ai/resources/apache-2/",
+      "kind": "primary_license",
+      "accessed_on": "2026-12-28"
+    },
+    "gemma_releases": {
+      "url": "https://gemma.ai/models/releases",
+      "kind": "primary_publisher",
+      "accessed_on": "2026-12-28"
+    },
+    "gemma_terms": {
+      "url": "https://ai.google.dev/gemma/terms",
+      "kind": "primary_license",
+      "accessed_on": "2026-12-28"
+    },
+    "gemma3_model_card": {
+      "url": "https://gemma.ai/models/gemma-3/",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "llama32_license": {
+      "url": "https://www.llama.com/llama3_2/license/",
+      "kind": "primary_license",
+      "accessed_on": "2026-12-28"
+    },
+    "llama32_model_card": {
+      "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/MODEL_CARD.md",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "phi4mini_card": {
+      "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "smollm2_card": {
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "kind": "primary_model_card",
+      "accessed_on": "2026-12-28"
+    },
+    "smollm2_config": {
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/blob/main/config.json",
+      "kind": "primary_model_config",
+      "accessed_on": "2026-12-28"
+    },
+    "bnmmlu_paper": {
+      "url": "https://aclanthology.org/2026.findings-acl.593.pdf",
+      "kind": "peer_reviewed_benchmark",
+      "accessed_on": "2026-12-28"
+    },
+    "liltii_blog": {
+      "url": "https://huggingface.co/blog/Polygl0t/liltii",
+      "kind": "third_party_benchmark_blog",
+      "accessed_on": "2026-12-28"
+    }
+  },
+  "local_evidence": {
+    "local_ollama_tags": "GET http://127.0.0.1:11434/api/tags (read-only), 2026-12-28; returned 5 installed models",
+    "local_host_check": "platform.platform(); os.cpu_count(); wmic computersystem get TotalPhysicalMemory, 2026-12-28",
+    "project_docs": [
+      "docs/TOKENIZATION.md",
+      "docs/MODEL.md",
+      "docs/PREFERENCE_DATA.md",
+      "docs/MODEL_ADAPTER.md",
+      "docs/COMPUTE_BUDGET_ASSESSMENT.md",
+      "data/eval/base_summary.txt"
+    ]
+  },
+  "licenses": {
+    "apache-2.0": {
+      "label": "Apache License 2.0",
+      "spdx": "Apache-2.0",
+      "commercial_use": "allowed",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "notes": "Permissive license. Commercial use, modification, and redistribution are allowed subject to the notice conditions. No clause bans commercial use.",
+      "conditions": [
+        "Give recipients of the work or derivative works a copy of the Apache License 2.0.",
+        "Cause modified files to carry prominent notices stating that you changed the files.",
+        "Retain copyright, patent, trademark, and attribution notices from the source form, excluding notices that do not pertain to the derivative.",
+        "Include the contents of any NOTICE file shipped with the work in a readable copy if the work includes one.",
+        "Do not use the licensor's trademarks except as required for reasonable description of the origin of the work."
+      ]
+    },
+    "gemma-terms": {
+      "label": "Gemma Terms of Use",
+      "spdx": "LicenseRef-Gemma-Terms-of-Use",
+      "commercial_use": "allowed_with_conditions",
+      "url": "https://ai.google.dev/gemma/terms",
+      "notes": "Gemma 3 uses the Gemma Terms of Use (page last modified 2026-04-01); Gemma 4 moved to Apache 2.0. The terms grant use, reproduction, modification, and distribution subject to conditions; no clause bans commercial use. The Gemma Prohibited Use Policy is incorporated by reference. Google may update or restrict usage and may terminate on breach.",
+      "conditions": [
+        "Include the Section 3.2 use restrictions as an enforceable provision in any agreement governing use or distribution, and notify subsequent users that the model is subject to those restrictions.",
+        "Give every third-party recipient a copy of the Gemma Terms of Use.",
+        "Mark modified files with prominent notices stating that you modified the files.",
+        "For every distribution other than through a Hosted Service, include a Notice text file with the exact statement: Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms",
+        "Do not use the model for the restricted uses in the Gemma Prohibited Use Policy or in violation of law. On termination, delete and stop use and distribution of all copies."
+      ]
+    },
+    "llama-3.2-community": {
+      "label": "Llama 3.2 Community License Agreement",
+      "spdx": "LicenseRef-Llama-3.2-Community",
+      "commercial_use": "allowed_with_conditions",
+      "url": "https://www.llama.com/llama3_2/license/",
+      "notes": "Commercial use is permitted unless monthly active users of the licensee and its affiliates exceeded 700 million in the preceding calendar month at release; in that case a separate Meta license is required. Governed by California law.",
+      "conditions": [
+        "Provide a copy of the Llama 3.2 Community License with distributed Llama Materials.",
+        "If monthly active users of the licensee and its affiliates exceeded 700 million in the preceding calendar month at the release date, request a separate license from Meta.",
+        "Prominently display 'Built with Llama' on a related website, user interface, blog post, about page, or product documentation.",
+        "Include 'Llama' at the beginning of any AI model name that is created, trained, fine-tuned, or improved using Llama Materials or their outputs and is distributed or made available.",
+        "Retain a Notice text file with the attribution: Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright (c) Meta Platforms, Inc. All Rights Reserved.",
+        "Comply with the Llama 3.2 Acceptable Use Policy and applicable law, including trade compliance. No trademark license is granted."
+      ]
+    },
+    "mit": {
+      "label": "MIT License",
+      "spdx": "MIT",
+      "commercial_use": "allowed",
+      "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/LICENSE",
+      "notes": "Permissive license. The Phi-4-mini-instruct model card states that the model is licensed under the MIT license and that the card does not modify the license.",
+      "conditions": [
+        "Include the copyright notice and permission notice in all copies or substantial portions of the software."
+      ]
+    },
+    "qwen-research": {
+      "label": "Qwen Research License Agreement",
+      "spdx": "LicenseRef-Qwen-Research",
+      "commercial_use": "not_allowed",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE",
+      "notes": "Non-commercial license: research or evaluation purposes only. Commercial use requires a separate license from Alibaba Cloud.",
+      "conditions": [
+        "Use, reproduce, distribute, copy, create derivative works of, and modify the materials for non-commercial purposes only.",
+        "Request a license from Alibaba Cloud for any commercial use.",
+        "When redistributing, give recipients a copy of the agreement, mark modified files, and retain the attribution Notice text file."
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "id": "Qwen2.5-1.5B-Instruct",
+      "upstream_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "publisher": "Alibaba Cloud / Qwen",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "current_live",
+      "license_id": "apache-2.0",
+      "parameters_billions": 1.54,
+      "parameters_basis": "Model card total parameters (1.54B).",
+      "memory_floor_gb_bf16": 3.08,
+      "memory_floor_gb_4bit": 0.77,
+      "context": {
+        "native_tokens": 32768,
+        "extended_tokens": null,
+        "source": "qwen25_15b_card",
+        "notes": "Model card section states full 32,768 context and 8,192 generation. Ollama reports context_length 32768. App serving window is 4,096."
+      },
+      "languages": {
+        "claim": "over 29 languages",
+        "bengali_explicit": null,
+        "source": "qwen25_15b_card",
+        "notes": "Card names several languages and ends with 'and more'; Bengali is not named in the extracted card text."
+      },
+      "bengali_benchmark": {
+        "name": "BanglaMMLU",
+        "score_percent": 35,
+        "setting": "5-shot per the benchmark summary in the source",
+        "source": "liltii_blog",
+        "evidence_level": "third_party_blog",
+        "notes": "Source table reports normalized accuracy 0.35 for Qwen2.5-1.5B-Instruct. Third-party blog, not peer reviewed; not a measurement by this project."
+      },
+      "provenance": {
+        "base_model": "Qwen/Qwen2.5-1.5B",
+        "repo_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+        "release": "2024-09 (Qwen2.5 release; Qwen blog dated 2024-09-18)",
+        "local_status": "Installed in Ollama as qwen2.5:1.5b; digest 65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b; Q4_K_M; 986,061,892 bytes. Currently selected by the app."
+      },
+      "sources": [
+        "qwen25_15b_card",
+        "qwen2_blog",
+        "liltii_blog"
+      ]
+    },
+    {
+      "id": "Qwen2.5-7B-Instruct",
+      "upstream_id": "Qwen/Qwen2.5-7B-Instruct",
+      "publisher": "Alibaba Cloud / Qwen",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "planned_adaptation_base",
+      "license_id": "apache-2.0",
+      "parameters_billions": 7.61,
+      "parameters_basis": "Model card total parameters (7.61B).",
+      "memory_floor_gb_bf16": 15.22,
+      "memory_floor_gb_4bit": 3.805,
+      "context": {
+        "native_tokens": 32768,
+        "extended_tokens": 131072,
+        "source": "qwen25_7b_card",
+        "notes": "Card states full 131,072 context and that the current config.json is set for 32,768; YaRN factor 4.0 is recommended above 32,768. App serving window remains 4,096."
+      },
+      "languages": {
+        "claim": "over 29 languages",
+        "bengali_explicit": null,
+        "source": "qwen25_7b_card",
+        "notes": "Card names several languages and ends with 'and more'; Bengali is not named in the extracted card text."
+      },
+      "bengali_benchmark": null,
+      "bengali_benchmark_note": "No per-checkpoint Bengali benchmark score for Qwen2.5-7B-Instruct was verified in the checked sources. The BnMMLU paper tables checked here do not list it.",
+      "provenance": {
+        "base_model": "Qwen/Qwen2.5-7B",
+        "repo_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+        "release": "2024-09 (Qwen2.5 release; Qwen blog dated 2024-09-18)",
+        "local_status": "Not downloaded in this step. Planned fine-tune base per docs/MODEL.md and docs/MODEL_STRATEGY.md."
+      },
+      "sources": [
+        "qwen25_7b_card",
+        "qwen2_blog"
+      ]
+    },
+    {
+      "id": "Qwen3-1.7B",
+      "upstream_id": "Qwen/Qwen3-1.7B",
+      "publisher": "Alibaba Cloud / Qwen",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "trial_candidate",
+      "license_id": "apache-2.0",
+      "parameters_billions": 1.7,
+      "parameters_basis": "Model card total parameters (1.7B).",
+      "memory_floor_gb_bf16": 3.4,
+      "memory_floor_gb_4bit": 0.85,
+      "context": {
+        "native_tokens": 32768,
+        "extended_tokens": null,
+        "source": "qwen3_17b_card",
+        "notes": "Model card context length is 32,768."
+      },
+      "languages": {
+        "claim": "100+ languages and dialects",
+        "bengali_explicit": true,
+        "source": "qwen3_blog",
+        "notes": "Qwen3 publisher language table lists Bengali among the supported languages. The model card claims 100+ languages and dialects."
+      },
+      "bengali_benchmark": {
+        "name": "BnMMLU (BnMMLU-FULL)",
+        "score_percent": 36.25,
+        "setting": "0-shot Direct (Non-Reasoning)",
+        "source": "bnmmlu_paper",
+        "evidence_level": "peer_reviewed",
+        "notes": "Table 9 value for Qwen3-1.7B. Paper evaluated open models at native precision, not on this project's CPU or quantized runtime."
+      },
+      "provenance": {
+        "base_model": "Qwen/Qwen3-1.7B-Base",
+        "repo_url": "https://huggingface.co/Qwen/Qwen3-1.7B",
+        "release": "2025 (Qwen3 series; Qwen3 Technical Report dated 2025)",
+        "local_status": "Not downloaded in this step."
+      },
+      "sources": [
+        "qwen3_17b_card",
+        "qwen3_blog",
+        "bnmmlu_paper"
+      ]
+    },
+    {
+      "id": "Qwen3-4B",
+      "upstream_id": "Qwen/Qwen3-4B",
+      "publisher": "Alibaba Cloud / Qwen",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "trial_candidate",
+      "license_id": "apache-2.0",
+      "parameters_billions": 4,
+      "parameters_basis": "Model card total parameters (4.0B).",
+      "memory_floor_gb_bf16": 8,
+      "memory_floor_gb_4bit": 2,
+      "context": {
+        "native_tokens": 32768,
+        "extended_tokens": 131072,
+        "source": "qwen3_4b_card",
+        "notes": "Model card: 32,768 natively and 131,072 with YaRN."
+      },
+      "languages": {
+        "claim": "100+ languages and dialects",
+        "bengali_explicit": true,
+        "source": "qwen3_blog",
+        "notes": "Qwen3 publisher language table lists Bengali among the supported languages."
+      },
+      "bengali_benchmark": {
+        "name": "BnMMLU (BnMMLU-FULL)",
+        "score_percent": 47.27,
+        "setting": "0-shot Direct (Non-Reasoning)",
+        "source": "bnmmlu_paper",
+        "evidence_level": "peer_reviewed",
+        "notes": "Table 9 value for Qwen3-4B. Paper evaluated open models at native precision, not on this project's CPU or quantized runtime."
+      },
+      "provenance": {
+        "base_model": "Qwen/Qwen3-4B-Base",
+        "repo_url": "https://huggingface.co/Qwen/Qwen3-4B",
+        "release": "2025 (Qwen3 series; Qwen3 Technical Report dated 2025)",
+        "local_status": "Not downloaded in this step."
+      },
+      "sources": [
+        "qwen3_4b_card",
+        "qwen3_blog",
+        "bnmmlu_paper"
+      ]
+    },
+    {
+      "id": "Qwen3.5-2B",
+      "upstream_id": "Qwen/Qwen3.5-2B",
+      "publisher": "Alibaba Cloud / Qwen",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "primary_trial_candidate",
+      "license_id": "apache-2.0",
+      "parameters_billions": 2,
+      "parameters_basis": "Model card language-model parameters (2B). Vision encoder is not included in this count or floor.",
+      "memory_floor_gb_bf16": 4,
+      "memory_floor_gb_4bit": 1,
+      "context": {
+        "native_tokens": 262144,
+        "extended_tokens": null,
+        "source": "qwen35_2b_card",
+        "notes": "Model card context length is 262,144 natively. Default context is 262,144; card advises reducing it on out-of-memory errors. App serving window remains 4,096."
+      },
+      "languages": {
+        "claim": "201 languages and dialects",
+        "bengali_explicit": true,
+        "source": "qwen35_blog",
+        "notes": "Qwen3.5 blog language table lists Bengali. Card claims 201 languages and dialects."
+      },
+      "bengali_benchmark": null,
+      "bengali_benchmark_note": "No verified per-checkpoint Bengali benchmark score was located in the checked sources. Qwen3.5 small models released on 2026-03-02 and are not in the checked BnMMLU tables.",
+      "provenance": {
+        "base_model": "Qwen/Qwen3.5-2B-Base",
+        "repo_url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+        "release": "2026-03-02 (Qwen release notes)",
+        "local_status": "Not downloaded in this step. Model card type: causal language model with vision encoder; multimodal input."
+      },
+      "sources": [
+        "qwen35_2b_card",
+        "qwen35_blog",
+        "qwen_release_notes"
+      ]
+    },
+    {
+      "id": "Qwen3.5-4B",
+      "upstream_id": "Qwen/Qwen3.5-4B",
+      "publisher": "Alibaba Cloud / Qwen",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "alternative",
+      "license_id": "apache-2.0",
+      "parameters_billions": 4,
+      "parameters_basis": "Model card language-model parameters (4B). Vision encoder is not included in this count or floor.",
+      "memory_floor_gb_bf16": 8,
+      "memory_floor_gb_4bit": 2,
+      "context": {
+        "native_tokens": 262144,
+        "extended_tokens": 1010000,
+        "source": "qwen35_4b_card",
+        "notes": "Model card: 262,144 natively and extensible up to 1,010,000 tokens. Card advises keeping at least 128K context to preserve thinking capabilities. App serving window remains 4,096."
+      },
+      "languages": {
+        "claim": "201 languages and dialects",
+        "bengali_explicit": true,
+        "source": "qwen35_blog",
+        "notes": "Qwen3.5 blog language table lists Bengali."
+      },
+      "bengali_benchmark": null,
+      "bengali_benchmark_note": "No verified per-checkpoint Bengali benchmark score was located in the checked sources. Qwen3.5 small models released on 2026-03-02 and are not in the checked BnMMLU tables.",
+      "provenance": {
+        "base_model": "Qwen/Qwen3.5-4B-Base",
+        "repo_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+        "release": "2026-03-02 (Qwen release notes)",
+        "local_status": "Not downloaded in this step. Model card type: causal language model with vision encoder; thinking mode is default on."
+      },
+      "sources": [
+        "qwen35_4b_card",
+        "qwen35_blog",
+        "qwen_release_notes"
+      ]
+    },
+    {
+      "id": "Gemma-4-E2B",
+      "upstream_id": "google/gemma-4-E2B-it",
+      "publisher": "Google DeepMind",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "secondary_trial_candidate",
+      "license_id": "apache-2.0",
+      "parameters_billions": 5.1,
+      "parameters_basis": "Model card total parameters with embeddings (5.1B); 2.3B effective. Vision and audio encoders (about 150M and 300M per card) are not included in this count or floor.",
+      "memory_floor_gb_bf16": 10.2,
+      "memory_floor_gb_4bit": 2.55,
+      "context": {
+        "native_tokens": 128000,
+        "extended_tokens": null,
+        "source": "gemma4_model_card",
+        "notes": "Model card states 128K context for E2B (recorded as 128,000; exact tokenizer limit not verified in this step). App serving window remains 4,096."
+      },
+      "languages": {
+        "claim": "pre-trained on 140+ languages; out-of-the-box support for 35+ languages",
+        "bengali_explicit": null,
+        "source": "gemma4_model_card",
+        "notes": "Bengali is not named in the extracted model card text. No verified Bengali benchmark for Gemma 4 was located in the checked sources."
+      },
+      "bengali_benchmark": null,
+      "bengali_benchmark_note": "No verified per-checkpoint Bengali benchmark score was located in the checked sources.",
+      "provenance": {
+        "base_model": "google/gemma-4-E2B (pretrained variant); evaluated checkpoint is the IT variant per model card",
+        "repo_url": "https://huggingface.co/collections/google/gemma-4",
+        "release": "2026-03-31 per Gemma releases page; launch blog dated 2026-04-02",
+        "local_status": "Not downloaded in this step. Model card: text, image, and audio input; text output."
+      },
+      "sources": [
+        "gemma4_model_card",
+        "gemma4_license",
+        "gemma_releases"
+      ]
+    },
+    {
+      "id": "Gemma-4-E4B",
+      "upstream_id": "google/gemma-4-E4B-it",
+      "publisher": "Google DeepMind",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "alternative",
+      "license_id": "apache-2.0",
+      "parameters_billions": 8,
+      "parameters_basis": "Model card total parameters with embeddings (8B); 4.5B effective. Vision and audio encoders (about 150M and 300M per card) are not included in this count or floor.",
+      "memory_floor_gb_bf16": 16,
+      "memory_floor_gb_4bit": 4,
+      "context": {
+        "native_tokens": 128000,
+        "extended_tokens": null,
+        "source": "gemma4_model_card",
+        "notes": "Model card states 128K context for E4B (recorded as 128,000; exact tokenizer limit not verified in this step). App serving window remains 4,096."
+      },
+      "languages": {
+        "claim": "pre-trained on 140+ languages; out-of-the-box support for 35+ languages",
+        "bengali_explicit": null,
+        "source": "gemma4_model_card",
+        "notes": "Bengali is not named in the extracted model card text. No verified Bengali benchmark for Gemma 4 was located in the checked sources."
+      },
+      "bengali_benchmark": null,
+      "bengali_benchmark_note": "No verified per-checkpoint Bengali benchmark score was located in the checked sources.",
+      "provenance": {
+        "base_model": "google/gemma-4-E4B (pretrained variant); evaluated checkpoint is the IT variant per model card",
+        "repo_url": "https://huggingface.co/collections/google/gemma-4",
+        "release": "2026-03-31 per Gemma releases page; launch blog dated 2026-04-02",
+        "local_status": "Not downloaded in this step. Model card: text, image, and audio input; text output."
+      },
+      "sources": [
+        "gemma4_model_card",
+        "gemma4_license",
+        "gemma_releases"
+      ]
+    },
+    {
+      "id": "Gemma-3-1B-IT",
+      "upstream_id": "google/gemma-3-1b-it",
+      "publisher": "Google DeepMind",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "alternative",
+      "license_id": "gemma-terms",
+      "parameters_billions": 1,
+      "parameters_basis": "Model size label 1B; an exact parameter count is not stated in the extracted model card.",
+      "memory_floor_gb_bf16": 2,
+      "memory_floor_gb_4bit": 0.5,
+      "context": {
+        "native_tokens": 32000,
+        "extended_tokens": null,
+        "source": "gemma3_model_card",
+        "notes": "Model card states 32K context for 1B (recorded as 32,000; exact tokenizer limit not verified in this step). App serving window remains 4,096."
+      },
+      "languages": {
+        "claim": "over 140 languages",
+        "bengali_explicit": null,
+        "source": "gemma3_model_card",
+        "notes": "Bengali is not named in the extracted model card text."
+      },
+      "bengali_benchmark": {
+        "name": "BanglaMMLU",
+        "score_percent": 31,
+        "setting": "5-shot per the benchmark summary in the source",
+        "source": "liltii_blog",
+        "evidence_level": "third_party_blog",
+        "notes": "Source table reports normalized accuracy 0.31 for Gemma-3-1b-it. Third-party blog, not peer reviewed; not a measurement by this project."
+      },
+      "provenance": {
+        "base_model": "google/gemma-3-1b-pt",
+        "repo_url": "https://huggingface.co/google/gemma-3-1b-it",
+        "release": "2025-03-10 (Gemma releases page)",
+        "local_status": "Not downloaded in this step. Model card: text input and text output."
+      },
+      "sources": [
+        "gemma3_model_card",
+        "gemma_terms",
+        "gemma_releases",
+        "liltii_blog"
+      ]
+    },
+    {
+      "id": "Gemma-3-4B-IT",
+      "upstream_id": "google/gemma-3-4b-it",
+      "publisher": "Google DeepMind",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "alternative",
+      "license_id": "gemma-terms",
+      "parameters_billions": 4,
+      "parameters_basis": "Model size label 4B; an exact parameter count is not stated in the extracted model card.",
+      "memory_floor_gb_bf16": 8,
+      "memory_floor_gb_4bit": 2,
+      "context": {
+        "native_tokens": 128000,
+        "extended_tokens": null,
+        "source": "gemma3_model_card",
+        "notes": "Model card states 128K context for 4B (recorded as 128,000; exact tokenizer limit not verified in this step). App serving window remains 4,096."
+      },
+      "languages": {
+        "claim": "over 140 languages",
+        "bengali_explicit": null,
+        "source": "gemma3_model_card",
+        "notes": "Bengali is not named in the extracted model card text."
+      },
+      "bengali_benchmark": {
+        "name": "BnMMLU (BnMMLU-FULL)",
+        "score_percent": 44.07,
+        "setting": "0-shot Direct (Non-Reasoning)",
+        "source": "bnmmlu_paper",
+        "evidence_level": "peer_reviewed",
+        "notes": "Table 9 value for GEMMA-3-4B-IT. Paper evaluated open models at native precision, not on this project's CPU or quantized runtime."
+      },
+      "provenance": {
+        "base_model": "google/gemma-3-4b-pt",
+        "repo_url": "https://huggingface.co/google/gemma-3-4b-it",
+        "release": "2025-03-10 (Gemma releases page)",
+        "local_status": "Not downloaded in this step. Model card: text and image input; text output."
+      },
+      "sources": [
+        "gemma3_model_card",
+        "gemma_terms",
+        "gemma_releases",
+        "bnmmlu_paper"
+      ]
+    },
+    {
+      "id": "Llama-3.2-1B-Instruct",
+      "upstream_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "publisher": "Meta",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "not_recommended_bengali_first",
+      "license_id": "llama-3.2-community",
+      "parameters_billions": 1.23,
+      "parameters_basis": "Meta model card parameter count (1B model: 1.23B).",
+      "memory_floor_gb_bf16": 2.46,
+      "memory_floor_gb_4bit": 0.615,
+      "context": {
+        "native_tokens": 128000,
+        "extended_tokens": null,
+        "source": "llama32_model_card",
+        "notes": "Meta model card states 128k context for text models and 8k for the quantized variants (recorded as 128,000; exact tokenizer limit not verified in this step)."
+      },
+      "languages": {
+        "claim": "8 officially supported languages: English, German, French, Italian, Portuguese, Hindi, Spanish, Thai",
+        "bengali_explicit": false,
+        "source": "llama32_model_card",
+        "notes": "Bengali is not an officially supported language. The card says the model was trained on a broader language collection and may be fine-tuned for other languages under the license."
+      },
+      "bengali_benchmark": {
+        "name": "BnMMLU (BnMMLU-FULL)",
+        "score_percent": 26.69,
+        "setting": "0-shot Direct (Non-Reasoning)",
+        "source": "bnmmlu_paper",
+        "evidence_level": "peer_reviewed",
+        "notes": "Table 9 value for LLAMA-3.2-1B-INSTRUCT. Score is close to the 25% random baseline reported by the paper."
+      },
+      "provenance": {
+        "base_model": "meta-llama/Llama-3.2-1B",
+        "repo_url": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct",
+        "release": "2024-09-25 (Meta license and launch date)",
+        "local_status": "Not downloaded in this step."
+      },
+      "sources": [
+        "llama32_model_card",
+        "llama32_license",
+        "bnmmlu_paper"
+      ]
+    },
+    {
+      "id": "Llama-3.2-3B-Instruct",
+      "upstream_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "publisher": "Meta",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "not_recommended_bengali_first",
+      "license_id": "llama-3.2-community",
+      "parameters_billions": 3.21,
+      "parameters_basis": "Meta model card parameter count (3B model: 3.21B).",
+      "memory_floor_gb_bf16": 6.42,
+      "memory_floor_gb_4bit": 1.605,
+      "context": {
+        "native_tokens": 128000,
+        "extended_tokens": null,
+        "source": "llama32_model_card",
+        "notes": "Meta model card states 128k context for text models and 8k for the quantized variants (recorded as 128,000; exact tokenizer limit not verified in this step)."
+      },
+      "languages": {
+        "claim": "8 officially supported languages: English, German, French, Italian, Portuguese, Hindi, Spanish, Thai",
+        "bengali_explicit": false,
+        "source": "llama32_model_card",
+        "notes": "Bengali is not an officially supported language."
+      },
+      "bengali_benchmark": {
+        "name": "BnMMLU (BnMMLU-FULL)",
+        "score_percent": 37.68,
+        "setting": "0-shot Direct (Non-Reasoning)",
+        "source": "bnmmlu_paper",
+        "evidence_level": "peer_reviewed",
+        "notes": "Table 9 value for LLAMA-3.2-3B-INSTRUCT."
+      },
+      "provenance": {
+        "base_model": "meta-llama/Llama-3.2-3B",
+        "repo_url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+        "release": "2024-09-25 (Meta license and launch date)",
+        "local_status": "Not downloaded in this step."
+      },
+      "sources": [
+        "llama32_model_card",
+        "llama32_license",
+        "bnmmlu_paper"
+      ]
+    },
+    {
+      "id": "Phi-4-mini-instruct",
+      "upstream_id": "microsoft/Phi-4-mini-instruct",
+      "publisher": "Microsoft",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "not_recommended_bengali_first",
+      "license_id": "mit",
+      "parameters_billions": 3.8,
+      "parameters_basis": "Model card parameter count (3.8B).",
+      "memory_floor_gb_bf16": 7.6,
+      "memory_floor_gb_4bit": 1.9,
+      "context": {
+        "native_tokens": 128000,
+        "extended_tokens": null,
+        "source": "phi4mini_card",
+        "notes": "Model card states 128K token context length (recorded as 128,000; exact tokenizer limit not verified in this step)."
+      },
+      "languages": {
+        "claim": "23 listed languages: Arabic, Chinese, Czech, Danish, Dutch, English, Finnish, French, German, Hebrew, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian",
+        "bengali_explicit": false,
+        "source": "phi4mini_card",
+        "notes": "Bengali is not in the model card supported-language list. The card says the models are trained primarily on English text and other languages will have worse performance."
+      },
+      "bengali_benchmark": null,
+      "bengali_benchmark_note": "No verified per-checkpoint Bengali benchmark score for Phi-4-mini-instruct was located in the checked sources.",
+      "provenance": {
+        "base_model": "Not stated as a separate download on the card; trained between November and December 2024.",
+        "repo_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+        "release": "2025-02 per model card",
+        "local_status": "Not downloaded in this step."
+      },
+      "sources": [
+        "phi4mini_card"
+      ]
+    },
+    {
+      "id": "SmolLM2-1.7B-Instruct",
+      "upstream_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "publisher": "Hugging Face",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "recommendation": "not_recommended_bengali_first",
+      "license_id": "apache-2.0",
+      "parameters_billions": 1.7,
+      "parameters_basis": "Model card family size label 1.7B.",
+      "memory_floor_gb_bf16": 3.4,
+      "memory_floor_gb_4bit": 0.85,
+      "context": {
+        "native_tokens": 8192,
+        "extended_tokens": null,
+        "source": "smollm2_config",
+        "notes": "config.json max_position_embeddings is 8192."
+      },
+      "languages": {
+        "claim": "English",
+        "bengali_explicit": false,
+        "source": "smollm2_card",
+        "notes": "Model card limitation: 'SmolLM2 models primarily understand and generate content in English.'"
+      },
+      "bengali_benchmark": null,
+      "bengali_benchmark_note": "No verified per-checkpoint Bengali benchmark score for SmolLM2-1.7B-Instruct was verified in the checked sources.",
+      "provenance": {
+        "base_model": "HuggingFaceTB/SmolLM2-1.7B",
+        "repo_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "release": "2025-02 (SmolLM2 paper arXiv:2502.02737)",
+        "local_status": "Not downloaded in this step."
+      },
+      "sources": [
+        "smollm2_card",
+        "smollm2_config"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "Qwen2.5-3B-Instruct",
+      "upstream_id": "Qwen/Qwen2.5-3B-Instruct",
+      "publisher": "Alibaba Cloud / Qwen",
+      "weights_origin": "borrowed",
+      "original_rike_ai_weights": false,
+      "license_id": "qwen-research",
+      "reason": "Qwen Research License is non-commercial (research or evaluation only). Commercial use requires a separate license from Alibaba Cloud. It is not used for product serving or product data generation.",
+      "sources": [
+        "qwen25_3b_card",
+        "qwen25_3b_license"
+      ]
+    }
+  ]
+}

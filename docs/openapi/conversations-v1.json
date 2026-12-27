@@ -1,0 +1,265 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RIKE-AI Conversation API",
+    "version": "1.0.0",
+    "description": "Same-origin authenticated conversation API. Conversation persistence, search, archive, and delete handlers are implemented."
+  },
+  "servers": [{ "url": "/api/v1" }],
+  "paths": {
+    "/conversations": {
+      "get": {
+        "operationId": "listConversations",
+        "summary": "List conversations",
+        "parameters": [
+          { "$ref": "#/components/parameters/TenantId" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/Cursor" },
+          { "$ref": "#/components/parameters/SearchQuery" },
+          { "$ref": "#/components/parameters/ArchiveFilter" }
+        ],
+        "responses": {
+          "200": { "description": "A page ordered by most recently updated first.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ConversationPage" } } } },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "400": { "$ref": "#/components/responses/BadRequest" }
+        }
+      },
+      "post": {
+        "operationId": "createConversation",
+        "summary": "Create a conversation",
+        "parameters": [
+          { "$ref": "#/components/parameters/TenantId" },
+          { "$ref": "#/components/parameters/IdempotencyKey" }
+        ],
+        "requestBody": { "required": false, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateConversationRequest" } } } },
+        "responses": {
+          "201": { "description": "Created conversation.", "headers": { "ETag": { "$ref": "#/components/headers/ETag" } }, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Conversation" } } } },
+          "200": { "description": "Idempotent replay of the original create result.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Conversation" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "429": { "$ref": "#/components/responses/RateLimited" }
+        }
+      }
+    },
+    "/conversations/{conversationId}/messages": {
+      "parameters": [{ "$ref": "#/components/parameters/TenantId" }, { "$ref": "#/components/parameters/ConversationId" }],
+      "get": {
+        "operationId": "readMessageHistory",
+        "summary": "Read chronological message history",
+        "parameters": [{ "$ref": "#/components/parameters/Limit" }, { "$ref": "#/components/parameters/Cursor" }],
+        "responses": {
+          "200": { "description": "A chronological page of messages.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MessagePage" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "Send a user message and stream the assistant response",
+        "parameters": [{ "$ref": "#/components/parameters/IdempotencyKey" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SendMessageRequest" } } } },
+        "responses": {
+          "200": { "description": "Server-sent events: message.started, message.delta, message.completed, or error.", "content": { "text/event-stream": { "schema": { "$ref": "#/components/schemas/StreamEvent" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "413": { "$ref": "#/components/responses/PayloadTooLarge" },
+          "422": { "$ref": "#/components/responses/Unprocessable" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/TenantId" },
+        { "$ref": "#/components/parameters/ConversationId" },
+        { "$ref": "#/components/parameters/MessageId" }
+      ],
+      "patch": {
+        "operationId": "editUserMessage",
+        "summary": "Edit a user message",
+        "parameters": [{ "$ref": "#/components/parameters/IfMatch" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/EditMessageRequest" } } } },
+        "responses": {
+          "200": { "description": "Updated user message. Following messages are removed from the active branch; call regenerate to create a new reply.", "headers": { "ETag": { "$ref": "#/components/headers/ETag" } }, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Message" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "412": { "$ref": "#/components/responses/PreconditionFailed" },
+          "422": { "$ref": "#/components/responses/Unprocessable" }
+        }
+      }
+    },
+    "/conversations/{conversationId}/messages/{messageId}/regenerate": {
+      "parameters": [
+        { "$ref": "#/components/parameters/TenantId" },
+        { "$ref": "#/components/parameters/ConversationId" },
+        { "$ref": "#/components/parameters/MessageId" },
+        { "$ref": "#/components/parameters/IdempotencyKey" }
+      ],
+      "post": {
+        "operationId": "regenerateResponse",
+        "summary": "Regenerate the response at a user or assistant message position",
+        "requestBody": { "required": false, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RegenerateRequest" } } } },
+        "responses": {
+          "200": { "description": "Server-sent events with a newly generated response.", "content": { "text/event-stream": { "schema": { "$ref": "#/components/schemas/StreamEvent" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/Unprocessable" },
+          "429": { "$ref": "#/components/responses/RateLimited" },
+          "503": { "$ref": "#/components/responses/Unavailable" }
+        }
+      }
+    },
+    "/conversations/{conversationId}": {
+      "parameters": [{ "$ref": "#/components/parameters/TenantId" }, { "$ref": "#/components/parameters/ConversationId" }],
+      "patch": {
+        "operationId": "archiveConversation",
+        "summary": "Archive or restore a conversation",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "additionalProperties": false, "required": ["archived"], "properties": { "archived": { "type": "boolean" } } } } } },
+        "responses": {
+          "200": { "description": "Updated archive state.", "content": { "application/json": { "schema": { "type": "object", "required": ["archivedAt"], "properties": { "archivedAt": { "type": ["string", "null"], "format": "date-time" } } } } } },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/Unprocessable" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteConversation",
+        "summary": "Delete a conversation and its message history",
+        "responses": {
+          "200": { "description": "Deleted; response body is { ok: true }. Repeating a delete for an inaccessible or missing resource returns 404." },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "TenantId": { "name": "X-Tenant-ID", "in": "header", "required": true, "schema": { "type": "string", "format": "uuid" }, "description": "Tenant selector; server must verify membership. Never treated as authorization by itself." },
+      "ConversationId": { "name": "conversationId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+      "MessageId": { "name": "messageId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+      "Limit": { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 } },
+      "Cursor": { "name": "cursor", "in": "query", "required": false, "schema": { "type": "string", "minLength": 1, "maxLength": 2048, "pattern": "^[A-Za-z0-9_.-]+$" } },
+      "SearchQuery": { "name": "q", "in": "query", "required": false, "schema": { "type": "string", "maxLength": 100 }, "description": "Case-insensitive substring search in the conversation title and active message text." },
+      "ArchiveFilter": { "name": "archived", "in": "query", "required": false, "schema": { "type": "string", "enum": ["active", "archived", "all"], "default": "active" } },
+      "IdempotencyKey": { "name": "Idempotency-Key", "in": "header", "required": true, "schema": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[A-Za-z0-9._~-]+$" } },
+      "IfMatch": { "name": "If-Match", "in": "header", "required": true, "schema": { "type": "string", "minLength": 1, "maxLength": 128 }, "description": "ETag from the version of the message being edited." }
+    },
+    "headers": {
+      "ETag": { "description": "Opaque current version token used with If-Match.", "schema": { "type": "string" } }
+    },
+    "responses": {
+      "BadRequest": { "description": "Malformed JSON, invalid cursor, or invalid header.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Unauthorized": { "description": "No valid Supabase session.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "NotFound": { "description": "Missing resource or resource outside the authenticated tenant. These cases are indistinguishable.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Conflict": { "description": "Idempotency key conflict, duplicate in-flight operation, or operation conflict.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "PreconditionFailed": { "description": "If-Match no longer matches the message version.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Unprocessable": { "description": "Valid JSON with invalid message, attachment, or model semantics.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "PayloadTooLarge": { "description": "Request exceeds the documented message or attachment metadata bounds.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "RateLimited": { "description": "Provider or application request limit reached.", "headers": { "Retry-After": { "schema": { "type": "integer", "minimum": 0 }, "description": "Seconds until retry, only when known." } }, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "Unavailable": { "description": "Configured model service is unavailable.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } }
+    },
+    "schemas": {
+      "CreateConversationRequest": {
+        "type": "object", "additionalProperties": false,
+        "properties": { "title": { "type": "string", "minLength": 1, "maxLength": 500 } }
+      },
+      "Conversation": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "title", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" },
+          "archivedAt": { "type": ["string", "null"], "format": "date-time" },
+          "lastMessageAt": { "type": ["string", "null"], "format": "date-time" }
+        }
+      },
+      "ConversationPage": {
+        "type": "object", "additionalProperties": false, "required": ["items", "nextCursor"],
+        "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Conversation" } }, "nextCursor": { "type": ["string", "null"] } }
+      },
+      "Message": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "role", "content", "createdAt", "status"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "role": { "type": "string", "enum": ["user", "assistant"] },
+          "content": { "type": "string", "maxLength": 100000 },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "status": { "type": "string", "enum": ["complete", "stopped", "error"] },
+          "attachments": { "type": "array", "maxItems": 6, "items": { "$ref": "#/components/schemas/AttachmentMetadata" } },
+          "feedback": { "type": ["string", "null"], "enum": ["up", "down", null] },
+          "error": { "type": ["string", "null"], "maxLength": 1000 },
+          "model": { "type": "string", "maxLength": 120 }
+        }
+      },
+      "MessagePage": {
+        "type": "object", "additionalProperties": false, "required": ["items", "nextCursor"],
+        "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Message" } }, "nextCursor": { "type": ["string", "null"] } }
+      },
+      "AttachmentMetadata": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "size", "mime", "kind"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 255 },
+          "size": { "type": "integer", "minimum": 0, "maximum": 10485760 },
+          "mime": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "kind": { "type": "string", "enum": ["image", "text", "file"] }
+        }
+      },
+      "SendMessageRequest": {
+        "type": "object", "additionalProperties": false,
+        "required": ["content"],
+        "properties": {
+          "content": { "type": "string", "maxLength": 100000 },
+          "attachmentIds": { "type": "array", "maxItems": 6, "uniqueItems": true, "items": { "type": "string", "format": "uuid" } },
+          "model": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-zA-Z0-9._-]+$" },
+          "settings": { "$ref": "#/components/schemas/GenerationSettings" }
+        },
+        "anyOf": [{ "properties": { "content": { "minLength": 1 } } }, { "required": ["attachmentIds"], "properties": { "attachmentIds": { "minItems": 1 } } }]
+      },
+      "EditMessageRequest": {
+        "type": "object", "additionalProperties": false, "required": ["content"],
+        "properties": { "content": { "type": "string", "minLength": 1, "maxLength": 100000 } }
+      },
+      "RegenerateRequest": {
+        "type": "object", "additionalProperties": false,
+        "properties": { "model": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-zA-Z0-9._-]+$" }, "settings": { "$ref": "#/components/schemas/GenerationSettings" } }
+      },
+      "GenerationSettings": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "language": { "type": "string", "enum": ["auto", "bn", "en"] },
+          "responseStyle": { "type": "string", "enum": ["balanced", "concise", "detailed"] }
+        }
+      },
+      "StreamEvent": {
+        "oneOf": [
+          { "type": "object", "required": ["event", "data"], "properties": { "event": { "const": "message.started" }, "data": { "type": "object", "required": ["userMessageId", "assistantMessageId", "model"], "properties": { "userMessageId": { "type": "string", "format": "uuid" }, "assistantMessageId": { "type": "string", "format": "uuid" }, "model": { "type": "string" } } } } },
+          { "type": "object", "required": ["event", "data"], "properties": { "event": { "const": "message.delta" }, "data": { "type": "object", "required": ["text"], "properties": { "text": { "type": "string" } } } } },
+          { "type": "object", "required": ["event", "data"], "properties": { "event": { "const": "message.completed" }, "data": { "type": "object", "required": ["message"], "properties": { "message": { "$ref": "#/components/schemas/Message" } } } } },
+          { "type": "object", "required": ["event", "data"], "properties": { "event": { "const": "error" }, "data": { "$ref": "#/components/schemas/Error" } } }
+        ]
+      },
+      "Error": {
+        "type": "object", "additionalProperties": false, "required": ["code", "message", "retryable"],
+        "properties": { "code": { "type": "string", "minLength": 1, "maxLength": 80 }, "message": { "type": "string", "minLength": 1, "maxLength": 500 }, "retryable": { "type": "boolean" }, "requestId": { "type": "string", "format": "uuid" }, "details": { "type": "array", "items": { "type": "object", "required": ["field", "issue"], "properties": { "field": { "type": "string" }, "issue": { "type": "string" } } } } }
+      },
+      "ErrorEnvelope": { "type": "object", "additionalProperties": false, "required": ["error"], "properties": { "error": { "$ref": "#/components/schemas/Error" } } }
+    }
+  }
+}

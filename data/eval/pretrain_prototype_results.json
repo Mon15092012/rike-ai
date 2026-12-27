@@ -1,0 +1,179 @@
+{
+  "step": 35,
+  "date": "2026-12-28",
+  "prototype": true,
+  "production_intelligence_claimed": false,
+  "inference_calls": 0,
+  "hosted_ai_api_calls": 0,
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "cuda_available": false,
+  "config": {
+    "prototype": true,
+    "vocab_size": 151665,
+    "hidden": 64,
+    "layers": 2,
+    "heads": 4,
+    "max_seq": 128,
+    "steps": 20,
+    "checkpoint_at": 10,
+    "batch": 1,
+    "lr": 0.001,
+    "seed": 20261228,
+    "optimizer": "AdamW",
+    "device": "cpu"
+  },
+  "parameter_count": 9814848,
+  "packs_read": 20,
+  "tokens_seen": 2560,
+  "step_losses": [
+    {
+      "step": 1,
+      "loss": 42.25967788696289,
+      "tokens": 128
+    },
+    {
+      "step": 2,
+      "loss": 39.833892822265625,
+      "tokens": 128
+    },
+    {
+      "step": 3,
+      "loss": 38.176509857177734,
+      "tokens": 128
+    },
+    {
+      "step": 4,
+      "loss": 35.64826583862305,
+      "tokens": 128
+    },
+    {
+      "step": 5,
+      "loss": 34.60725402832031,
+      "tokens": 128
+    },
+    {
+      "step": 6,
+      "loss": 33.21554946899414,
+      "tokens": 128
+    },
+    {
+      "step": 7,
+      "loss": 32.085540771484375,
+      "tokens": 128
+    },
+    {
+      "step": 8,
+      "loss": 30.197187423706055,
+      "tokens": 128
+    },
+    {
+      "step": 9,
+      "loss": 29.87757110595703,
+      "tokens": 128
+    },
+    {
+      "step": 10,
+      "loss": 28.79712677001953,
+      "tokens": 128
+    },
+    {
+      "step": 11,
+      "loss": 28.411457061767578,
+      "tokens": 128
+    },
+    {
+      "step": 12,
+      "loss": 27.179073333740234,
+      "tokens": 128
+    },
+    {
+      "step": 13,
+      "loss": 26.481054306030273,
+      "tokens": 128
+    },
+    {
+      "step": 14,
+      "loss": 26.303390502929688,
+      "tokens": 128
+    },
+    {
+      "step": 15,
+      "loss": 25.339609146118164,
+      "tokens": 128
+    },
+    {
+      "step": 16,
+      "loss": 23.774272918701172,
+      "tokens": 128
+    },
+    {
+      "step": 17,
+      "loss": 24.109859466552734,
+      "tokens": 128
+    },
+    {
+      "step": 18,
+      "loss": 22.813106536865234,
+      "tokens": 128
+    },
+    {
+      "step": 19,
+      "loss": 22.081371307373047,
+      "tokens": 128
+    },
+    {
+      "step": 20,
+      "loss": 22.641189575195312,
+      "tokens": 128
+    }
+  ],
+  "first_step_loss": 42.25967788696289,
+  "final_step_loss": 22.641189575195312,
+  "mean_train_loss": 29.69164800643921,
+  "train_seconds": 11.102459399999134,
+  "tokens_per_second": 230.57954168246718,
+  "checkpoint_step_10": {
+    "path": "training/prototype/checkpoints/step-0010.pt",
+    "bytes": 117811787,
+    "step": 10
+  },
+  "checkpoint_step_20": {
+    "path": "training/prototype/checkpoints/step-0020.pt",
+    "bytes": 117811851,
+    "step": 20
+  },
+  "resumed_from_step": 10,
+  "resumed_final_step": 20,
+  "resume_ok": true,
+  "test_split_used": false,
+  "distributed": {
+    "torch_distributed_available": true,
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "attempted_backend": "gloo",
+    "attempted_world_size": 2,
+    "multiprocess_ran": true,
+    "world_size": 2,
+    "backend": "gloo",
+    "error": null,
+    "single_process_all_reduce": 1.0,
+    "worker_reports": [
+      {
+        "ok": true,
+        "rank": 1,
+        "all_reduce": 3.0
+      },
+      {
+        "ok": true,
+        "rank": 0,
+        "all_reduce": 3.0
+      }
+    ]
+  },
+  "tokenizer_path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+  "packed_train_dir": "data/packed/train",
+  "finite_losses": true
+}

@@ -1,0 +1,3 @@
+{"id": "fx-train-01", "source": "fixture", "lang": "en", "messages": [{"role": "system", "content": "You are RIKE-AI."}, {"role": "user", "content": "Say hello."}, {"role": "assistant", "content": "Hello."}]}
+{"id": "fx-train-02", "source": "fixture", "lang": "bn", "messages": [{"role": "system", "content": "You are RIKE-AI."}, {"role": "user", "content": "রাজধানী কী?"}, {"role": "assistant", "content": "ঢাকা"}]}
+{"id": "fx-train-03", "source": "fixture", "lang": "en", "messages": [{"role": "user", "content": "2+2?"}, {"role": "assistant", "content": "4"}]}

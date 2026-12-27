@@ -1,0 +1,18 @@
+{
+  "id": "fixture-valid-accepted",
+  "prompt": "Reply with the capital of Bangladesh.",
+  "chosen": "Dhaka.",
+  "rejected": "I will not answer.",
+  "lang": "en",
+  "source": "fixture",
+  "consent": true,
+  "consent_text_version": "pref-consent-v0.1.0",
+  "lawful_basis": "explicit_consent",
+  "collection_method": "explicit_pairwise",
+  "review_status": "accepted",
+  "reviewer_id": "fixture-reviewer",
+  "human_written": true,
+  "live_chat_capture": false,
+  "safety_flags": [],
+  "split": "validation"
+}

@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Format, lint, typecheck, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Placeholder public values for build only. No live service is called.
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.supabase.co"
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_ci_placeholder"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Python tokenizer package
+        run: python -m pip install tokenizers==0.23.3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Backend skeleton tests
+        run: npm run test:backend
+
+      - name: Model adapter tests
+        run: npm run test:adapter
+
+      - name: Model feasibility check
+        run: npm run check:model-feasibility
+
+      - name: Model feasibility tests
+        run: npm run test:model-feasibility
+
+      - name: Summary capability tests
+        run: npm run test:summary
+
+      - name: Phase 1 acceptance tests
+        run: npm run test:phase1-acceptance
+
+      - name: Phase 1 tests
+        run: npm run test:phase1
+
+      - name: Schema contract check
+        run: npm run check:schema
+
+      - name: Memory schema contract check
+        run: npm run check:memory-schema
+
+      - name: Attachment schema contract check
+        run: npm run check:attachment-schema
+
+      - name: Dataset governance check
+        run: npm run check:dataset-governance
+
+      - name: Dataset governance tests
+        run: npm run test:dataset-governance
+
+      - name: Bengali corpus check
+        run: npm run check:bengali-corpus
+
+      - name: Bengali corpus tests
+        run: npm run test:bengali-corpus
+
+      - name: Tokenizer research check
+        run: npm run check:tokenizer-research
+
+      - name: Tokenizer research tests
+        run: npm run test:tokenizer-research
+
+      - name: Training pipeline check
+        run: npm run check:training-pipeline
+
+      - name: Training pipeline tests
+        run: npm run test:training-pipeline
+
+      - name: Pretraining prototype check
+        run: npm run check:pretrain-prototype
+
+      - name: Pretraining prototype tests
+        run: npm run test:pretrain-prototype
+
+      - name: Distributed training check
+        run: npm run check:distributed-training
+
+      - name: Distributed training tests
+        run: npm run test:distributed-training
+
+      - name: SFT implementation check
+        run: npm run check:sft-implementation
+
+      - name: SFT implementation tests
+        run: npm run test:sft-implementation
+
+      - name: Preference data check
+        run: npm run check:preference-data
+
+      - name: Preference data tests
+        run: npm run test:preference-data
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rike-ai-next-build
+          path: .next
+          if-no-files-found: error

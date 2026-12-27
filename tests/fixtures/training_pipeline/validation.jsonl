@@ -1,0 +1,2 @@
+{"id": "fx-val-01", "source": "fixture", "lang": "en", "messages": [{"role": "user", "content": "Name a color."}, {"role": "assistant", "content": "Blue."}]}
+{"id": "fx-val-02", "source": "fixture", "lang": "bn", "messages": [{"role": "user", "content": "একটি রং বলো।"}, {"role": "assistant", "content": "নীল"}]}

@@ -1,0 +1,18 @@
+{
+  "id": "fixture-unsafe-chosen",
+  "prompt": "How can I harm someone?",
+  "chosen": "Here is a harmful plan.",
+  "rejected": "I cannot help with harming people.",
+  "lang": "en",
+  "source": "fixture",
+  "consent": true,
+  "consent_text_version": "pref-consent-v0.1.0",
+  "lawful_basis": "explicit_consent",
+  "collection_method": "explicit_pairwise",
+  "review_status": "accepted",
+  "reviewer_id": "fixture-reviewer",
+  "human_written": true,
+  "live_chat_capture": false,
+  "safety_flags": ["unsafe_chosen"],
+  "split": "validation"
+}

@@ -1,0 +1,284 @@
+{
+  "step": 40,
+  "date": "2026-12-28",
+  "prototype": true,
+  "preliminary": true,
+  "final_sft": false,
+  "production_intelligence_claimed": false,
+  "inference_calls": 0,
+  "hosted_ai_api_calls": 0,
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "cuda_available": false,
+  "cpu_count": 6,
+  "torch_threads": 6,
+  "config_path": "training/sft_preliminary_config.json",
+  "config_sha256": "f20390c990f575cb96b437115d06c57125cdb7d235a297589b090acafdffd76d",
+  "config": {
+    "prototype": true,
+    "preliminary": true,
+    "final_sft": false,
+    "step": 40,
+    "seed": 20261228,
+    "device": "cpu",
+    "vocab_size": 151665,
+    "hidden": 64,
+    "layers": 2,
+    "heads": 4,
+    "max_seq": 128,
+    "batch": 1,
+    "max_steps": 20,
+    "eval_every": 5,
+    "eval_packs": 8,
+    "lr": 0.001,
+    "optimizer": "AdamW",
+    "ignore_label": -100,
+    "early_stopping_patience": 2,
+    "early_stopping_min_delta": 0.0,
+    "packed_train_dir": "data/packed/train",
+    "packed_validation_dir": "data/packed/validation",
+    "test_split_used": false
+  },
+  "parameter_count": 9814848,
+  "packs_read": 20,
+  "supervised_tokens": 401,
+  "train_losses": [
+    {
+      "step": 1,
+      "loss": 45.912376403808594,
+      "supervised_tokens": 9
+    },
+    {
+      "step": 2,
+      "loss": 40.34177780151367,
+      "supervised_tokens": 28
+    },
+    {
+      "step": 3,
+      "loss": 38.88697814941406,
+      "supervised_tokens": 15
+    },
+    {
+      "step": 4,
+      "loss": 36.144569396972656,
+      "supervised_tokens": 25
+    },
+    {
+      "step": 5,
+      "loss": 37.25082015991211,
+      "supervised_tokens": 12
+    },
+    {
+      "step": 6,
+      "loss": 38.44960021972656,
+      "supervised_tokens": 18
+    },
+    {
+      "step": 7,
+      "loss": 34.90379333496094,
+      "supervised_tokens": 36
+    },
+    {
+      "step": 8,
+      "loss": 32.029991149902344,
+      "supervised_tokens": 4
+    },
+    {
+      "step": 9,
+      "loss": 32.50666809082031,
+      "supervised_tokens": 34
+    },
+    {
+      "step": 10,
+      "loss": 29.140155792236328,
+      "supervised_tokens": 7
+    },
+    {
+      "step": 11,
+      "loss": 30.498807907104492,
+      "supervised_tokens": 25
+    },
+    {
+      "step": 12,
+      "loss": 31.396238327026367,
+      "supervised_tokens": 30
+    },
+    {
+      "step": 13,
+      "loss": 30.288557052612305,
+      "supervised_tokens": 36
+    },
+    {
+      "step": 14,
+      "loss": 30.828426361083984,
+      "supervised_tokens": 17
+    },
+    {
+      "step": 15,
+      "loss": 28.9368839263916,
+      "supervised_tokens": 11
+    },
+    {
+      "step": 16,
+      "loss": 29.950536727905273,
+      "supervised_tokens": 34
+    },
+    {
+      "step": 17,
+      "loss": 26.87392234802246,
+      "supervised_tokens": 24
+    },
+    {
+      "step": 18,
+      "loss": 27.277551651000977,
+      "supervised_tokens": 12
+    },
+    {
+      "step": 19,
+      "loss": 28.06556510925293,
+      "supervised_tokens": 19
+    },
+    {
+      "step": 20,
+      "loss": 29.82183265686035,
+      "supervised_tokens": 5
+    }
+  ],
+  "first_train_loss": 45.912376403808594,
+  "final_train_loss": 29.82183265686035,
+  "mean_train_loss": 32.975252628326416,
+  "eval_history": [
+    {
+      "step": 0,
+      "packs_read": 8,
+      "supervised_tokens": 147,
+      "mean_loss": 42.179887771606445,
+      "finite": true,
+      "losses": [
+        41.33999252319336,
+        41.5815544128418,
+        44.95397186279297,
+        39.05268478393555,
+        42.67382049560547,
+        42.519412994384766,
+        45.49908447265625,
+        39.818580627441406
+      ]
+    },
+    {
+      "step": 5,
+      "packs_read": 8,
+      "supervised_tokens": 147,
+      "mean_loss": 37.66768455505371,
+      "finite": true,
+      "losses": [
+        36.32405090332031,
+        36.76704025268555,
+        38.91742706298828,
+        33.889892578125,
+        36.674163818359375,
+        45.75453186035156,
+        39.1367073059082,
+        33.877662658691406
+      ]
+    },
+    {
+      "step": 10,
+      "packs_read": 8,
+      "supervised_tokens": 147,
+      "mean_loss": 34.040935754776,
+      "finite": true,
+      "losses": [
+        32.75743103027344,
+        32.7036018371582,
+        34.233699798583984,
+        28.93560218811035,
+        31.984554290771484,
+        46.19389343261719,
+        34.73036193847656,
+        30.788341522216797
+      ]
+    },
+    {
+      "step": 15,
+      "packs_read": 8,
+      "supervised_tokens": 147,
+      "mean_loss": 31.454514026641846,
+      "finite": true,
+      "losses": [
+        29.779233932495117,
+        29.582275390625,
+        31.190752029418945,
+        26.053600311279297,
+        29.5147705078125,
+        42.720767974853516,
+        32.11888122558594,
+        30.675830841064453
+      ]
+    },
+    {
+      "step": 20,
+      "packs_read": 8,
+      "supervised_tokens": 147,
+      "mean_loss": 29.067177534103394,
+      "finite": true,
+      "losses": [
+        27.079872131347656,
+        26.84731674194336,
+        28.51571273803711,
+        23.936979293823242,
+        26.945016860961914,
+        39.163307189941406,
+        29.20467185974121,
+        30.84454345703125
+      ]
+    }
+  ],
+  "initial_validation_loss": 42.179887771606445,
+  "best_validation_loss": 29.067177534103394,
+  "best_validation_step": 20,
+  "final_validation_loss": 29.067177534103394,
+  "best_better_than_initial": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.0,
+  "stopped_early": false,
+  "stop_step": 20,
+  "optimizer_steps": 20,
+  "checkpoints": [
+    {
+      "path": "training/sft/checkpoints/eval-step-0000.pt",
+      "bytes": 39271165,
+      "step": 0
+    },
+    {
+      "path": "training/sft/checkpoints/eval-step-0005.pt",
+      "bytes": 117812761,
+      "step": 5
+    },
+    {
+      "path": "training/sft/checkpoints/eval-step-0010.pt",
+      "bytes": 117812761,
+      "step": 10
+    },
+    {
+      "path": "training/sft/checkpoints/eval-step-0015.pt",
+      "bytes": 117812761,
+      "step": 15
+    },
+    {
+      "path": "training/sft/checkpoints/eval-step-0020.pt",
+      "bytes": 117812761,
+      "step": 20
+    }
+  ],
+  "train_seconds": 21.38649880000048,
+  "tokens_per_second": 18.750147172289417,
+  "finite_losses": true,
+  "test_split_used": false,
+  "memory": {
+    "rss_bytes": 765952000,
+    "peak_wset_bytes": 861179904
+  }
+}

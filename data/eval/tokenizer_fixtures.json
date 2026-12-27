@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "step": 15,
+  "description": "Representative tokenizer fixtures for Bengali, English, code, and mixed text. These strings are test inputs, not user chats.",
+  "required_categories": [
+    "bengali_script",
+    "conjunct",
+    "diacritic",
+    "punctuation",
+    "english",
+    "code",
+    "mixed"
+  ],
+  "extra_categories": [
+    "banglish",
+    "numerals"
+  ],
+  "fixtures": [
+    {
+      "id": "bn-01",
+      "category": "bengali_script",
+      "text": "বাংলা"
+    },
+    {
+      "id": "bn-02",
+      "category": "bengali_script",
+      "text": "ঢাকা"
+    },
+    {
+      "id": "bn-03",
+      "category": "bengali_script",
+      "text": "বাংলাদেশের রাজধানী ঢাকা।"
+    },
+    {
+      "id": "bn-04",
+      "category": "bengali_script",
+      "text": "আমি প্রতিদিন সকালে ভাত খাই।"
+    },
+    {
+      "id": "bn-05",
+      "category": "bengali_script",
+      "text": "নদীটি গ্রামের পাশ দিয়ে বয়ে গেছে।"
+    },
+    {
+      "id": "cj-01",
+      "category": "conjunct",
+      "text": "ক্ষ"
+    },
+    {
+      "id": "cj-02",
+      "category": "conjunct",
+      "text": "জ্ঞান"
+    },
+    {
+      "id": "cj-03",
+      "category": "conjunct",
+      "text": "শ্রদ্ধা"
+    },
+    {
+      "id": "cj-04",
+      "category": "conjunct",
+      "text": "ক্ষুদ্র জ্ঞান ও শ্রদ্ধা একসাথে থাকা দরকার।"
+    },
+    {
+      "id": "cj-05",
+      "category": "conjunct",
+      "text": "স্ত্রী শিক্ষা এবং বিদ্যুৎ সরবরাহ।"
+    },
+    {
+      "id": "cj-06",
+      "category": "conjunct",
+      "text": "লক্ষ্য পূরণ করতে হলে ধৈর্য লাগে।"
+    },
+    {
+      "id": "dc-01",
+      "category": "diacritic",
+      "text": "কা কি কী কু কূ কৃ কে কৈ কো কৌ"
+    },
+    {
+      "id": "dc-02",
+      "category": "diacritic",
+      "text": "চাঁদ উঠেছে।"
+    },
+    {
+      "id": "dc-03",
+      "category": "diacritic",
+      "text": "দুঃখের পরেও আশা থাকে।"
+    },
+    {
+      "id": "dc-04",
+      "category": "diacritic",
+      "text": "পড়াশোনায় মনোযোগ দাও।"
+    },
+    {
+      "id": "dc-05",
+      "category": "diacritic",
+      "text": "বাংলা ভাষায় ঁ ং ঃ চিহ্নগুলো অর্থ বদলায়।"
+    },
+    {
+      "id": "dc-06",
+      "category": "diacritic",
+      "text": "cafe\u0301 versus café"
+    },
+    {
+      "id": "dc-07",
+      "category": "diacritic",
+      "text": "ড় ঢ় য় versus ড\u09bc ঢ\u09bc য\u09bc"
+    },
+    {
+      "id": "pn-01",
+      "category": "punctuation",
+      "text": "আজ আকাশ পরিষ্কার।"
+    },
+    {
+      "id": "pn-02",
+      "category": "punctuation",
+      "text": "তুমি কি আসবে?"
+    },
+    {
+      "id": "pn-03",
+      "category": "punctuation",
+      "text": "সাবধান!"
+    },
+    {
+      "id": "pn-04",
+      "category": "punctuation",
+      "text": "সে বলল, “আমি কাল আসব।”"
+    },
+    {
+      "id": "pn-05",
+      "category": "punctuation",
+      "text": "তালিকা: চাল, ডাল, তেল; তারপর বাজার।"
+    },
+    {
+      "id": "pn-06",
+      "category": "punctuation",
+      "text": "Wait — what? Yes: done."
+    },
+    {
+      "id": "en-01",
+      "category": "english",
+      "text": "Hello, world!"
+    },
+    {
+      "id": "en-02",
+      "category": "english",
+      "text": "The capital of Bangladesh is Dhaka."
+    },
+    {
+      "id": "en-03",
+      "category": "english",
+      "text": "Photosynthesis converts light into chemical energy."
+    },
+    {
+      "id": "en-04",
+      "category": "english",
+      "text": "Please explain the difference between a list and a tuple."
+    },
+    {
+      "id": "en-05",
+      "category": "english",
+      "text": "A short note: keep the answer clear and do not invent facts."
+    },
+    {
+      "id": "cd-01",
+      "category": "code",
+      "text": "def add(a, b):\n    return a + b\n"
+    },
+    {
+      "id": "cd-02",
+      "category": "code",
+      "text": "const total = items.map((item) => item.price).reduce((a, b) => a + b, 0);"
+    },
+    {
+      "id": "cd-03",
+      "category": "code",
+      "text": "SELECT id, name FROM users WHERE active = 1;"
+    },
+    {
+      "id": "cd-04",
+      "category": "code",
+      "text": "for i in range(3):\n    print(i)\n"
+    },
+    {
+      "id": "cd-05",
+      "category": "code",
+      "text": "if __name__ == \"__main__\":\n    main()\n"
+    },
+    {
+      "id": "mx-01",
+      "category": "mixed",
+      "text": "আমার নাম Rizooan. Ei code ta ki kore?"
+    },
+    {
+      "id": "mx-02",
+      "category": "mixed",
+      "text": "Please explain এই ফাংশনটা সহজ বাংলায়।"
+    },
+    {
+      "id": "mx-03",
+      "category": "mixed",
+      "text": "বাংলাদেশ GDP কত, আর per capita income কী?"
+    },
+    {
+      "id": "mx-04",
+      "category": "mixed",
+      "text": "এই error টা: TypeError: cannot read property. Fix korte parba?"
+    },
+    {
+      "id": "mx-05",
+      "category": "mixed",
+      "text": "র‍্যাব শব্দে ZWJ/ZWNJ থাকলে tokenizer কী করে?"
+    },
+    {
+      "id": "mx-06",
+      "category": "mixed",
+      "text": "অ্যা vs অ\u200c্যা in mixed বাংলা English"
+    },
+    {
+      "id": "bl-01",
+      "category": "banglish",
+      "text": "Amar naam Rizooan."
+    },
+    {
+      "id": "bl-02",
+      "category": "banglish",
+      "text": "Ei code ta ki kore? Briefly explain."
+    },
+    {
+      "id": "bl-03",
+      "category": "banglish",
+      "text": "Tumi kemon acho? Ajke office e jabo."
+    },
+    {
+      "id": "bl-04",
+      "category": "banglish",
+      "text": "Doya kore eta abar check koro."
+    },
+    {
+      "id": "nm-01",
+      "category": "numerals",
+      "text": "১২ + ৮ = ২০"
+    },
+    {
+      "id": "nm-02",
+      "category": "numerals",
+      "text": "12 + 8 = 20"
+    },
+    {
+      "id": "nm-03",
+      "category": "numerals",
+      "text": "মোট খরচ ৳১,২৫০.৫০"
+    },
+    {
+      "id": "nm-04",
+      "category": "numerals",
+      "text": "Date: 2026-12-28 / ২৮ ডিসেম্বর ২০২৬"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"id": "", "source": "fixture", "lang": "en", "messages": [{"role": "user", "content": "Hi"}, {"role": "assistant", "content": "Hello"}]}
+{"id": "fx-bad-02", "source": "fixture", "lang": "en", "messages": [{"role": "user", "content": "Hi"}]}

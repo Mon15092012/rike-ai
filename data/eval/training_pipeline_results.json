@@ -1,0 +1,114 @@
+{
+  "step": 34,
+  "date": "2026-12-28",
+  "inference_calls": 0,
+  "hosted_ai_api_calls": 0,
+  "pipeline_run_seconds": 86.9688941000004,
+  "decision": "pipeline_ready",
+  "row_counts": {
+    "train": 58078,
+    "validation": 6454,
+    "test": 6190
+  },
+  "filtered_row_counts": {
+    "train": 58078,
+    "validation": 6454,
+    "test": 6127
+  },
+  "dropped_rows": {
+    "train": 0,
+    "validation": 0,
+    "test": 63
+  },
+  "pack_counts": {
+    "train": 36482,
+    "validation": 4070,
+    "test": 4192
+  },
+  "truncated_examples": {
+    "train": 8504,
+    "validation": 933,
+    "test": 1217
+  },
+  "packed_tokens": {
+    "train": 30766043,
+    "validation": 3412887,
+    "test": 3496500
+  },
+  "raw_leakage": {
+    "shared_ids": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "shared_content_keys": {
+      "train_validation": 0,
+      "train_test": 56,
+      "validation_test": 6
+    },
+    "overlapping_rows": {
+      "validation_rows_in_train": 0,
+      "train_rows_in_validation": 0,
+      "test_rows_in_train": 56,
+      "train_rows_in_test": 57,
+      "test_rows_in_validation": 6,
+      "validation_rows_in_test": 6
+    },
+    "duplicate_ids_inside_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "total_leakage_events": 62
+  },
+  "leakage": {
+    "shared_ids": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "shared_content_keys": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "overlapping_rows": {
+      "validation_rows_in_train": 0,
+      "train_rows_in_validation": 0,
+      "test_rows_in_train": 0,
+      "train_rows_in_test": 0,
+      "test_rows_in_validation": 0,
+      "validation_rows_in_test": 0
+    },
+    "duplicate_ids_inside_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "total_leakage_events": 0
+  },
+  "source_fingerprints": {
+    "train": {
+      "path": "data/train.jsonl",
+      "bytes": 109255163,
+      "sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa"
+    },
+    "validation": {
+      "path": "data/validation.jsonl",
+      "bytes": 12066509,
+      "sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9"
+    },
+    "test": {
+      "path": "data/eval/eval_full.jsonl",
+      "bytes": 12168046,
+      "sha256": "a2ff5d9606f40bd5b72996175e65487a9ab3bcc76d1550df92c1cd970d5fd608"
+    },
+    "tokenizer": {
+      "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    }
+  },
+  "manifest_path": "data/dataset_pipeline_manifest.json",
+  "packed_dir": "data/packed"
+}

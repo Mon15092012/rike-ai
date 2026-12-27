@@ -1,0 +1,226 @@
+{
+  "schema_version": "v0.1.0",
+  "date": "2026-12-28",
+  "decision": "pipeline_ready",
+  "max_seq_len": 1024,
+  "shard_counts": {
+    "train": 8,
+    "validation": 2,
+    "test": 2
+  },
+  "tokenizer": {
+    "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+    "bytes": 7031645,
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "sources": {
+    "train": {
+      "path": "data/train.jsonl",
+      "bytes": 109255163,
+      "sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa"
+    },
+    "validation": {
+      "path": "data/validation.jsonl",
+      "bytes": 12066509,
+      "sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9"
+    },
+    "test": {
+      "path": "data/eval/eval_full.jsonl",
+      "bytes": 12168046,
+      "sha256": "a2ff5d9606f40bd5b72996175e65487a9ab3bcc76d1550df92c1cd970d5fd608"
+    }
+  },
+  "row_counts": {
+    "train": 58078,
+    "validation": 6454,
+    "test": 6190
+  },
+  "filtered_row_counts": {
+    "train": 58078,
+    "validation": 6454,
+    "test": 6127
+  },
+  "dropped_rows": {
+    "train": 0,
+    "validation": 0,
+    "test": 63
+  },
+  "pack_counts": {
+    "train": 36482,
+    "validation": 4070,
+    "test": 4192
+  },
+  "truncated_examples": {
+    "train": 8504,
+    "validation": 933,
+    "test": 1217
+  },
+  "packed_tokens": {
+    "train": 30766043,
+    "validation": 3412887,
+    "test": 3496500
+  },
+  "raw_leakage": {
+    "shared_ids": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "shared_content_keys": {
+      "train_validation": 0,
+      "train_test": 56,
+      "validation_test": 6
+    },
+    "overlapping_rows": {
+      "validation_rows_in_train": 0,
+      "train_rows_in_validation": 0,
+      "test_rows_in_train": 56,
+      "train_rows_in_test": 57,
+      "test_rows_in_validation": 6,
+      "validation_rows_in_test": 6
+    },
+    "duplicate_ids_inside_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "total_leakage_events": 62
+  },
+  "leakage": {
+    "shared_ids": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "shared_content_keys": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "overlapping_rows": {
+      "validation_rows_in_train": 0,
+      "train_rows_in_validation": 0,
+      "test_rows_in_train": 0,
+      "train_rows_in_test": 0,
+      "test_rows_in_validation": 0,
+      "validation_rows_in_test": 0
+    },
+    "duplicate_ids_inside_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "total_leakage_events": 0
+  },
+  "filtered_sources": {
+    "train": {
+      "path": "data/packed/filtered/train.jsonl",
+      "bytes": 109255163,
+      "sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa"
+    },
+    "validation": {
+      "path": "data/packed/filtered/validation.jsonl",
+      "bytes": 12066509,
+      "sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9"
+    },
+    "test": {
+      "path": "data/packed/filtered/test.jsonl",
+      "bytes": 12034642,
+      "sha256": "cdce0f78cc16acec865ddafea670ccab07d6ac5162903701ce65df5b13fcaa77"
+    },
+    "tokenizer": {
+      "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    }
+  },
+  "shards": {
+    "train": [
+      {
+        "path": "data/packed/train/shard-000.jsonl",
+        "rows": 4561,
+        "bytes": 47206214,
+        "sha256": "3571aa10a4ea458383ee78071002911a54752135a6020c38aca8d3e6550d105f"
+      },
+      {
+        "path": "data/packed/train/shard-001.jsonl",
+        "rows": 4561,
+        "bytes": 47234837,
+        "sha256": "4b71c01dca41abe22364075beab079744052a827caa5ede11bc5e9f63340c846"
+      },
+      {
+        "path": "data/packed/train/shard-002.jsonl",
+        "rows": 4560,
+        "bytes": 47255270,
+        "sha256": "ec4425e3c4fb26b1ae2fed408cdbf6f9312d9d53d8786f687413b312cde82cad"
+      },
+      {
+        "path": "data/packed/train/shard-003.jsonl",
+        "rows": 4560,
+        "bytes": 47081384,
+        "sha256": "db080588c0481812aca59fa6fa6643212ee5380e633aa59cfb8d417345c71733"
+      },
+      {
+        "path": "data/packed/train/shard-004.jsonl",
+        "rows": 4560,
+        "bytes": 47167023,
+        "sha256": "a8a0bcde9186699320b263bdefc0bc72c0cf61a465ce4651454b18ae53ecf553"
+      },
+      {
+        "path": "data/packed/train/shard-005.jsonl",
+        "rows": 4560,
+        "bytes": 47339606,
+        "sha256": "01ae0bef06bdcee33c77dcd5a6534ecd69cb80cc6949bbe86dada64363e31451"
+      },
+      {
+        "path": "data/packed/train/shard-006.jsonl",
+        "rows": 4560,
+        "bytes": 46916511,
+        "sha256": "cdf3a0a501ff86ba0d08b410ca33af67bb3f3e0a52200365beb28613b542524c"
+      },
+      {
+        "path": "data/packed/train/shard-007.jsonl",
+        "rows": 4560,
+        "bytes": 47063774,
+        "sha256": "4f9f76073a517a4416e6533e5132d02a4214a5539372dd9c35fd03d047ca6386"
+      }
+    ],
+    "validation": [
+      {
+        "path": "data/packed/validation/shard-000.jsonl",
+        "rows": 2035,
+        "bytes": 20874861,
+        "sha256": "d48d025d3b2515b3eb778efb609476468a72883340f9cc5edf977f171701f720"
+      },
+      {
+        "path": "data/packed/validation/shard-001.jsonl",
+        "rows": 2035,
+        "bytes": 21005611,
+        "sha256": "fcf02369f75d141d6cdfb0cb5588be6d93bc84253f7191b2511943428965c2fb"
+      }
+    ],
+    "test": [
+      {
+        "path": "data/packed/test/shard-000.jsonl",
+        "rows": 2096,
+        "bytes": 21368176,
+        "sha256": "3193ad19a66d8777bccba98690556c3552cbb6221f3f8397c395b1d99a69a9b4"
+      },
+      {
+        "path": "data/packed/test/shard-001.jsonl",
+        "rows": 2096,
+        "bytes": 21664440,
+        "sha256": "4997552cda55d76784f17e4d2bfcc0353c58326af8950e7b1bda47bd2b99e0c2"
+      }
+    ]
+  },
+  "config": {
+    "sort_by_id": true,
+    "pack_across_splits": false,
+    "pad_packed_rows": false,
+    "label_ignore_index": -100,
+    "chat_template": "qwen_im_start",
+    "add_special_tokens": false,
+    "append_endoftext": true
+  }
+}

@@ -1,0 +1,1941 @@
+{
+  "step": 32,
+  "date": "2026-12-28",
+  "seed": 20261228,
+  "inference_calls": 0,
+  "hosted_ai_api_calls": 0,
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "tokenizers_version": "0.23.3",
+  "sentencepiece_available": true,
+  "sentencepiece_version": "0.2.3",
+  "research_run_seconds": 161.32608450000043,
+  "config": {
+    "seed": 20261228,
+    "hf_seed_applied": false,
+    "hf_seed_note": "Hugging Face tokenizers trainers used in this step do not accept the recorded seed. Training order is the corpus file order.",
+    "algorithm_vocab": 16000,
+    "allocation_vocabs": [
+      8000,
+      16000
+    ],
+    "hf_normalizer": "NFC",
+    "hf_bpe_pre_tokenizer": "Whitespace",
+    "hf_unigram_pre_tokenizer": "Whitespace",
+    "hf_byte_bpe_pre_tokenizer": "ByteLevel",
+    "hf_byte_bpe_add_prefix_space": false,
+    "sentencepiece_model_type": "unigram",
+    "sentencepiece_normalization": "identity",
+    "sentencepiece_character_coverage": 1.0,
+    "sentencepiece_shuffle_input_sentence": false,
+    "sentencepiece_num_threads": 1,
+    "sentencepiece_max_sentence_length": 4192,
+    "corpus_text": "train user and assistant messages; system skipped; newlines flattened to spaces",
+    "serving_window": 4096
+  },
+  "corpus_profile": {
+    "train": {
+      "rows": 58078,
+      "nonempty_texts": 58078,
+      "chars": 48120534,
+      "lang_counts": {
+        "bn": 27450,
+        "en": 30590,
+        "und": 38
+      },
+      "source_counts": {
+        "aya": 2469,
+        "banglaquad": 14725,
+        "bquad": 9884,
+        "dolly": 13489,
+        "gsm8k": 6718,
+        "mbpp": 418,
+        "oasst2": 4840,
+        "tydiqa": 5497,
+        "user": 38
+      },
+      "script_counts": {
+        "bengali_script": 24814,
+        "latin_script": 30593,
+        "mixed_script": 2658,
+        "other_script": 13
+      },
+      "rows_with_hasant": 27461,
+      "rows_with_selected_marks": 27469
+    },
+    "validation": {
+      "rows": 6454,
+      "nonempty_texts": 6454,
+      "chars": 5321553,
+      "lang_counts": {
+        "bn": 3048,
+        "en": 3404,
+        "und": 2
+      },
+      "source_counts": {
+        "aya": 285,
+        "banglaquad": 1627,
+        "bquad": 1128,
+        "dolly": 1506,
+        "gsm8k": 755,
+        "mbpp": 46,
+        "oasst2": 517,
+        "tydiqa": 588,
+        "user": 2
+      },
+      "script_counts": {
+        "bengali_script": 2743,
+        "latin_script": 3405,
+        "mixed_script": 306
+      },
+      "rows_with_hasant": 3049,
+      "rows_with_selected_marks": 3049
+    }
+  },
+  "corpus": {
+    "path": "training/tokenizer/work/train_corpus.txt",
+    "lines": 58078,
+    "bytes": 84519447,
+    "sha256": "a755c8756387f2450005f20bea53fd1207735a82805a25ddfe5b45e13034da5c",
+    "lines_over_sentencepiece_max_length": 567,
+    "sentencepiece_max_sentence_length": 4192
+  },
+  "qwen_special_tokens": [
+    "<|endoftext|>",
+    "<|im_start|>",
+    "<|im_end|>",
+    "<|object_ref_start|>",
+    "<|object_ref_end|>",
+    "<|box_start|>",
+    "<|box_end|>",
+    "<|quad_start|>",
+    "<|quad_end|>",
+    "<|vision_start|>",
+    "<|vision_end|>",
+    "<|vision_pad|>",
+    "<|image_pad|>",
+    "<|video_pad|>"
+  ],
+  "unseen_unicode_probes": [
+    {
+      "id": "uu-emoji",
+      "category": "unseen_unicode",
+      "text": "🙂"
+    },
+    {
+      "id": "uu-cjk",
+      "category": "unseen_unicode",
+      "text": "東京"
+    },
+    {
+      "id": "uu-zwj-family",
+      "category": "unseen_unicode",
+      "text": "👨‍👩‍👧‍👦"
+    },
+    {
+      "id": "uu-control",
+      "category": "unseen_unicode",
+      "text": "a\u0001b"
+    },
+    {
+      "id": "uu-unused-bn",
+      "category": "unseen_unicode",
+      "text": "ঀ"
+    }
+  ],
+  "candidates": {
+    "qwen2.5": {
+      "kind": "vendored_byte_level_bpe",
+      "vocab_size": 151665,
+      "unk_id": null,
+      "fixture": {
+        "items": 48,
+        "tokens": 893,
+        "chars": 1376,
+        "words": 259,
+        "tokens_per_char": 0.6489825581395349,
+        "tokens_per_word": 3.447876447876448,
+        "tokens_per_item": 18.604166666666668,
+        "nfc_roundtrip_ok": 48,
+        "exact_roundtrip_ok": 42,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 45,
+        "serving_window": 4096,
+        "encode_seconds": 0.003475700001217774,
+        "tokens_per_second": 256926.66216506643
+      },
+      "fixture_categories": {
+        "bengali_script": {
+          "items": 5,
+          "tokens": 99,
+          "chars": 92,
+          "words": 16,
+          "tokens_per_char": 1.076086956521739,
+          "tokens_per_word": 6.1875,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        },
+        "conjunct": {
+          "items": 6,
+          "tokens": 128,
+          "chars": 122,
+          "words": 21,
+          "tokens_per_char": 1.0491803278688525,
+          "tokens_per_word": 6.095238095238095,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "diacritic": {
+          "items": 7,
+          "tokens": 171,
+          "chars": 158,
+          "words": 37,
+          "tokens_per_char": 1.0822784810126582,
+          "tokens_per_word": 4.621621621621622,
+          "nfc_roundtrip_ok": 7,
+          "exact_roundtrip_ok": 3,
+          "unk_tokens": 0
+        },
+        "punctuation": {
+          "items": 6,
+          "tokens": 102,
+          "chars": 117,
+          "words": 23,
+          "tokens_per_char": 0.8717948717948718,
+          "tokens_per_word": 4.434782608695652,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "english": {
+          "items": 5,
+          "tokens": 45,
+          "chars": 216,
+          "words": 36,
+          "tokens_per_char": 0.20833333333333334,
+          "tokens_per_word": 1.25,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "code": {
+          "items": 5,
+          "tokens": 72,
+          "chars": 219,
+          "words": 38,
+          "tokens_per_char": 0.3287671232876712,
+          "tokens_per_word": 1.894736842105263,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "mixed": {
+          "items": 6,
+          "tokens": 146,
+          "chars": 258,
+          "words": 46,
+          "tokens_per_char": 0.5658914728682171,
+          "tokens_per_word": 3.1739130434782608,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "banglish": {
+          "items": 4,
+          "tokens": 45,
+          "chars": 120,
+          "words": 23,
+          "tokens_per_char": 0.375,
+          "tokens_per_word": 1.9565217391304348,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        },
+        "numerals": {
+          "items": 4,
+          "tokens": 85,
+          "chars": 74,
+          "words": 19,
+          "tokens_per_char": 1.1486486486486487,
+          "tokens_per_word": 4.473684210526316,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        }
+      },
+      "heldout": {
+        "items": 6454,
+        "tokens": 3243594,
+        "chars": 5321553,
+        "words": 828671,
+        "tokens_per_char": 0.6095201908164778,
+        "tokens_per_word": 3.9142120334849415,
+        "tokens_per_item": 502.57111868608615,
+        "nfc_roundtrip_ok": 6454,
+        "exact_roundtrip_ok": 6098,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 2,
+        "max_item_tokens": 4958,
+        "serving_window": 4096,
+        "encode_seconds": 5.692229000000225,
+        "tokens_per_second": 569828.4450607788
+      },
+      "heldout_lang": {
+        "en": {
+          "items": 3404,
+          "tokens": 705599,
+          "chars": 2933743,
+          "words": 485148,
+          "tokens_per_char": 0.24051152401556647,
+          "tokens_per_word": 1.4543994822198587,
+          "nfc_roundtrip_ok": 3404,
+          "exact_roundtrip_ok": 3404,
+          "unk_tokens": 0
+        },
+        "bn": {
+          "items": 3048,
+          "tokens": 2537956,
+          "chars": 2387700,
+          "words": 343506,
+          "tokens_per_char": 1.0629291787075428,
+          "tokens_per_word": 7.388389140218803,
+          "nfc_roundtrip_ok": 3048,
+          "exact_roundtrip_ok": 2692,
+          "unk_tokens": 0
+        },
+        "und": {
+          "items": 2,
+          "tokens": 39,
+          "chars": 110,
+          "words": 17,
+          "tokens_per_char": 0.35454545454545455,
+          "tokens_per_word": 2.2941176470588234,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        }
+      },
+      "unseen_unicode": {
+        "items": 5,
+        "tokens": 18,
+        "chars": 14,
+        "words": 5,
+        "tokens_per_char": 1.2857142857142858,
+        "tokens_per_word": 3.6,
+        "tokens_per_item": 3.6,
+        "nfc_roundtrip_ok": 5,
+        "exact_roundtrip_ok": 5,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 10,
+        "serving_window": 4096,
+        "encode_seconds": 0.00012929999866173603,
+        "tokens_per_second": 139211.13833179622
+      },
+      "unseen_unicode_rows": [
+        {
+          "id": "uu-emoji",
+          "category": "unseen_unicode",
+          "tokens": 1,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 4,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-cjk",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 2,
+          "words": 1,
+          "utf8_bytes": 6,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-zwj-family",
+          "category": "unseen_unicode",
+          "tokens": 10,
+          "chars": 7,
+          "words": 1,
+          "utf8_bytes": 25,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-control",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 3,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-unused-bn",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        }
+      ],
+      "fragmentation_fixtures": {
+        "words": 259,
+        "tokens": 812,
+        "tokens_per_word": 3.135135135135135,
+        "max_tokens_per_word": 16,
+        "words_tokens_gt_chars": 47,
+        "words_tokens_gt_utf8_bytes": 1
+      },
+      "fragmentation_bengali_fixtures": {
+        "words": 37,
+        "tokens": 202,
+        "tokens_per_word": 5.45945945945946,
+        "max_tokens_per_word": 10,
+        "words_tokens_gt_chars": 12,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_english_fixtures": {
+        "words": 36,
+        "tokens": 49,
+        "tokens_per_word": 1.3611111111111112,
+        "max_tokens_per_word": 4,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "files": {
+        "tokenizer.json": {
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "bytes": 7031645
+        }
+      }
+    },
+    "hf_bpe_16000": {
+      "kind": "hf_bpe",
+      "vocab_size_requested": 16000,
+      "train_seconds": 3.7902535000011994,
+      "vocab_size": 16000,
+      "unk_id": 0,
+      "fixture": {
+        "items": 48,
+        "tokens": 452,
+        "chars": 1376,
+        "words": 259,
+        "tokens_per_char": 0.32848837209302323,
+        "tokens_per_word": 1.7451737451737452,
+        "tokens_per_item": 9.416666666666666,
+        "nfc_roundtrip_ok": 7,
+        "exact_roundtrip_ok": 7,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 31,
+        "serving_window": 4096,
+        "encode_seconds": 0.004010000000562286,
+        "tokens_per_second": 112718.2044729726
+      },
+      "fixture_categories": {
+        "bengali_script": {
+          "items": 5,
+          "tokens": 23,
+          "chars": 92,
+          "words": 16,
+          "tokens_per_char": 0.25,
+          "tokens_per_word": 1.4375,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        },
+        "conjunct": {
+          "items": 6,
+          "tokens": 29,
+          "chars": 122,
+          "words": 21,
+          "tokens_per_char": 0.23770491803278687,
+          "tokens_per_word": 1.380952380952381,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        },
+        "diacritic": {
+          "items": 7,
+          "tokens": 54,
+          "chars": 158,
+          "words": 37,
+          "tokens_per_char": 0.34177215189873417,
+          "tokens_per_word": 1.4594594594594594,
+          "nfc_roundtrip_ok": 1,
+          "exact_roundtrip_ok": 1,
+          "unk_tokens": 0
+        },
+        "punctuation": {
+          "items": 6,
+          "tokens": 45,
+          "chars": 117,
+          "words": 23,
+          "tokens_per_char": 0.38461538461538464,
+          "tokens_per_word": 1.9565217391304348,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "english": {
+          "items": 5,
+          "tokens": 52,
+          "chars": 216,
+          "words": 36,
+          "tokens_per_char": 0.24074074074074073,
+          "tokens_per_word": 1.4444444444444444,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "code": {
+          "items": 5,
+          "tokens": 83,
+          "chars": 219,
+          "words": 38,
+          "tokens_per_char": 0.3789954337899543,
+          "tokens_per_word": 2.1842105263157894,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "mixed": {
+          "items": 6,
+          "tokens": 81,
+          "chars": 258,
+          "words": 46,
+          "tokens_per_char": 0.313953488372093,
+          "tokens_per_word": 1.7608695652173914,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "banglish": {
+          "items": 4,
+          "tokens": 52,
+          "chars": 120,
+          "words": 23,
+          "tokens_per_char": 0.43333333333333335,
+          "tokens_per_word": 2.260869565217391,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "numerals": {
+          "items": 4,
+          "tokens": 33,
+          "chars": 74,
+          "words": 19,
+          "tokens_per_char": 0.44594594594594594,
+          "tokens_per_word": 1.736842105263158,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        }
+      },
+      "heldout": {
+        "items": 6454,
+        "tokens": 1305791,
+        "chars": 5321553,
+        "words": 828671,
+        "tokens_per_char": 0.24537780606525952,
+        "tokens_per_word": 1.5757652916537443,
+        "tokens_per_item": 202.32274558413388,
+        "nfc_roundtrip_ok": 0,
+        "exact_roundtrip_ok": 0,
+        "unk_tokens": 182,
+        "texts_with_unk": 35,
+        "unk_token_rate": 0.0001393791196294047,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 3337,
+        "serving_window": 4096,
+        "encode_seconds": 2.3956969999999274,
+        "tokens_per_second": 545056.824798812
+      },
+      "heldout_lang": {
+        "en": {
+          "items": 3404,
+          "tokens": 759561,
+          "chars": 2933743,
+          "words": 485148,
+          "tokens_per_char": 0.25890509155028235,
+          "tokens_per_word": 1.5656273961760123,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 156
+        },
+        "bn": {
+          "items": 3048,
+          "tokens": 546187,
+          "chars": 2387700,
+          "words": 343506,
+          "tokens_per_char": 0.22875026175817734,
+          "tokens_per_word": 1.5900362730199764,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 26
+        },
+        "und": {
+          "items": 2,
+          "tokens": 43,
+          "chars": 110,
+          "words": 17,
+          "tokens_per_char": 0.39090909090909093,
+          "tokens_per_word": 2.5294117647058822,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        }
+      },
+      "unseen_unicode": {
+        "items": 5,
+        "tokens": 14,
+        "chars": 14,
+        "words": 5,
+        "tokens_per_char": 1.0,
+        "tokens_per_word": 2.8,
+        "tokens_per_item": 2.8,
+        "nfc_roundtrip_ok": 1,
+        "exact_roundtrip_ok": 1,
+        "unk_tokens": 5,
+        "texts_with_unk": 3,
+        "unk_token_rate": 0.35714285714285715,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 7,
+        "serving_window": 4096,
+        "encode_seconds": 0.00014370000099006575,
+        "tokens_per_second": 97425.19069967054
+      },
+      "unseen_unicode_rows": [
+        {
+          "id": "uu-emoji",
+          "category": "unseen_unicode",
+          "tokens": 1,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 4,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-cjk",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 2,
+          "words": 1,
+          "utf8_bytes": 6,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-zwj-family",
+          "category": "unseen_unicode",
+          "tokens": 7,
+          "chars": 7,
+          "words": 1,
+          "utf8_bytes": 25,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 3
+        },
+        {
+          "id": "uu-control",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 3,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 1
+        },
+        {
+          "id": "uu-unused-bn",
+          "category": "unseen_unicode",
+          "tokens": 1,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 1
+        }
+      ],
+      "fragmentation_fixtures": {
+        "words": 259,
+        "tokens": 452,
+        "tokens_per_word": 1.7451737451737452,
+        "max_tokens_per_word": 9,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_bengali_fixtures": {
+        "words": 37,
+        "tokens": 52,
+        "tokens_per_word": 1.4054054054054055,
+        "max_tokens_per_word": 4,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_english_fixtures": {
+        "words": 36,
+        "tokens": 52,
+        "tokens_per_word": 1.4444444444444444,
+        "max_tokens_per_word": 4,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "files": {
+        "hf_bpe_16000.json": {
+          "sha256": "aff92019a9cbb22fd46fb4859fbc1f89a0d43f996090c82b4068b676dbe54d71",
+          "bytes": 1092367
+        }
+      }
+    },
+    "hf_unigram_16000": {
+      "kind": "hf_unigram",
+      "vocab_size_requested": 16000,
+      "train_seconds": 20.544270700000197,
+      "vocab_size": 16000,
+      "unk_id": 0,
+      "fixture": {
+        "items": 48,
+        "tokens": 469,
+        "chars": 1376,
+        "words": 259,
+        "tokens_per_char": 0.34084302325581395,
+        "tokens_per_word": 1.8108108108108107,
+        "tokens_per_item": 9.770833333333334,
+        "nfc_roundtrip_ok": 7,
+        "exact_roundtrip_ok": 7,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 31,
+        "serving_window": 4096,
+        "encode_seconds": 0.003063599999222788,
+        "tokens_per_second": 153087.87051801206
+      },
+      "fixture_categories": {
+        "bengali_script": {
+          "items": 5,
+          "tokens": 25,
+          "chars": 92,
+          "words": 16,
+          "tokens_per_char": 0.2717391304347826,
+          "tokens_per_word": 1.5625,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        },
+        "conjunct": {
+          "items": 6,
+          "tokens": 28,
+          "chars": 122,
+          "words": 21,
+          "tokens_per_char": 0.22950819672131148,
+          "tokens_per_word": 1.3333333333333333,
+          "nfc_roundtrip_ok": 3,
+          "exact_roundtrip_ok": 3,
+          "unk_tokens": 0
+        },
+        "diacritic": {
+          "items": 7,
+          "tokens": 58,
+          "chars": 158,
+          "words": 37,
+          "tokens_per_char": 0.3670886075949367,
+          "tokens_per_word": 1.5675675675675675,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "punctuation": {
+          "items": 6,
+          "tokens": 45,
+          "chars": 117,
+          "words": 23,
+          "tokens_per_char": 0.38461538461538464,
+          "tokens_per_word": 1.9565217391304348,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "english": {
+          "items": 5,
+          "tokens": 49,
+          "chars": 216,
+          "words": 36,
+          "tokens_per_char": 0.22685185185185186,
+          "tokens_per_word": 1.3611111111111112,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "code": {
+          "items": 5,
+          "tokens": 87,
+          "chars": 219,
+          "words": 38,
+          "tokens_per_char": 0.3972602739726027,
+          "tokens_per_word": 2.289473684210526,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "mixed": {
+          "items": 6,
+          "tokens": 88,
+          "chars": 258,
+          "words": 46,
+          "tokens_per_char": 0.34108527131782945,
+          "tokens_per_word": 1.9130434782608696,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "banglish": {
+          "items": 4,
+          "tokens": 57,
+          "chars": 120,
+          "words": 23,
+          "tokens_per_char": 0.475,
+          "tokens_per_word": 2.4782608695652173,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        },
+        "numerals": {
+          "items": 4,
+          "tokens": 32,
+          "chars": 74,
+          "words": 19,
+          "tokens_per_char": 0.43243243243243246,
+          "tokens_per_word": 1.6842105263157894,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        }
+      },
+      "heldout": {
+        "items": 6454,
+        "tokens": 1343496,
+        "chars": 5321553,
+        "words": 828671,
+        "tokens_per_char": 0.25246314374769924,
+        "tokens_per_word": 1.6212658582235893,
+        "tokens_per_item": 208.1648590021692,
+        "nfc_roundtrip_ok": 0,
+        "exact_roundtrip_ok": 0,
+        "unk_tokens": 146,
+        "texts_with_unk": 35,
+        "unk_token_rate": 0.00010867170427005366,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 3882,
+        "serving_window": 4096,
+        "encode_seconds": 3.5588599999991857,
+        "tokens_per_second": 377507.4040564415
+      },
+      "heldout_lang": {
+        "en": {
+          "items": 3404,
+          "tokens": 800662,
+          "chars": 2933743,
+          "words": 485148,
+          "tokens_per_char": 0.2729148395070734,
+          "tokens_per_word": 1.6503458738364376,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 127
+        },
+        "bn": {
+          "items": 3048,
+          "tokens": 542784,
+          "chars": 2387700,
+          "words": 343506,
+          "tokens_per_char": 0.22732504083427565,
+          "tokens_per_word": 1.5801296047230615,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 19
+        },
+        "und": {
+          "items": 2,
+          "tokens": 50,
+          "chars": 110,
+          "words": 17,
+          "tokens_per_char": 0.45454545454545453,
+          "tokens_per_word": 2.9411764705882355,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 0
+        }
+      },
+      "unseen_unicode": {
+        "items": 5,
+        "tokens": 14,
+        "chars": 14,
+        "words": 5,
+        "tokens_per_char": 1.0,
+        "tokens_per_word": 2.8,
+        "tokens_per_item": 2.8,
+        "nfc_roundtrip_ok": 1,
+        "exact_roundtrip_ok": 1,
+        "unk_tokens": 5,
+        "texts_with_unk": 3,
+        "unk_token_rate": 0.35714285714285715,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 7,
+        "serving_window": 4096,
+        "encode_seconds": 9.139999929175247e-05,
+        "tokens_per_second": 153172.86770770577
+      },
+      "unseen_unicode_rows": [
+        {
+          "id": "uu-emoji",
+          "category": "unseen_unicode",
+          "tokens": 1,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 4,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-cjk",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 2,
+          "words": 1,
+          "utf8_bytes": 6,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-zwj-family",
+          "category": "unseen_unicode",
+          "tokens": 7,
+          "chars": 7,
+          "words": 1,
+          "utf8_bytes": 25,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 3
+        },
+        {
+          "id": "uu-control",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 3,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 1
+        },
+        {
+          "id": "uu-unused-bn",
+          "category": "unseen_unicode",
+          "tokens": 1,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 1
+        }
+      ],
+      "fragmentation_fixtures": {
+        "words": 259,
+        "tokens": 469,
+        "tokens_per_word": 1.8108108108108107,
+        "max_tokens_per_word": 9,
+        "words_tokens_gt_chars": 1,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_bengali_fixtures": {
+        "words": 37,
+        "tokens": 53,
+        "tokens_per_word": 1.4324324324324325,
+        "max_tokens_per_word": 4,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_english_fixtures": {
+        "words": 36,
+        "tokens": 49,
+        "tokens_per_word": 1.3611111111111112,
+        "max_tokens_per_word": 4,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "files": {
+        "hf_unigram_16000.json": {
+          "sha256": "d2dc4b34b01a7c9ba4fa957259393098c9ec2140253d1cac3b6ab43c3414b620",
+          "bytes": 1077720
+        }
+      }
+    },
+    "hf_byte_bpe_16000": {
+      "kind": "hf_byte_bpe",
+      "vocab_size_requested": 16000,
+      "train_seconds": 7.849428899999111,
+      "vocab_size": 16000,
+      "unk_id": 0,
+      "fixture": {
+        "items": 48,
+        "tokens": 695,
+        "chars": 1376,
+        "words": 259,
+        "tokens_per_char": 0.5050872093023255,
+        "tokens_per_word": 2.6833976833976836,
+        "tokens_per_item": 14.479166666666666,
+        "nfc_roundtrip_ok": 48,
+        "exact_roundtrip_ok": 42,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 31,
+        "serving_window": 4096,
+        "encode_seconds": 0.0027310999994369922,
+        "tokens_per_second": 254476.2184260086
+      },
+      "fixture_categories": {
+        "bengali_script": {
+          "items": 5,
+          "tokens": 71,
+          "chars": 92,
+          "words": 16,
+          "tokens_per_char": 0.7717391304347826,
+          "tokens_per_word": 4.4375,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        },
+        "conjunct": {
+          "items": 6,
+          "tokens": 91,
+          "chars": 122,
+          "words": 21,
+          "tokens_per_char": 0.7459016393442623,
+          "tokens_per_word": 4.333333333333333,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "diacritic": {
+          "items": 7,
+          "tokens": 109,
+          "chars": 158,
+          "words": 37,
+          "tokens_per_char": 0.689873417721519,
+          "tokens_per_word": 2.945945945945946,
+          "nfc_roundtrip_ok": 7,
+          "exact_roundtrip_ok": 3,
+          "unk_tokens": 0
+        },
+        "punctuation": {
+          "items": 6,
+          "tokens": 76,
+          "chars": 117,
+          "words": 23,
+          "tokens_per_char": 0.6495726495726496,
+          "tokens_per_word": 3.3043478260869565,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "english": {
+          "items": 5,
+          "tokens": 47,
+          "chars": 216,
+          "words": 36,
+          "tokens_per_char": 0.2175925925925926,
+          "tokens_per_word": 1.3055555555555556,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "code": {
+          "items": 5,
+          "tokens": 92,
+          "chars": 219,
+          "words": 38,
+          "tokens_per_char": 0.4200913242009132,
+          "tokens_per_word": 2.4210526315789473,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "mixed": {
+          "items": 6,
+          "tokens": 112,
+          "chars": 258,
+          "words": 46,
+          "tokens_per_char": 0.43410852713178294,
+          "tokens_per_word": 2.4347826086956523,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "banglish": {
+          "items": 4,
+          "tokens": 55,
+          "chars": 120,
+          "words": 23,
+          "tokens_per_char": 0.4583333333333333,
+          "tokens_per_word": 2.391304347826087,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        },
+        "numerals": {
+          "items": 4,
+          "tokens": 42,
+          "chars": 74,
+          "words": 19,
+          "tokens_per_char": 0.5675675675675675,
+          "tokens_per_word": 2.210526315789474,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        }
+      },
+      "heldout": {
+        "items": 6454,
+        "tokens": 2446929,
+        "chars": 5321553,
+        "words": 828671,
+        "tokens_per_char": 0.45981483224915737,
+        "tokens_per_word": 2.9528353230654867,
+        "tokens_per_item": 379.13371552525564,
+        "nfc_roundtrip_ok": 6454,
+        "exact_roundtrip_ok": 6098,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 3899,
+        "serving_window": 4096,
+        "encode_seconds": 5.782269100000121,
+        "tokens_per_second": 423177.9873406356
+      },
+      "heldout_lang": {
+        "en": {
+          "items": 3404,
+          "tokens": 760974,
+          "chars": 2933743,
+          "words": 485148,
+          "tokens_per_char": 0.2593867288307122,
+          "tokens_per_word": 1.5685399094709243,
+          "nfc_roundtrip_ok": 3404,
+          "exact_roundtrip_ok": 3404,
+          "unk_tokens": 0
+        },
+        "bn": {
+          "items": 3048,
+          "tokens": 1685908,
+          "chars": 2387700,
+          "words": 343506,
+          "tokens_per_char": 0.7060803283494577,
+          "tokens_per_word": 4.907943383812801,
+          "nfc_roundtrip_ok": 3048,
+          "exact_roundtrip_ok": 2692,
+          "unk_tokens": 0
+        },
+        "und": {
+          "items": 2,
+          "tokens": 47,
+          "chars": 110,
+          "words": 17,
+          "tokens_per_char": 0.42727272727272725,
+          "tokens_per_word": 2.764705882352941,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        }
+      },
+      "unseen_unicode": {
+        "items": 5,
+        "tokens": 29,
+        "chars": 14,
+        "words": 5,
+        "tokens_per_char": 2.0714285714285716,
+        "tokens_per_word": 5.8,
+        "tokens_per_item": 5.8,
+        "nfc_roundtrip_ok": 5,
+        "exact_roundtrip_ok": 5,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 15,
+        "serving_window": 4096,
+        "encode_seconds": 0.00010860000111279078,
+        "tokens_per_second": 267034.9880556715
+      },
+      "unseen_unicode_rows": [
+        {
+          "id": "uu-emoji",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 4,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-cjk",
+          "category": "unseen_unicode",
+          "tokens": 6,
+          "chars": 2,
+          "words": 1,
+          "utf8_bytes": 6,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-zwj-family",
+          "category": "unseen_unicode",
+          "tokens": 15,
+          "chars": 7,
+          "words": 1,
+          "utf8_bytes": 25,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-control",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 3,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-unused-bn",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        }
+      ],
+      "fragmentation_fixtures": {
+        "words": 259,
+        "tokens": 743,
+        "tokens_per_word": 2.8687258687258685,
+        "max_tokens_per_word": 12,
+        "words_tokens_gt_chars": 4,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_bengali_fixtures": {
+        "words": 37,
+        "tokens": 166,
+        "tokens_per_word": 4.486486486486487,
+        "max_tokens_per_word": 9,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_english_fixtures": {
+        "words": 36,
+        "tokens": 70,
+        "tokens_per_word": 1.9444444444444444,
+        "max_tokens_per_word": 4,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "files": {
+        "hf_byte_bpe_16000.json": {
+          "sha256": "6035de334f43559255947458d5e06d90141a24e33ae32c7b884133bb49593e24",
+          "bytes": 1145721
+        }
+      }
+    },
+    "hf_byte_bpe_8000": {
+      "kind": "hf_byte_bpe",
+      "vocab_size_requested": 8000,
+      "train_seconds": 7.301352799999222,
+      "vocab_size": 8000,
+      "unk_id": 0,
+      "fixture": {
+        "items": 48,
+        "tokens": 736,
+        "chars": 1376,
+        "words": 259,
+        "tokens_per_char": 0.5348837209302325,
+        "tokens_per_word": 2.841698841698842,
+        "tokens_per_item": 15.333333333333334,
+        "nfc_roundtrip_ok": 48,
+        "exact_roundtrip_ok": 42,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 37,
+        "serving_window": 4096,
+        "encode_seconds": 0.0027176000003237277,
+        "tokens_per_second": 270827.2004387422
+      },
+      "fixture_categories": {
+        "bengali_script": {
+          "items": 5,
+          "tokens": 71,
+          "chars": 92,
+          "words": 16,
+          "tokens_per_char": 0.7717391304347826,
+          "tokens_per_word": 4.4375,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        },
+        "conjunct": {
+          "items": 6,
+          "tokens": 91,
+          "chars": 122,
+          "words": 21,
+          "tokens_per_char": 0.7459016393442623,
+          "tokens_per_word": 4.333333333333333,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "diacritic": {
+          "items": 7,
+          "tokens": 111,
+          "chars": 158,
+          "words": 37,
+          "tokens_per_char": 0.7025316455696202,
+          "tokens_per_word": 3.0,
+          "nfc_roundtrip_ok": 7,
+          "exact_roundtrip_ok": 3,
+          "unk_tokens": 0
+        },
+        "punctuation": {
+          "items": 6,
+          "tokens": 79,
+          "chars": 117,
+          "words": 23,
+          "tokens_per_char": 0.6752136752136753,
+          "tokens_per_word": 3.4347826086956523,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "english": {
+          "items": 5,
+          "tokens": 56,
+          "chars": 216,
+          "words": 36,
+          "tokens_per_char": 0.25925925925925924,
+          "tokens_per_word": 1.5555555555555556,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "code": {
+          "items": 5,
+          "tokens": 104,
+          "chars": 219,
+          "words": 38,
+          "tokens_per_char": 0.4748858447488584,
+          "tokens_per_word": 2.736842105263158,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "mixed": {
+          "items": 6,
+          "tokens": 123,
+          "chars": 258,
+          "words": 46,
+          "tokens_per_char": 0.47674418604651164,
+          "tokens_per_word": 2.6739130434782608,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "banglish": {
+          "items": 4,
+          "tokens": 58,
+          "chars": 120,
+          "words": 23,
+          "tokens_per_char": 0.48333333333333334,
+          "tokens_per_word": 2.5217391304347827,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        },
+        "numerals": {
+          "items": 4,
+          "tokens": 43,
+          "chars": 74,
+          "words": 19,
+          "tokens_per_char": 0.581081081081081,
+          "tokens_per_word": 2.263157894736842,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        }
+      },
+      "heldout": {
+        "items": 6454,
+        "tokens": 2541848,
+        "chars": 5321553,
+        "words": 828671,
+        "tokens_per_char": 0.47765154269815596,
+        "tokens_per_word": 3.0673789718718285,
+        "tokens_per_item": 393.8407189339944,
+        "nfc_roundtrip_ok": 6454,
+        "exact_roundtrip_ok": 6098,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 2,
+        "max_item_tokens": 4348,
+        "serving_window": 4096,
+        "encode_seconds": 5.766226399999141,
+        "tokens_per_second": 440816.54511525575
+      },
+      "heldout_lang": {
+        "en": {
+          "items": 3404,
+          "tokens": 842674,
+          "chars": 2933743,
+          "words": 485148,
+          "tokens_per_char": 0.28723511227806936,
+          "tokens_per_word": 1.7369421289998104,
+          "nfc_roundtrip_ok": 3404,
+          "exact_roundtrip_ok": 3404,
+          "unk_tokens": 0
+        },
+        "bn": {
+          "items": 3048,
+          "tokens": 1699116,
+          "chars": 2387700,
+          "words": 343506,
+          "tokens_per_char": 0.7116120115592411,
+          "tokens_per_word": 4.946393949450664,
+          "nfc_roundtrip_ok": 3048,
+          "exact_roundtrip_ok": 2692,
+          "unk_tokens": 0
+        },
+        "und": {
+          "items": 2,
+          "tokens": 58,
+          "chars": 110,
+          "words": 17,
+          "tokens_per_char": 0.5272727272727272,
+          "tokens_per_word": 3.411764705882353,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 0
+        }
+      },
+      "unseen_unicode": {
+        "items": 5,
+        "tokens": 34,
+        "chars": 14,
+        "words": 5,
+        "tokens_per_char": 2.4285714285714284,
+        "tokens_per_word": 6.8,
+        "tokens_per_item": 6.8,
+        "nfc_roundtrip_ok": 5,
+        "exact_roundtrip_ok": 5,
+        "unk_tokens": 0,
+        "texts_with_unk": 0,
+        "unk_token_rate": 0.0,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 19,
+        "serving_window": 4096,
+        "encode_seconds": 0.00010479999946255703,
+        "tokens_per_second": 324427.4825797831
+      },
+      "unseen_unicode_rows": [
+        {
+          "id": "uu-emoji",
+          "category": "unseen_unicode",
+          "tokens": 4,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 4,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-cjk",
+          "category": "unseen_unicode",
+          "tokens": 6,
+          "chars": 2,
+          "words": 1,
+          "utf8_bytes": 6,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-zwj-family",
+          "category": "unseen_unicode",
+          "tokens": 19,
+          "chars": 7,
+          "words": 1,
+          "utf8_bytes": 25,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-control",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 3,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-unused-bn",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        }
+      ],
+      "fragmentation_fixtures": {
+        "words": 259,
+        "tokens": 776,
+        "tokens_per_word": 2.996138996138996,
+        "max_tokens_per_word": 13,
+        "words_tokens_gt_chars": 4,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_bengali_fixtures": {
+        "words": 37,
+        "tokens": 166,
+        "tokens_per_word": 4.486486486486487,
+        "max_tokens_per_word": 9,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_english_fixtures": {
+        "words": 36,
+        "tokens": 76,
+        "tokens_per_word": 2.111111111111111,
+        "max_tokens_per_word": 5,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "files": {
+        "hf_byte_bpe_8000.json": {
+          "sha256": "9b67fd93145ded5fc6149a191eb987060b3563df03adffea61884320d68c2bf0",
+          "bytes": 555409
+        }
+      }
+    },
+    "sentencepiece_unigram_16000": {
+      "kind": "sentencepiece_unigram",
+      "vocab_size_requested": 16000,
+      "train_seconds": 95.53060330000153,
+      "vocab_size": 16000,
+      "unk_id": 0,
+      "fixture": {
+        "items": 48,
+        "tokens": 506,
+        "chars": 1376,
+        "words": 259,
+        "tokens_per_char": 0.36773255813953487,
+        "tokens_per_word": 1.9536679536679538,
+        "tokens_per_item": 10.541666666666666,
+        "nfc_roundtrip_ok": 39,
+        "exact_roundtrip_ok": 45,
+        "unk_tokens": 6,
+        "texts_with_unk": 3,
+        "unk_token_rate": 0.011857707509881422,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 35,
+        "serving_window": 4096,
+        "encode_seconds": 0.0010683999989851145,
+        "tokens_per_second": 473605.39168911945
+      },
+      "fixture_categories": {
+        "bengali_script": {
+          "items": 5,
+          "tokens": 26,
+          "chars": 92,
+          "words": 16,
+          "tokens_per_char": 0.2826086956521739,
+          "tokens_per_word": 1.625,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "conjunct": {
+          "items": 6,
+          "tokens": 28,
+          "chars": 122,
+          "words": 21,
+          "tokens_per_char": 0.22950819672131148,
+          "tokens_per_word": 1.3333333333333333,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "diacritic": {
+          "items": 7,
+          "tokens": 77,
+          "chars": 158,
+          "words": 37,
+          "tokens_per_char": 0.4873417721518987,
+          "tokens_per_word": 2.081081081081081,
+          "nfc_roundtrip_ok": 3,
+          "exact_roundtrip_ok": 7,
+          "unk_tokens": 0
+        },
+        "punctuation": {
+          "items": 6,
+          "tokens": 46,
+          "chars": 117,
+          "words": 23,
+          "tokens_per_char": 0.39316239316239315,
+          "tokens_per_word": 2.0,
+          "nfc_roundtrip_ok": 6,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "english": {
+          "items": 5,
+          "tokens": 54,
+          "chars": 216,
+          "words": 36,
+          "tokens_per_char": 0.25,
+          "tokens_per_word": 1.5,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 5,
+          "unk_tokens": 0
+        },
+        "code": {
+          "items": 5,
+          "tokens": 98,
+          "chars": 219,
+          "words": 38,
+          "tokens_per_char": 0.4474885844748858,
+          "tokens_per_word": 2.5789473684210527,
+          "nfc_roundtrip_ok": 2,
+          "exact_roundtrip_ok": 2,
+          "unk_tokens": 6
+        },
+        "mixed": {
+          "items": 6,
+          "tokens": 87,
+          "chars": 258,
+          "words": 46,
+          "tokens_per_char": 0.3372093023255814,
+          "tokens_per_word": 1.891304347826087,
+          "nfc_roundtrip_ok": 5,
+          "exact_roundtrip_ok": 6,
+          "unk_tokens": 0
+        },
+        "banglish": {
+          "items": 4,
+          "tokens": 56,
+          "chars": 120,
+          "words": 23,
+          "tokens_per_char": 0.4666666666666667,
+          "tokens_per_word": 2.4347826086956523,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        },
+        "numerals": {
+          "items": 4,
+          "tokens": 34,
+          "chars": 74,
+          "words": 19,
+          "tokens_per_char": 0.4594594594594595,
+          "tokens_per_word": 1.7894736842105263,
+          "nfc_roundtrip_ok": 4,
+          "exact_roundtrip_ok": 4,
+          "unk_tokens": 0
+        }
+      },
+      "heldout": {
+        "items": 6454,
+        "tokens": 1388321,
+        "chars": 5321553,
+        "words": 828671,
+        "tokens_per_char": 0.26088643672251316,
+        "tokens_per_word": 1.6753584957118084,
+        "tokens_per_item": 215.1101642392315,
+        "nfc_roundtrip_ok": 0,
+        "exact_roundtrip_ok": 0,
+        "unk_tokens": 27762,
+        "texts_with_unk": 6454,
+        "unk_token_rate": 0.019996816298248028,
+        "items_over_serving_window": 2,
+        "max_item_tokens": 4319,
+        "serving_window": 4096,
+        "encode_seconds": 1.1536458999999013,
+        "tokens_per_second": 1203420.3909536875
+      },
+      "heldout_lang": {
+        "en": {
+          "items": 3404,
+          "tokens": 802950,
+          "chars": 2933743,
+          "words": 485148,
+          "tokens_per_char": 0.273694730588194,
+          "tokens_per_word": 1.6550619604739172,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 18652
+        },
+        "bn": {
+          "items": 3048,
+          "tokens": 585317,
+          "chars": 2387700,
+          "words": 343506,
+          "tokens_per_char": 0.2451384177241697,
+          "tokens_per_word": 1.7039498582266395,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 9108
+        },
+        "und": {
+          "items": 2,
+          "tokens": 54,
+          "chars": 110,
+          "words": 17,
+          "tokens_per_char": 0.4909090909090909,
+          "tokens_per_word": 3.176470588235294,
+          "nfc_roundtrip_ok": 0,
+          "exact_roundtrip_ok": 0,
+          "unk_tokens": 2
+        }
+      },
+      "unseen_unicode": {
+        "items": 5,
+        "tokens": 18,
+        "chars": 14,
+        "words": 5,
+        "tokens_per_char": 1.2857142857142858,
+        "tokens_per_word": 3.6,
+        "tokens_per_item": 3.6,
+        "nfc_roundtrip_ok": 2,
+        "exact_roundtrip_ok": 2,
+        "unk_tokens": 5,
+        "texts_with_unk": 3,
+        "unk_token_rate": 0.2777777777777778,
+        "items_over_serving_window": 0,
+        "max_item_tokens": 8,
+        "serving_window": 4096,
+        "encode_seconds": 8.84000000951346e-05,
+        "tokens_per_second": 203619.9092831301
+      },
+      "unseen_unicode_rows": [
+        {
+          "id": "uu-emoji",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 4,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-cjk",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 2,
+          "words": 1,
+          "utf8_bytes": 6,
+          "roundtrip_nfc": true,
+          "roundtrip_exact": true,
+          "unk_tokens": 0
+        },
+        {
+          "id": "uu-zwj-family",
+          "category": "unseen_unicode",
+          "tokens": 8,
+          "chars": 7,
+          "words": 1,
+          "utf8_bytes": 25,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 3
+        },
+        {
+          "id": "uu-control",
+          "category": "unseen_unicode",
+          "tokens": 3,
+          "chars": 3,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 1
+        },
+        {
+          "id": "uu-unused-bn",
+          "category": "unseen_unicode",
+          "tokens": 2,
+          "chars": 1,
+          "words": 1,
+          "utf8_bytes": 3,
+          "roundtrip_nfc": false,
+          "roundtrip_exact": false,
+          "unk_tokens": 1
+        }
+      ],
+      "fragmentation_fixtures": {
+        "words": 259,
+        "tokens": 500,
+        "tokens_per_word": 1.9305019305019304,
+        "max_tokens_per_word": 12,
+        "words_tokens_gt_chars": 6,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_bengali_fixtures": {
+        "words": 37,
+        "tokens": 54,
+        "tokens_per_word": 1.4594594594594594,
+        "max_tokens_per_word": 4,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "fragmentation_english_fixtures": {
+        "words": 36,
+        "tokens": 54,
+        "tokens_per_word": 1.5,
+        "max_tokens_per_word": 6,
+        "words_tokens_gt_chars": 0,
+        "words_tokens_gt_utf8_bytes": 0
+      },
+      "files": {
+        "sentencepiece_unigram_16000.model": {
+          "sha256": "bfed191c314559e862e47eea2b78637fac8d982d466fd8b00084e19d7bb6a542",
+          "bytes": 334382
+        },
+        "sentencepiece_unigram_16000.vocab": {
+          "sha256": "df5f142e021e0c1d2c62411b93676252cc53f1e1aa58d26a40c834ca675ca266",
+          "bytes": 364412
+        }
+      }
+    }
+  },
+  "fertility_compare": {
+    "qwen2.5": {
+      "bengali_tokens_per_word": 6.1875,
+      "english_tokens_per_word": 1.25,
+      "banglish_tokens_per_word": 1.9565217391304348,
+      "mixed_tokens_per_word": 3.1739130434782608,
+      "code_tokens_per_word": 1.894736842105263,
+      "numerals_tokens_per_word": 4.473684210526316,
+      "bengali_tokens_per_word_minus_qwen": 0.0
+    },
+    "hf_bpe_16000": {
+      "bengali_tokens_per_word": 1.4375,
+      "english_tokens_per_word": 1.4444444444444444,
+      "banglish_tokens_per_word": 2.260869565217391,
+      "mixed_tokens_per_word": 1.7608695652173914,
+      "code_tokens_per_word": 2.1842105263157894,
+      "numerals_tokens_per_word": 1.736842105263158,
+      "bengali_tokens_per_word_minus_qwen": -4.75
+    },
+    "hf_unigram_16000": {
+      "bengali_tokens_per_word": 1.5625,
+      "english_tokens_per_word": 1.3611111111111112,
+      "banglish_tokens_per_word": 2.4782608695652173,
+      "mixed_tokens_per_word": 1.9130434782608696,
+      "code_tokens_per_word": 2.289473684210526,
+      "numerals_tokens_per_word": 1.6842105263157894,
+      "bengali_tokens_per_word_minus_qwen": -4.625
+    },
+    "hf_byte_bpe_16000": {
+      "bengali_tokens_per_word": 4.4375,
+      "english_tokens_per_word": 1.3055555555555556,
+      "banglish_tokens_per_word": 2.391304347826087,
+      "mixed_tokens_per_word": 2.4347826086956523,
+      "code_tokens_per_word": 2.4210526315789473,
+      "numerals_tokens_per_word": 2.210526315789474,
+      "bengali_tokens_per_word_minus_qwen": -1.75
+    },
+    "hf_byte_bpe_8000": {
+      "bengali_tokens_per_word": 4.4375,
+      "english_tokens_per_word": 1.5555555555555556,
+      "banglish_tokens_per_word": 2.5217391304347827,
+      "mixed_tokens_per_word": 2.6739130434782608,
+      "code_tokens_per_word": 2.736842105263158,
+      "numerals_tokens_per_word": 2.263157894736842,
+      "bengali_tokens_per_word_minus_qwen": -1.75
+    },
+    "sentencepiece_unigram_16000": {
+      "bengali_tokens_per_word": 1.625,
+      "english_tokens_per_word": 1.5,
+      "banglish_tokens_per_word": 2.4347826086956523,
+      "mixed_tokens_per_word": 1.891304347826087,
+      "code_tokens_per_word": 2.5789473684210527,
+      "numerals_tokens_per_word": 1.7894736842105263,
+      "bengali_tokens_per_word_minus_qwen": -4.5625
+    }
+  },
+  "decision": {
+    "label": "retain_qwen_tokenizer_for_adaptation",
+    "keep_qwen_tokenizer_for_adaptation": true,
+    "experimental_tokenizers_are_research_only": true,
+    "separate_language_tokenizers": false,
+    "live_chat_tokenizer_changed": false,
+    "required_nfc_failures": [],
+    "reason": "Qwen2.5 required-category fixtures passed NFC round-trip. Keep that tokenizer for live serving and Qwen adaptation. Experimental tokenizers stay research artifacts."
+  },
+  "manifest_path": "training/tokenizer/experimental/v0.1.0/manifest.json",
+  "hidden_size_local": null,
+  "embedding_parameter_count": null,
+  "embedding_note": "Hidden size is not present in local model config files. Embedding parameter count was not computed."
+}

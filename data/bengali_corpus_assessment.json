@@ -1,0 +1,356 @@
+{
+  "project": "RIKE-AI",
+  "step": 30,
+  "measured_at_date": "2026-12-28",
+  "method": "Local file scan of train, validation, user CSV, and inventory. System prompts are ignored. No model is called.",
+  "axes": {
+    "standard_bengali": {
+      "status": "measured",
+      "train_bn_rows": 27450,
+      "validation_bn_rows": 3048,
+      "train_bn_bengali_script_only_rows": 24801,
+      "note": "bn label plus Bengali-script user CSV rows. Not a quality grade."
+    },
+    "regional_variation": {
+      "status": "unmeasured",
+      "train_region_labeled_rows": 0,
+      "validation_region_labeled_rows": 0,
+      "csv_region_labeled_rows": 0,
+      "note": "No dialect or region field is present. Regional coverage is not claimed."
+    },
+    "spelling_variation": {
+      "status": "partial_surface_count",
+      "train_pair_row_counts": {
+        "হয়েছে|হয়েছে": {
+          "left_rows": 4395,
+          "right_rows": 42,
+          "left_tokens": 6282,
+          "right_tokens": 44
+        },
+        "কি|কী": {
+          "left_rows": 5242,
+          "right_rows": 3354,
+          "left_tokens": 6020,
+          "right_tokens": 3619
+        },
+        "করেছে|করছে": {
+          "left_rows": 2554,
+          "right_rows": 576,
+          "left_tokens": 3318,
+          "right_tokens": 682
+        },
+        "বাংলা|বাঙলা": {
+          "left_rows": 1118,
+          "right_rows": 20,
+          "left_tokens": 2665,
+          "right_tokens": 21
+        }
+      },
+      "validation_pair_row_counts": {
+        "হয়েছে|হয়েছে": {
+          "left_rows": 538,
+          "right_rows": 4,
+          "left_tokens": 750,
+          "right_tokens": 5
+        },
+        "কি|কী": {
+          "left_rows": 584,
+          "right_rows": 390,
+          "left_tokens": 668,
+          "right_tokens": 413
+        },
+        "করেছে|করছে": {
+          "left_rows": 283,
+          "right_rows": 75,
+          "left_tokens": 369,
+          "right_tokens": 82
+        },
+        "বাংলা|বাঙলা": {
+          "left_rows": 128,
+          "right_rows": 1,
+          "left_tokens": 370,
+          "right_tokens": 1
+        }
+      },
+      "note": "Counts whole Bengali tokens for recorded spelling pairs. This is not a full spelling inventory."
+    },
+    "transliteration": {
+      "status": "measured_proxy",
+      "train_bn_latin_only_rows": 1,
+      "validation_bn_latin_only_rows": 0,
+      "csv_latin_script_rows": 23,
+      "note": "bn rows with Latin script and no Bengali script, plus Latin-script user CSV rows. CSV Latin rows mix English and Banglish."
+    },
+    "code_switching": {
+      "status": "measured",
+      "train_bn_mixed_script_rows": 2648,
+      "validation_bn_mixed_script_rows": 305,
+      "csv_mixed_script_rows": 4,
+      "note": "Rows with both Bengali script and Latin letters."
+    },
+    "registers": {
+      "status": "partial_marker_count",
+      "train_formal_marker_rows": 160,
+      "train_informal_tumi_rows": 81,
+      "train_informal_tui_rows": 164,
+      "validation_formal_marker_rows": 16,
+      "validation_informal_tumi_rows": 7,
+      "validation_informal_tui_rows": 21,
+      "csv_formal_marker_rows": 2,
+      "csv_informal_tumi_rows": 2,
+      "csv_informal_tui_rows": 0,
+      "note": "Counts rows with recorded pronouns. This is not a full formal/informal register label."
+    },
+    "domain_diversity": {
+      "status": "measured_by_source",
+      "train_bn_domain_counts": {
+        "chat": 24,
+        "instruction": 649,
+        "reading_qa": 26777
+      },
+      "validation_bn_domain_counts": {
+        "chat": 3,
+        "instruction": 69,
+        "reading_qa": 2976
+      },
+      "note": "Domains come from source labels. No separate topic taxonomy is present on train rows."
+    }
+  },
+  "train": {
+    "rows": 58078,
+    "lang_counts": {
+      "bn": 27450,
+      "en": 30590,
+      "und": 38
+    },
+    "source_counts": {
+      "aya": 2469,
+      "banglaquad": 14725,
+      "bquad": 9884,
+      "dolly": 13489,
+      "gsm8k": 6718,
+      "mbpp": 418,
+      "oasst2": 4840,
+      "tydiqa": 5497,
+      "user": 38
+    },
+    "bn_rows": 27450,
+    "bn_source_counts": {
+      "aya": 649,
+      "banglaquad": 14725,
+      "bquad": 9884,
+      "oasst2": 24,
+      "tydiqa": 2168
+    },
+    "script_counts": {
+      "bengali_script": 24814,
+      "latin_script": 30593,
+      "mixed_script": 2658,
+      "other_script": 13
+    },
+    "bn_script_counts": {
+      "bengali_script": 24801,
+      "latin_script": 1,
+      "mixed_script": 2648
+    },
+    "bn_domain_counts": {
+      "chat": 24,
+      "instruction": 649,
+      "reading_qa": 26777
+    },
+    "region_labeled_rows": 0,
+    "bn_formal_marker_rows": 160,
+    "bn_informal_tumi_rows": 81,
+    "bn_informal_tui_rows": 164,
+    "bn_bengali_digit_rows": 13765,
+    "bn_ascii_digit_rows": 7289,
+    "bn_spelling_pair_row_counts": {
+      "হয়েছে|হয়েছে": {
+        "left_rows": 4395,
+        "right_rows": 42,
+        "left_tokens": 6282,
+        "right_tokens": 44
+      },
+      "কি|কী": {
+        "left_rows": 5242,
+        "right_rows": 3354,
+        "left_tokens": 6020,
+        "right_tokens": 3619
+      },
+      "করেছে|করছে": {
+        "left_rows": 2554,
+        "right_rows": 576,
+        "left_tokens": 3318,
+        "right_tokens": 682
+      },
+      "বাংলা|বাঙলা": {
+        "left_rows": 1118,
+        "right_rows": 20,
+        "left_tokens": 2665,
+        "right_tokens": 21
+      }
+    },
+    "bn_code_switch_rows": 2648,
+    "bn_latin_only_rows": 1,
+    "bn_bengali_script_only_rows": 24801
+  },
+  "validation": {
+    "rows": 6454,
+    "lang_counts": {
+      "bn": 3048,
+      "en": 3404,
+      "und": 2
+    },
+    "source_counts": {
+      "aya": 285,
+      "banglaquad": 1627,
+      "bquad": 1128,
+      "dolly": 1506,
+      "gsm8k": 755,
+      "mbpp": 46,
+      "oasst2": 517,
+      "tydiqa": 588,
+      "user": 2
+    },
+    "bn_rows": 3048,
+    "bn_source_counts": {
+      "aya": 69,
+      "banglaquad": 1627,
+      "bquad": 1128,
+      "oasst2": 3,
+      "tydiqa": 221
+    },
+    "script_counts": {
+      "bengali_script": 2743,
+      "latin_script": 3405,
+      "mixed_script": 306
+    },
+    "bn_script_counts": {
+      "bengali_script": 2743,
+      "mixed_script": 305
+    },
+    "bn_domain_counts": {
+      "chat": 3,
+      "instruction": 69,
+      "reading_qa": 2976
+    },
+    "region_labeled_rows": 0,
+    "bn_formal_marker_rows": 16,
+    "bn_informal_tumi_rows": 7,
+    "bn_informal_tui_rows": 21,
+    "bn_bengali_digit_rows": 1481,
+    "bn_ascii_digit_rows": 803,
+    "bn_spelling_pair_row_counts": {
+      "হয়েছে|হয়েছে": {
+        "left_rows": 538,
+        "right_rows": 4,
+        "left_tokens": 750,
+        "right_tokens": 5
+      },
+      "কি|কী": {
+        "left_rows": 584,
+        "right_rows": 390,
+        "left_tokens": 668,
+        "right_tokens": 413
+      },
+      "করেছে|করছে": {
+        "left_rows": 283,
+        "right_rows": 75,
+        "left_tokens": 369,
+        "right_tokens": 82
+      },
+      "বাংলা|বাঙলা": {
+        "left_rows": 128,
+        "right_rows": 1,
+        "left_tokens": 370,
+        "right_tokens": 1
+      }
+    },
+    "bn_code_switch_rows": 305,
+    "bn_latin_only_rows": 0,
+    "bn_bengali_script_only_rows": 2743
+  },
+  "user_csv": {
+    "rows": 40,
+    "script_counts": {
+      "bengali_script": 13,
+      "latin_script": 23,
+      "mixed_script": 4
+    },
+    "bengali_script_rows": 17,
+    "latin_script_rows": 23,
+    "latin_script_rows_note": "Latin-script CSV rows include English and Banglish. This count does not separate those two classes.",
+    "formal_marker_rows": 2,
+    "informal_tumi_rows": 2,
+    "informal_tui_rows": 0,
+    "followup_marker_rows": 6,
+    "region_labeled_rows": 0
+  },
+  "inventory_used_bengali_source_ids": [
+    "oasst2",
+    "tydiqa",
+    "aya",
+    "bquad",
+    "banglaquad",
+    "user"
+  ],
+  "inventory_excluded_source_ids": [
+    "bangla_cot",
+    "aya_reannotations",
+    "aya_collection",
+    "alpaca_gpt4_bangla",
+    "bangla_instruct",
+    "bangla_alpaca",
+    "kakugo",
+    "bongchat",
+    "banglarqa",
+    "bengalichat",
+    "squad_bn",
+    "indicqa",
+    "xor_tydi"
+  ],
+  "bengali_digit_coverage": {
+    "train_bn_bengali_digit_rows": 13765,
+    "train_bn_ascii_digit_rows": 7289
+  },
+  "gaps": [
+    "Regional variation is unmeasured because no dialect or region label exists.",
+    "Bengali chat is small: train OASST2 bn rows are 24.",
+    "bn-labeled train rows with Latin script and no Bengali script: 1.",
+    "User CSV Latin-script rows mix English and Banglish; the split is not fully labeled.",
+    "User train rows use lang und, so they are not inside the bn row count.",
+    "Reading QA dominates bn train rows.",
+    "No bn math or bn code source is in the train file.",
+    "Register coverage is a pronoun-marker count, not a full register label.",
+    "Spelling coverage is four token pairs, not a full spelling inventory."
+  ],
+  "improvement_plan": {
+    "allowed": [
+      "Collect more owner-written rows in data/my_examples.csv for Banglish, typos, follow-ups, and registers.",
+      "Add a new Bengali source only after inventory fields and a clear license are recorded.",
+      "Keep excluded and unclear-rights sources out of training.",
+      "Do not write replacement answers with a model."
+    ],
+    "forbidden_source_ids": [
+      "bangla_cot",
+      "aya_reannotations",
+      "aya_collection",
+      "alpaca_gpt4_bangla",
+      "bangla_instruct",
+      "bangla_alpaca",
+      "kakugo",
+      "bongchat",
+      "banglarqa",
+      "bengalichat",
+      "squad_bn",
+      "indicqa",
+      "xor_tydi"
+    ],
+    "forbidden_methods": [
+      "model-written answers",
+      "machine-translated answers",
+      "unclear-rights sources",
+      "non-commercial sources"
+    ]
+  }
+}

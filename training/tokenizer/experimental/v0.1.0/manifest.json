@@ -1,0 +1,231 @@
+{
+  "name": "rike-ai-experimental-tokenizer",
+  "version": "v0.1.0",
+  "seed": 20261228,
+  "created_date": "2026-12-28",
+  "corpus": {
+    "path": "training/tokenizer/work/train_corpus.txt",
+    "lines": 58078,
+    "bytes": 84519447,
+    "sha256": "a755c8756387f2450005f20bea53fd1207735a82805a25ddfe5b45e13034da5c",
+    "lines_over_sentencepiece_max_length": 567,
+    "sentencepiece_max_sentence_length": 4192
+  },
+  "config": {
+    "seed": 20261228,
+    "hf_seed_applied": false,
+    "hf_seed_note": "Hugging Face tokenizers trainers used in this step do not accept the recorded seed. Training order is the corpus file order.",
+    "algorithm_vocab": 16000,
+    "allocation_vocabs": [
+      8000,
+      16000
+    ],
+    "hf_normalizer": "NFC",
+    "hf_bpe_pre_tokenizer": "Whitespace",
+    "hf_unigram_pre_tokenizer": "Whitespace",
+    "hf_byte_bpe_pre_tokenizer": "ByteLevel",
+    "hf_byte_bpe_add_prefix_space": false,
+    "sentencepiece_model_type": "unigram",
+    "sentencepiece_normalization": "identity",
+    "sentencepiece_character_coverage": 1.0,
+    "sentencepiece_shuffle_input_sentence": false,
+    "sentencepiece_num_threads": 1,
+    "sentencepiece_max_sentence_length": 4192,
+    "corpus_text": "train user and assistant messages; system skipped; newlines flattened to spaces",
+    "serving_window": 4096
+  },
+  "algorithm_vocab": 16000,
+  "allocation_vocabs": [
+    8000,
+    16000
+  ],
+  "live_tokenizer": {
+    "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "compatible_with_experimental": false,
+    "reason": "Vocab size and merges differ. Embedding resize would be required."
+  },
+  "decision": {
+    "label": "retain_qwen_tokenizer_for_adaptation",
+    "keep_qwen_tokenizer_for_adaptation": true,
+    "experimental_tokenizers_are_research_only": true,
+    "separate_language_tokenizers": false,
+    "live_chat_tokenizer_changed": false,
+    "required_nfc_failures": [],
+    "reason": "Qwen2.5 required-category fixtures passed NFC round-trip. Keep that tokenizer for live serving and Qwen adaptation. Experimental tokenizers stay research artifacts."
+  },
+  "metrics": {
+    "qwen2.5": {
+      "kind": "vendored_byte_level_bpe",
+      "vocab_size": 151665,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "bytes": 7031645
+        }
+      },
+      "fixture_nfc_roundtrip_ok": 48,
+      "fixture_items": 48,
+      "heldout_nfc_roundtrip_ok": 6454,
+      "heldout_items": 6454,
+      "bengali_tokens_per_word": 6.1875,
+      "english_tokens_per_word": 1.25,
+      "heldout_tokens_per_second": 569828.4450607788
+    },
+    "hf_bpe_16000": {
+      "kind": "hf_bpe",
+      "vocab_size": 16000,
+      "files": {
+        "hf_bpe_16000.json": {
+          "sha256": "aff92019a9cbb22fd46fb4859fbc1f89a0d43f996090c82b4068b676dbe54d71",
+          "bytes": 1092367
+        }
+      },
+      "fixture_nfc_roundtrip_ok": 7,
+      "fixture_items": 48,
+      "heldout_nfc_roundtrip_ok": 0,
+      "heldout_items": 6454,
+      "bengali_tokens_per_word": 1.4375,
+      "english_tokens_per_word": 1.4444444444444444,
+      "heldout_tokens_per_second": 545056.824798812
+    },
+    "hf_unigram_16000": {
+      "kind": "hf_unigram",
+      "vocab_size": 16000,
+      "files": {
+        "hf_unigram_16000.json": {
+          "sha256": "d2dc4b34b01a7c9ba4fa957259393098c9ec2140253d1cac3b6ab43c3414b620",
+          "bytes": 1077720
+        }
+      },
+      "fixture_nfc_roundtrip_ok": 7,
+      "fixture_items": 48,
+      "heldout_nfc_roundtrip_ok": 0,
+      "heldout_items": 6454,
+      "bengali_tokens_per_word": 1.5625,
+      "english_tokens_per_word": 1.3611111111111112,
+      "heldout_tokens_per_second": 377507.4040564415
+    },
+    "hf_byte_bpe_16000": {
+      "kind": "hf_byte_bpe",
+      "vocab_size": 16000,
+      "files": {
+        "hf_byte_bpe_16000.json": {
+          "sha256": "6035de334f43559255947458d5e06d90141a24e33ae32c7b884133bb49593e24",
+          "bytes": 1145721
+        }
+      },
+      "fixture_nfc_roundtrip_ok": 48,
+      "fixture_items": 48,
+      "heldout_nfc_roundtrip_ok": 6454,
+      "heldout_items": 6454,
+      "bengali_tokens_per_word": 4.4375,
+      "english_tokens_per_word": 1.3055555555555556,
+      "heldout_tokens_per_second": 423177.9873406356
+    },
+    "hf_byte_bpe_8000": {
+      "kind": "hf_byte_bpe",
+      "vocab_size": 8000,
+      "files": {
+        "hf_byte_bpe_8000.json": {
+          "sha256": "9b67fd93145ded5fc6149a191eb987060b3563df03adffea61884320d68c2bf0",
+          "bytes": 555409
+        }
+      },
+      "fixture_nfc_roundtrip_ok": 48,
+      "fixture_items": 48,
+      "heldout_nfc_roundtrip_ok": 6454,
+      "heldout_items": 6454,
+      "bengali_tokens_per_word": 4.4375,
+      "english_tokens_per_word": 1.5555555555555556,
+      "heldout_tokens_per_second": 440816.54511525575
+    },
+    "sentencepiece_unigram_16000": {
+      "kind": "sentencepiece_unigram",
+      "vocab_size": 16000,
+      "files": {
+        "sentencepiece_unigram_16000.model": {
+          "sha256": "bfed191c314559e862e47eea2b78637fac8d982d466fd8b00084e19d7bb6a542",
+          "bytes": 334382
+        },
+        "sentencepiece_unigram_16000.vocab": {
+          "sha256": "df5f142e021e0c1d2c62411b93676252cc53f1e1aa58d26a40c834ca675ca266",
+          "bytes": 364412
+        }
+      },
+      "fixture_nfc_roundtrip_ok": 39,
+      "fixture_items": 48,
+      "heldout_nfc_roundtrip_ok": 0,
+      "heldout_items": 6454,
+      "bengali_tokens_per_word": 1.625,
+      "english_tokens_per_word": 1.5,
+      "heldout_tokens_per_second": 1203420.3909536875
+    }
+  },
+  "candidates": {
+    "qwen2.5": {
+      "kind": "vendored_byte_level_bpe",
+      "vocab_size": 151665,
+      "files": {
+        "tokenizer.json": {
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "bytes": 7031645
+        }
+      }
+    },
+    "hf_bpe_16000": {
+      "kind": "hf_bpe",
+      "vocab_size": 16000,
+      "files": {
+        "hf_bpe_16000.json": {
+          "sha256": "aff92019a9cbb22fd46fb4859fbc1f89a0d43f996090c82b4068b676dbe54d71",
+          "bytes": 1092367
+        }
+      }
+    },
+    "hf_unigram_16000": {
+      "kind": "hf_unigram",
+      "vocab_size": 16000,
+      "files": {
+        "hf_unigram_16000.json": {
+          "sha256": "d2dc4b34b01a7c9ba4fa957259393098c9ec2140253d1cac3b6ab43c3414b620",
+          "bytes": 1077720
+        }
+      }
+    },
+    "hf_byte_bpe_16000": {
+      "kind": "hf_byte_bpe",
+      "vocab_size": 16000,
+      "files": {
+        "hf_byte_bpe_16000.json": {
+          "sha256": "6035de334f43559255947458d5e06d90141a24e33ae32c7b884133bb49593e24",
+          "bytes": 1145721
+        }
+      }
+    },
+    "hf_byte_bpe_8000": {
+      "kind": "hf_byte_bpe",
+      "vocab_size": 8000,
+      "files": {
+        "hf_byte_bpe_8000.json": {
+          "sha256": "9b67fd93145ded5fc6149a191eb987060b3563df03adffea61884320d68c2bf0",
+          "bytes": 555409
+        }
+      }
+    },
+    "sentencepiece_unigram_16000": {
+      "kind": "sentencepiece_unigram",
+      "vocab_size": 16000,
+      "files": {
+        "sentencepiece_unigram_16000.model": {
+          "sha256": "bfed191c314559e862e47eea2b78637fac8d982d466fd8b00084e19d7bb6a542",
+          "bytes": 334382
+        },
+        "sentencepiece_unigram_16000.vocab": {
+          "sha256": "df5f142e021e0c1d2c62411b93676252cc53f1e1aa58d26a40c834ca675ca266",
+          "bytes": 364412
+        }
+      }
+    }
+  }
+}

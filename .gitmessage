@@ -1,0 +1,9 @@
+# <type>: <short summary, 72 chars or less>
+#
+# Why:
+#
+# Checks:
+# - [ ] npm run verify
+#
+# Types: feat, fix, docs, test, refactor, chore, ci, build
+# Do not include secrets, private prompts, or real user data.

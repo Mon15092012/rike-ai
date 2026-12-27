@@ -1,0 +1,537 @@
+{
+  "step": 36,
+  "date": "2026-12-28",
+  "prototype": true,
+  "production_intelligence_claimed": false,
+  "inference_calls": 0,
+  "hosted_ai_api_calls": 0,
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "cpu_count": 6,
+  "torch_threads": 6,
+  "ram_bytes": 17034575872,
+  "config_path": "training/distributed_optimize_config.json",
+  "config_sha256": "75383fcce5e9a11a434695058d7a77bfbef1c1fb933325676ecb49344eea5f90",
+  "config": {
+    "prototype": true,
+    "step": 36,
+    "seed": 20261228,
+    "device": "cpu",
+    "vocab_size": 151665,
+    "hidden": 64,
+    "layers": 2,
+    "heads": 4,
+    "max_seq": 128,
+    "micro_batch": 1,
+    "optimizer_steps": 4,
+    "lr": 0.001,
+    "checkpoint_at": 2,
+    "recovery_exit_status": 17,
+    "world_size": 2,
+    "backend": "gloo",
+    "master_addr": "127.0.0.1",
+    "master_port": "29561",
+    "packed_train_dir": "data/packed/train",
+    "test_split_used": false,
+    "variants": [
+      "baseline_fp32_adamw_accum1",
+      "baseline_fp32_adamw_accum1_repeat",
+      "amp_bf16_adamw",
+      "amp_fp16_adamw",
+      "fp32_adamw_accum2",
+      "fp32_adam",
+      "fp32_sgd",
+      "ddp_gloo_world2",
+      "fsdp_gloo_world2",
+      "failure_recovery"
+    ]
+  },
+  "parameter_count": 9814848,
+  "amp_dtype_probe": {
+    "bfloat16": {
+      "ran": true,
+      "matmul_dtype": "bfloat16",
+      "error": null
+    },
+    "float16": {
+      "ran": true,
+      "matmul_dtype": "float16",
+      "error": null
+    }
+  },
+  "variants": {
+    "baseline_fp32_adamw_accum1": {
+      "optimizer": "AdamW",
+      "accum": 1,
+      "amp_dtype": null,
+      "optimizer_steps": 4,
+      "micro_batches": 4,
+      "packs_read": 4,
+      "tokens_seen": 512,
+      "step_losses": [
+        {
+          "step": 1,
+          "loss": 42.25967788696289,
+          "tokens": 128
+        },
+        {
+          "step": 2,
+          "loss": 39.833892822265625,
+          "tokens": 256
+        },
+        {
+          "step": 3,
+          "loss": 38.176509857177734,
+          "tokens": 384
+        },
+        {
+          "step": 4,
+          "loss": 35.64826583862305,
+          "tokens": 512
+        }
+      ],
+      "first_step_loss": 42.25967788696289,
+      "final_step_loss": 35.64826583862305,
+      "mean_train_loss": 38.979586601257324,
+      "train_seconds": 0.7280819999996311,
+      "tokens_per_second": 703.2174947330925,
+      "finite_losses": true,
+      "rss_bytes": 711147520,
+      "peak_wset_bytes": 855355392
+    },
+    "baseline_fp32_adamw_accum1_repeat": {
+      "optimizer": "AdamW",
+      "accum": 1,
+      "amp_dtype": null,
+      "optimizer_steps": 4,
+      "micro_batches": 4,
+      "packs_read": 4,
+      "tokens_seen": 512,
+      "step_losses": [
+        {
+          "step": 1,
+          "loss": 42.25967788696289,
+          "tokens": 128
+        },
+        {
+          "step": 2,
+          "loss": 39.833892822265625,
+          "tokens": 256
+        },
+        {
+          "step": 3,
+          "loss": 38.176509857177734,
+          "tokens": 384
+        },
+        {
+          "step": 4,
+          "loss": 35.64826583862305,
+          "tokens": 512
+        }
+      ],
+      "first_step_loss": 42.25967788696289,
+      "final_step_loss": 35.64826583862305,
+      "mean_train_loss": 38.979586601257324,
+      "train_seconds": 1.1456323000002158,
+      "tokens_per_second": 446.9147736144517,
+      "finite_losses": true,
+      "rss_bytes": 1098059776,
+      "peak_wset_bytes": 1098260480
+    },
+    "amp_bf16_adamw": {
+      "optimizer": "AdamW",
+      "accum": 1,
+      "amp_dtype": "bfloat16",
+      "optimizer_steps": 4,
+      "micro_batches": 4,
+      "packs_read": 4,
+      "tokens_seen": 512,
+      "step_losses": [
+        {
+          "step": 1,
+          "loss": 42.264102935791016,
+          "tokens": 128
+        },
+        {
+          "step": 2,
+          "loss": 39.83186340332031,
+          "tokens": 256
+        },
+        {
+          "step": 3,
+          "loss": 38.180397033691406,
+          "tokens": 384
+        },
+        {
+          "step": 4,
+          "loss": 35.64992904663086,
+          "tokens": 512
+        }
+      ],
+      "first_step_loss": 42.264102935791016,
+      "final_step_loss": 35.64992904663086,
+      "mean_train_loss": 38.9815731048584,
+      "train_seconds": 43.91589279999971,
+      "tokens_per_second": 11.658649462774974,
+      "finite_losses": true,
+      "rss_bytes": 1203671040,
+      "peak_wset_bytes": 1362382848,
+      "finished": true,
+      "error": null
+    },
+    "amp_fp16_adamw": {
+      "optimizer": "AdamW",
+      "accum": 1,
+      "amp_dtype": "float16",
+      "optimizer_steps": 4,
+      "micro_batches": 4,
+      "packs_read": 4,
+      "tokens_seen": 512,
+      "step_losses": [
+        {
+          "step": 1,
+          "loss": 42.260135650634766,
+          "tokens": 128
+        },
+        {
+          "step": 2,
+          "loss": 39.83269119262695,
+          "tokens": 256
+        },
+        {
+          "step": 3,
+          "loss": 38.17598342895508,
+          "tokens": 384
+        },
+        {
+          "step": 4,
+          "loss": 35.64817428588867,
+          "tokens": 512
+        }
+      ],
+      "first_step_loss": 42.260135650634766,
+      "final_step_loss": 35.64817428588867,
+      "mean_train_loss": 38.97924613952637,
+      "train_seconds": 40.47086550000131,
+      "tokens_per_second": 12.651076117954123,
+      "finite_losses": true,
+      "rss_bytes": 1347268608,
+      "peak_wset_bytes": 1539313664,
+      "finished": true,
+      "error": null
+    },
+    "fp32_adamw_accum2": {
+      "optimizer": "AdamW",
+      "accum": 2,
+      "amp_dtype": null,
+      "optimizer_steps": 4,
+      "micro_batches": 8,
+      "packs_read": 8,
+      "tokens_seen": 1024,
+      "step_losses": [
+        {
+          "step": 1,
+          "loss": 42.08350372314453,
+          "tokens": 256
+        },
+        {
+          "step": 2,
+          "loss": 39.55102348327637,
+          "tokens": 512
+        },
+        {
+          "step": 3,
+          "loss": 37.829097747802734,
+          "tokens": 768
+        },
+        {
+          "step": 4,
+          "loss": 35.659101486206055,
+          "tokens": 1024
+        }
+      ],
+      "first_step_loss": 42.08350372314453,
+      "final_step_loss": 35.659101486206055,
+      "mean_train_loss": 38.78068161010742,
+      "train_seconds": 1.0619453999988764,
+      "tokens_per_second": 964.268031106951,
+      "finite_losses": true,
+      "rss_bytes": 1648955392,
+      "peak_wset_bytes": 1648959488
+    },
+    "fp32_adam": {
+      "optimizer": "Adam",
+      "accum": 1,
+      "amp_dtype": null,
+      "optimizer_steps": 4,
+      "micro_batches": 4,
+      "packs_read": 4,
+      "tokens_seen": 512,
+      "step_losses": [
+        {
+          "step": 1,
+          "loss": 42.25967788696289,
+          "tokens": 128
+        },
+        {
+          "step": 2,
+          "loss": 39.834503173828125,
+          "tokens": 256
+        },
+        {
+          "step": 3,
+          "loss": 38.177703857421875,
+          "tokens": 384
+        },
+        {
+          "step": 4,
+          "loss": 35.64988327026367,
+          "tokens": 512
+        }
+      ],
+      "first_step_loss": 42.25967788696289,
+      "final_step_loss": 35.64988327026367,
+      "mean_train_loss": 38.98044204711914,
+      "train_seconds": 0.5341038000005938,
+      "tokens_per_second": 958.6151605725906,
+      "finite_losses": true,
+      "rss_bytes": 1568174080,
+      "peak_wset_bytes": 1712390144
+    },
+    "fp32_sgd": {
+      "optimizer": "SGD",
+      "accum": 1,
+      "amp_dtype": null,
+      "optimizer_steps": 4,
+      "micro_batches": 4,
+      "packs_read": 4,
+      "tokens_seen": 512,
+      "step_losses": [
+        {
+          "step": 1,
+          "loss": 42.25967788696289,
+          "tokens": 128
+        },
+        {
+          "step": 2,
+          "loss": 41.768680572509766,
+          "tokens": 256
+        },
+        {
+          "step": 3,
+          "loss": 41.743804931640625,
+          "tokens": 384
+        },
+        {
+          "step": 4,
+          "loss": 40.765010833740234,
+          "tokens": 512
+        }
+      ],
+      "first_step_loss": 42.25967788696289,
+      "final_step_loss": 40.765010833740234,
+      "mean_train_loss": 41.63429355621338,
+      "train_seconds": 0.4473251999988861,
+      "tokens_per_second": 1144.5811682446572,
+      "finite_losses": true,
+      "rss_bytes": 1685479424,
+      "peak_wset_bytes": 1796067328
+    }
+  },
+  "checkpoint": {
+    "path": "training/optimize/checkpoints/baseline-step-0004.pt",
+    "bytes": 117813425,
+    "step": 4
+  },
+  "baseline_losses_match": true,
+  "baseline_losses": [
+    42.25967788696289,
+    39.833892822265625,
+    38.176509857177734,
+    35.64826583862305
+  ],
+  "baseline_repeat_losses": [
+    42.25967788696289,
+    39.833892822265625,
+    38.176509857177734,
+    35.64826583862305
+  ],
+  "ddp": {
+    "kind": "ddp",
+    "backend": "gloo",
+    "world_size": 2,
+    "finished": true,
+    "wall_seconds": 6.625689099999363,
+    "worker_reports": [
+      {
+        "optimizer": "AdamW",
+        "accum": 1,
+        "amp_dtype": null,
+        "optimizer_steps": 4,
+        "micro_batches": 4,
+        "packs_read": 4,
+        "tokens_seen": 512,
+        "step_losses": [
+          {
+            "step": 1,
+            "loss": 41.90732955932617,
+            "tokens": 128
+          },
+          {
+            "step": 2,
+            "loss": 39.1478157043457,
+            "tokens": 256
+          },
+          {
+            "step": 3,
+            "loss": 37.864295959472656,
+            "tokens": 384
+          },
+          {
+            "step": 4,
+            "loss": 35.59567642211914,
+            "tokens": 512
+          }
+        ],
+        "first_step_loss": 41.90732955932617,
+        "final_step_loss": 35.59567642211914,
+        "mean_train_loss": 38.62877941131592,
+        "train_seconds": 1.3777179999997315,
+        "tokens_per_second": 371.6290271304431,
+        "finite_losses": true,
+        "rss_bytes": 758177792,
+        "peak_wset_bytes": 932687872,
+        "ok": true,
+        "rank": 1
+      },
+      {
+        "optimizer": "AdamW",
+        "accum": 1,
+        "amp_dtype": null,
+        "optimizer_steps": 4,
+        "micro_batches": 4,
+        "packs_read": 4,
+        "tokens_seen": 512,
+        "step_losses": [
+          {
+            "step": 1,
+            "loss": 42.25967788696289,
+            "tokens": 128
+          },
+          {
+            "step": 2,
+            "loss": 39.95423126220703,
+            "tokens": 256
+          },
+          {
+            "step": 3,
+            "loss": 37.79389953613281,
+            "tokens": 384
+          },
+          {
+            "step": 4,
+            "loss": 35.72252655029297,
+            "tokens": 512
+          }
+        ],
+        "first_step_loss": 42.25967788696289,
+        "final_step_loss": 35.72252655029297,
+        "mean_train_loss": 38.932583808898926,
+        "train_seconds": 1.4180024999986927,
+        "tokens_per_second": 361.0712957138454,
+        "finite_losses": true,
+        "rss_bytes": 758460416,
+        "peak_wset_bytes": 902668288,
+        "ok": true,
+        "rank": 0
+      }
+    ],
+    "error": null,
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "multi_gpu_claimed": false
+  },
+  "fsdp": {
+    "kind": "fsdp",
+    "backend": "gloo",
+    "world_size": 2,
+    "finished": false,
+    "wall_seconds": 4.788246699999945,
+    "worker_reports": [
+      {
+        "ok": false,
+        "rank": 1,
+        "error": "RuntimeError: FSDP needs a non-CPU accelerator device, but no accelerator device is detected."
+      },
+      {
+        "ok": false,
+        "rank": 0,
+        "error": "RuntimeError: FSDP needs a non-CPU accelerator device, but no accelerator device is detected."
+      }
+    ],
+    "error": "[{\"ok\": false, \"rank\": 1, \"error\": \"RuntimeError: FSDP needs a non-CPU accelerator device, but no accelerator device is detected.\"}, {\"ok\": false, \"rank\": 0, \"error\": \"RuntimeError: FSDP needs a non-CPU accelerator device, but no accelerator device is detected.\"}]",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "multi_gpu_claimed": false
+  },
+  "failure_recovery": {
+    "finished": true,
+    "child_exit_status": 17,
+    "expected_child_exit_status": 17,
+    "checkpoint": {
+      "path": "training/optimize/checkpoints/recovery-step-0002.pt",
+      "bytes": 117813425,
+      "step": 2
+    },
+    "resumed_from_step": 2,
+    "recovered_final_step": 4,
+    "resume_ok": true,
+    "final_checkpoint": {
+      "path": "training/optimize/checkpoints/recovery-step-0004.pt",
+      "bytes": 117813489,
+      "step": 4
+    },
+    "resume_metrics": {
+      "optimizer": "AdamW",
+      "accum": 1,
+      "amp_dtype": null,
+      "optimizer_steps": 2,
+      "micro_batches": 2,
+      "packs_read": 2,
+      "tokens_seen": 256,
+      "step_losses": [
+        {
+          "step": 3,
+          "loss": 38.176509857177734,
+          "tokens": 128
+        },
+        {
+          "step": 4,
+          "loss": 35.64826583862305,
+          "tokens": 256
+        }
+      ],
+      "first_step_loss": 38.176509857177734,
+      "final_step_loss": 35.64826583862305,
+      "mean_train_loss": 36.91238784790039,
+      "train_seconds": 0.4945606000001135,
+      "tokens_per_second": 517.6312063677157,
+      "finite_losses": true,
+      "rss_bytes": 668127232,
+      "peak_wset_bytes": 1796067328
+    },
+    "wall_seconds": 13.699469500001214,
+    "error": null
+  },
+  "test_split_used": false,
+  "multi_gpu_claimed": false,
+  "wall_seconds": 120.23219280000012,
+  "memory_end": {
+    "rss_bytes": 444305408,
+    "peak_wset_bytes": 1796067328
+  }
+}

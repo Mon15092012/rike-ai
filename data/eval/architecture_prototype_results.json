@@ -1,0 +1,82 @@
+{
+  "prototype": true,
+  "production_intelligence_claimed": false,
+  "synthetic_data_only": true,
+  "hosted_ai_api_calls": 0,
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "cuda_available": false,
+  "config": {
+    "prototype": true,
+    "synthetic_data_only": true,
+    "vocab_size": 256,
+    "hidden_size": 32,
+    "layers": 2,
+    "query_heads": 4,
+    "kv_heads": 2,
+    "ffn_size": 64,
+    "max_context": 128,
+    "norm": "pre-norm RMSNorm",
+    "position": "RoPE on query and key",
+    "attention": "causal grouped-query attention through PyTorch SDPA",
+    "ffn": "SwiGLU",
+    "embedding": "tied input/output embedding",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "steps_per_seed": 8,
+    "seeds": [
+      17,
+      31,
+      77
+    ],
+    "gradient_clip_norm": 1.0
+  },
+  "parameter_count": 26784,
+  "output_shape": [
+    2,
+    32,
+    256
+  ],
+  "finite_initial_loss": true,
+  "initial_loss": 31.379623413085938,
+  "stability_probe": {
+    "seeds": [
+      {
+        "seed": 17,
+        "steps": 8,
+        "finite_losses": true,
+        "finite_gradient_norms": true,
+        "initial_loss": 31.379623413085938,
+        "final_loss": 28.3216495513916,
+        "maximum_preclip_gradient_norm": 7.162874221801758,
+        "clipped_step_count": 8
+      },
+      {
+        "seed": 31,
+        "steps": 8,
+        "finite_losses": true,
+        "finite_gradient_norms": true,
+        "initial_loss": 30.82810401916504,
+        "final_loss": 27.71651268005371,
+        "maximum_preclip_gradient_norm": 7.104621410369873,
+        "clipped_step_count": 8
+      },
+      {
+        "seed": 77,
+        "steps": 8,
+        "finite_losses": true,
+        "finite_gradient_norms": true,
+        "initial_loss": 30.250547409057617,
+        "final_loss": 27.285533905029297,
+        "maximum_preclip_gradient_norm": 6.825313568115234,
+        "clipped_step_count": 8
+      }
+    ],
+    "all_runs_finite": true
+  },
+  "causal_future_token_invariance": true,
+  "context_overflow_rejected": true,
+  "context_length_probe": 128,
+  "elapsed_seconds": 2.009327,
+  "accepted": true
+}

@@ -1,0 +1,58 @@
+{
+  "checked_on": "2026-12-28",
+  "checkedAtUtc": "2026-12-27T22:46:28.901Z",
+  "model": "qwen2.5:1.5b",
+  "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "baseUrl": "http://127.0.0.1:11434",
+  "loopbackOnly": true,
+  "numCtx": 4096,
+  "numPredictCap": 64,
+  "note": "Direct capped loopback Ollama probe for Phase 1 acceptance. It is not a signed-in app route test and not a model-quality benchmark.",
+  "totalElapsedMs": 6581,
+  "probes": [
+    {
+      "id": "bengali",
+      "mode": "Bengali",
+      "httpStatus": 200,
+      "elapsedMs": 2758,
+      "promptEvalCount": 88,
+      "evalCount": 64,
+      "replyChars": 55,
+      "matchedExpectedKeyword": false,
+      "replyExcerpt": "বাংলাদেশের রাজধানী বাংলাদেশের প্রধান শহর হলঃ পুংঐ। পুংঐ"
+    },
+    {
+      "id": "english",
+      "mode": "English",
+      "httpStatus": 200,
+      "elapsedMs": 358,
+      "promptEvalCount": 41,
+      "evalCount": 4,
+      "replyChars": 5,
+      "matchedExpectedKeyword": true,
+      "replyExcerpt": "Dhaka"
+    },
+    {
+      "id": "mixed",
+      "mode": "Mixed",
+      "httpStatus": 200,
+      "elapsedMs": 3056,
+      "promptEvalCount": 62,
+      "evalCount": 64,
+      "replyChars": 217,
+      "matchedExpectedKeyword": true,
+      "replyExcerpt": "In JavaScript, the code `const x = [1,2,3].map(n => n * 2);` is used to create a new array by applying a transformation to each element of the existing array `[1, 2, 3]`. Specifically, it multiplies e"
+    },
+    {
+      "id": "follow_up",
+      "mode": "Follow-up",
+      "httpStatus": 200,
+      "elapsedMs": 319,
+      "promptEvalCount": 54,
+      "evalCount": 7,
+      "replyChars": 19,
+      "matchedExpectedKeyword": true,
+      "replyExcerpt": "Your name is Nadia."
+    }
+  ]
+}

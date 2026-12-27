@@ -1,0 +1,37 @@
+{
+  "schema_version": "v0.1.0",
+  "preliminary": true,
+  "final_preference_optimization": false,
+  "required_fields": [
+    "id",
+    "prompt",
+    "chosen",
+    "rejected",
+    "lang",
+    "source",
+    "consent",
+    "consent_text_version",
+    "lawful_basis",
+    "collection_method",
+    "review_status",
+    "human_written",
+    "live_chat_capture",
+    "safety_flags",
+    "split"
+  ],
+  "allowed_review_status": ["pending", "accepted", "rejected", "unsafe"],
+  "allowed_collection_method": [
+    "explicit_pairwise",
+    "explicit_ranking",
+    "owner_provided"
+  ],
+  "allowed_split": ["train", "validation", "holdout"],
+  "candidate_requires": {
+    "consent": true,
+    "review_status": "accepted",
+    "human_written": true,
+    "live_chat_capture": false,
+    "safety_flags_empty": true,
+    "chosen_differs_from_rejected": true
+  }
+}

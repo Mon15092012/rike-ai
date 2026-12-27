@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rike-ai/packed_sequence.schema.json",
+  "title": "RIKE-AI packed sequence",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "split",
+    "input_ids",
+    "labels",
+    "token_count",
+    "example_ids",
+    "truncated_examples"
+  ],
+  "properties": {
+    "pack_id": { "type": "string", "minLength": 1 },
+    "split": { "enum": ["train", "validation", "test"] },
+    "input_ids": { "type": "array", "items": { "type": "integer" }, "minItems": 1 },
+    "labels": { "type": "array", "items": { "type": "integer" }, "minItems": 1 },
+    "token_count": { "type": "integer", "minimum": 1, "maximum": 1024 },
+    "example_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "truncated_examples": { "type": "integer", "minimum": 0 }
+  }
+}
