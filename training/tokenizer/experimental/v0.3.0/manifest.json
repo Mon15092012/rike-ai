@@ -1,0 +1,261 @@
+{
+  "version": "v0.3.0",
+  "revision": "tk11-tk18",
+  "status": "research_only",
+  "source_corpus": {
+    "path": "data/train.jsonl",
+    "sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa"
+  },
+  "validation_corpus": {
+    "path": "data/validation.jsonl",
+    "sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9"
+  },
+  "fixture_set": {
+    "items": 130,
+    "sha256": "0151167bcfbafad40e281b1d678c84c5577312df0cb51b967f5e3ba791cdf13b",
+    "focused_items": 58,
+    "by_step": {
+      "TK-11": 16,
+      "TK-12": 16,
+      "TK-13": 16,
+      "TK-14": 10,
+      "TK-16": 130
+    },
+    "categories": {
+      "banglish": 12,
+      "bengali_script": 5,
+      "code": 5,
+      "conjunct": 8,
+      "control": 4,
+      "diacritic": 7,
+      "emoji": 4,
+      "english": 13,
+      "joiner": 3,
+      "mixed": 6,
+      "normalization": 3,
+      "nukta": 3,
+      "numerals": 14,
+      "programming": 10,
+      "punctuation": 6,
+      "script_switch": 8,
+      "special_math": 6,
+      "technical_english": 8,
+      "technical_terms": 5
+    }
+  },
+  "config": {
+    "version": "v0.3.0 plus TK-11..TK-18 measurement revision",
+    "analysis_script": "training/tokenizer/tk11_18_analysis.py",
+    "analysis_script_sha256": "582344ddd7c66129315cd7df7efd8cf7318d92e84be4a3241b98a633a5572c11",
+    "focused_fixture_path": "data/eval/tokenizer_tk11_17_fixtures.json",
+    "focused_fixture_sha256": "22d710c44182cef4895d557fb4d335d306551f4d35122604afa9f3e645ea236a",
+    "training_corpus_fingerprints": {
+      "source": "data/train.jsonl",
+      "source_sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa",
+      "validation": "data/validation.jsonl",
+      "validation_sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9",
+      "preprocessing": {
+        "kept_rows": 57511,
+        "excluded_over_sentence_limit": 567,
+        "max_sentence_chars": 4192,
+        "policy": "non-system message text, flattened, NFC, row order preserved; same filter for all algorithms"
+      },
+      "allocations": {
+        "corpus_observed": {
+          "rows": 57511,
+          "row_counts": {
+            "bn": 27440,
+            "code": 418,
+            "en": 29653
+          },
+          "row_shares": {
+            "bn": 0.4771261150040862,
+            "code": 0.007268174783954374,
+            "en": 0.5156057102119594
+          },
+          "sampling": "without replacement for observed; deterministic replacement for target share experiments",
+          "seed": 20261229,
+          "path": "training/tokenizer/work/followup_corpus_observed.txt",
+          "bytes": 80999110,
+          "sha256": "0219a1aa602913af3e410ea44be376a492491c5a93beea3bfa24994b671e6c4f"
+        },
+        "balanced_bn_en": {
+          "rows": 57511,
+          "row_counts": {
+            "bn": 28756,
+            "en": 28755
+          },
+          "row_shares": {
+            "bn": 0.5000086939889761,
+            "en": 0.499991306011024
+          },
+          "sampling": "without replacement for observed; deterministic replacement for target share experiments",
+          "seed": 20261229,
+          "path": "training/tokenizer/work/followup_balanced_bn_en.txt",
+          "bytes": 83056911,
+          "sha256": "bef9d932263d0fb087046ee362c4adea16d25a9251c89b76ca7bd1d0a8fe22b0"
+        },
+        "code_10pct": {
+          "rows": 57511,
+          "row_counts": {
+            "bn": 25880,
+            "code": 5751,
+            "en": 25880
+          },
+          "row_shares": {
+            "bn": 0.4500008693988976,
+            "code": 0.0999982612022048,
+            "en": 0.4500008693988976
+          },
+          "sampling": "without replacement for observed; deterministic replacement for target share experiments",
+          "seed": 20261229,
+          "path": "training/tokenizer/work/followup_code_10pct.txt",
+          "bytes": 76151014,
+          "sha256": "3f055c3b87dfb4e35f814fd539d7e9ec5faada52a5eb8cac649535015466c871"
+        }
+      }
+    },
+    "candidate_artifact_checksums": {
+      "qwen2.5": {
+        "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "sentencepiece_unigram_8000": {
+        "path": "training/tokenizer/experimental/v0.3.0/sentencepiece_unigram_observed_8000.model",
+        "bytes": 147702,
+        "sha256": "73fc41226d807f548367f6fbea606281400787e30440a43f67dde7698ba944c8"
+      },
+      "sentencepiece_unigram_16000": {
+        "path": "training/tokenizer/experimental/v0.3.0/sentencepiece_unigram_observed_16000.model",
+        "bytes": 334345,
+        "sha256": "1cb97cb958906661666b4f31f825622d2b7a0d0386d112e577fa4e8590b41be4"
+      },
+      "byte_bpe_corpus_observed_8000": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_corpus_observed_8000.json",
+        "bytes": 556961,
+        "sha256": "2dce4d61987f80ec6688483e16508a8a7b33c5244219b52a46ff6114b3b2f3ab"
+      },
+      "byte_bpe_corpus_observed_16000": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_corpus_observed_16000.json",
+        "bytes": 1148719,
+        "sha256": "5b72b7ee06a67ebeb60b540125a6c46deb7c2aa6a380a06c9c92edbd464ba116"
+      },
+      "byte_bpe_balanced_bn_en_8000": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_balanced_bn_en_8000.json",
+        "bytes": 557451,
+        "sha256": "c12f0a137ed3ed57277bd17e928e35a195ac636d3c1e615890b5bbdad65c0a0c"
+      },
+      "byte_bpe_balanced_bn_en_16000": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_balanced_bn_en_16000.json",
+        "bytes": 1151037,
+        "sha256": "4b191da063d8cddbce10e8810a8163858bebe4e1f33a3bc8f4162a323645751a"
+      },
+      "byte_bpe_code_10pct_8000": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_code_10pct_8000.json",
+        "bytes": 557059,
+        "sha256": "90fb8bb3c100ec3cd67aabd8c4a435d151505e458f94566312547c45f50c6cc4"
+      },
+      "byte_bpe_code_10pct_16000": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_code_10pct_16000.json",
+        "bytes": 1150315,
+        "sha256": "f420c445b20910d801e3e2238afe164bab6344f0efb83292b9698e2c5525f5ff"
+      }
+    },
+    "row_sampling_seed": 20261229,
+    "trainer_seed_note": "tokenizers BPE trainer does not accept seed; corpus order retained. SentencePiece shuffle_input_sentence=false and num_threads=1.",
+    "software_versions": {
+      "python": "3.14.8",
+      "tokenizers": "0.23.3",
+      "sentencepiece": "0.2.3"
+    }
+  },
+  "candidates": {
+    "qwen2.5": {
+      "artifact": {
+        "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "vocab_size": 151665,
+      "compatibility": "live base tokenizer"
+    },
+    "sentencepiece_unigram_8000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/sentencepiece_unigram_observed_8000.model",
+        "bytes": 147702,
+        "sha256": "73fc41226d807f548367f6fbea606281400787e30440a43f67dde7698ba944c8"
+      },
+      "vocab_size": 8000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    },
+    "sentencepiece_unigram_16000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/sentencepiece_unigram_observed_16000.model",
+        "bytes": 334345,
+        "sha256": "1cb97cb958906661666b4f31f825622d2b7a0d0386d112e577fa4e8590b41be4"
+      },
+      "vocab_size": 16000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    },
+    "byte_bpe_corpus_observed_8000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_corpus_observed_8000.json",
+        "bytes": 556961,
+        "sha256": "2dce4d61987f80ec6688483e16508a8a7b33c5244219b52a46ff6114b3b2f3ab"
+      },
+      "vocab_size": 8000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    },
+    "byte_bpe_corpus_observed_16000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_corpus_observed_16000.json",
+        "bytes": 1148719,
+        "sha256": "5b72b7ee06a67ebeb60b540125a6c46deb7c2aa6a380a06c9c92edbd464ba116"
+      },
+      "vocab_size": 16000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    },
+    "byte_bpe_balanced_bn_en_8000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_balanced_bn_en_8000.json",
+        "bytes": 557451,
+        "sha256": "c12f0a137ed3ed57277bd17e928e35a195ac636d3c1e615890b5bbdad65c0a0c"
+      },
+      "vocab_size": 8000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    },
+    "byte_bpe_balanced_bn_en_16000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_balanced_bn_en_16000.json",
+        "bytes": 1151037,
+        "sha256": "4b191da063d8cddbce10e8810a8163858bebe4e1f33a3bc8f4162a323645751a"
+      },
+      "vocab_size": 16000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    },
+    "byte_bpe_code_10pct_8000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_code_10pct_8000.json",
+        "bytes": 557059,
+        "sha256": "90fb8bb3c100ec3cd67aabd8c4a435d151505e458f94566312547c45f50c6cc4"
+      },
+      "vocab_size": 8000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    },
+    "byte_bpe_code_10pct_16000": {
+      "artifact": {
+        "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_code_10pct_16000.json",
+        "bytes": 1150315,
+        "sha256": "f420c445b20910d801e3e2238afe164bab6344f0efb83292b9698e2c5525f5ff"
+      },
+      "vocab_size": 16000,
+      "compatibility": "research-only; not Qwen-ID-compatible"
+    }
+  },
+  "result_path": "data/eval/tokenizer_tk11_18_results.json",
+  "result_sha256": "9c9138e7c2af999a4d6ff749f083430ee08fa7eda6d3614d7d06d29747c018fa",
+  "live_tokenizer_changed": false,
+  "inference_calls": 0,
+  "hosted_ai_api_calls": 0
+}

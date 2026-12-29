@@ -5,6 +5,8 @@ export interface ChatTurn {
   role: Role;
   content: string;
   attachments?: Attachment[];
+  /** Base64 image payloads added by the owner checked attachment loader. */
+  images?: string[];
   /** Optional owner tag. Foreign owners are dropped during assembly. */
   ownerUserId?: string;
   /** Optional conversation tag. Foreign conversations are dropped during assembly. */
@@ -22,6 +24,8 @@ export interface ChatInput {
   memory?: string[];
   /** Optional extractive or stored summary of omitted earlier turns. */
   summary?: string;
+  /** Search the user's latest text with the configured local SearXNG service. */
+  webSearch?: boolean;
 }
 
 export interface ChatStreamHandlers {

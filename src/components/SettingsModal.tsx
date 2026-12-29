@@ -234,6 +234,27 @@ export default function SettingsModal({
             </div>
           </Section>
 
+          <Section id="set-accessibility" title={dict.accessibility}>
+            <div className="space-y-3">
+              <label className="flex items-center gap-2.5 text-sm text-fg">
+                <input
+                  type="checkbox"
+                  checked={settings.reduceMotion}
+                  onChange={(event) => onUpdate({ reduceMotion: event.target.checked })}
+                />
+                {dict.reduceMotion}
+              </label>
+              <label className="flex items-center gap-2.5 text-sm text-fg">
+                <input
+                  type="checkbox"
+                  checked={settings.highContrast}
+                  onChange={(event) => onUpdate({ highContrast: event.target.checked })}
+                />
+                {dict.highContrast}
+              </label>
+            </div>
+          </Section>
+
           <Section id="set-memory" title={dict.memory} description={dict.memoryDesc}>
             <form
               onSubmit={(e) => {

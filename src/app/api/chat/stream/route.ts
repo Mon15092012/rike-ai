@@ -14,6 +14,12 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseSecretKey } from "@/lib/supabase/env";
 import { countCompletionTokens, recordChatMetric } from "@/lib/telemetry/record";
 import { beginChatStream, endChatStream } from "@/lib/telemetry/store";
+import {
+  formatSearchContext,
+  formatSearchSources,
+  searchWeb,
+  type WebSearchOutcome,
+} from "@/lib/webSearch/searxng";
 
 export const maxDuration = 120;
 
@@ -132,11 +138,26 @@ export async function POST(request: Request) {
       });
     }
 
-    const model = await gateway.resolveModel(input.model);
     const history = await enrichHistoryWithAttachments(
       sanitizeHistory(input.history, user.id, input.conversationId),
       user.id,
     );
+    const latestUserTurn = [...history].reverse().find((turn) => turn.role === "user");
+    const webSearchRequested = input.webSearch === true;
+    const webSearchSkippedForAttachment = Boolean(
+      webSearchRequested && (latestUserTurn?.attachments?.length || latestUserTurn?.images?.length),
+    );
+    const inferredSearchLanguage =
+      input.settings?.language === "bn" ||
+      (input.settings?.language !== "en" && /[\u0980-\u09ff]/.test(latestUserTurn?.content ?? ""))
+        ? "bn"
+        : "en";
+    let webSearchOutcome: WebSearchOutcome | null = null;
+    if (webSearchRequested && !webSearchSkippedForAttachment && latestUserTurn?.content.trim()) {
+      webSearchOutcome = await searchWeb(latestUserTurn.content, { language: inferredSearchLanguage });
+    }
+    const hasImages = history.some((turn) => turn.images?.length);
+    const model = await gateway.resolveModel(hasImages ? "rike-vision" : input.model);
     rememberWorkingMemory({
       userId: user.id,
       conversationId: input.conversationId,
@@ -154,6 +175,11 @@ export async function POST(request: Request) {
       memory: input.memory,
       summary: input.summary,
       workingMemory,
+      externalContext: webSearchOutcome?.ok
+        ? formatSearchContext(webSearchOutcome.results)
+        : webSearchRequested
+          ? "Web search was requested but no usable web results were available. Do not claim that the answer was checked against the web. Be clear if current facts cannot be verified."
+          : undefined,
     });
     const messages = assembled.messages;
     if (!messages.some((message) => message.role === "user" && message.content.trim())) {
@@ -239,6 +265,21 @@ export async function POST(request: Request) {
             return;
           }
           if (next.done) {
+            const webSearchSuffix = webSearchOutcome?.ok
+              ? formatSearchSources(webSearchOutcome.results, inferredSearchLanguage)
+              : webSearchSkippedForAttachment
+                ? inferredSearchLanguage === "bn"
+                  ? "\n\nওয়েব সার্চ বন্ধ রাখা হয়েছে, কারণ এই বার্তায় ফাইল বা ছবি আছে।"
+                  : "\n\nWeb search was skipped because this message includes a file or image."
+                : webSearchRequested
+                  ? inferredSearchLanguage === "bn"
+                    ? "\n\nওয়েব সার্চ সেবা পাওয়া যায়নি; উত্তরটি ওয়েব থেকে যাচাই করা হয়নি।"
+                    : "\n\nWeb search was unavailable; this reply was not checked against the web."
+                  : "";
+            if (webSearchSuffix) {
+              full += webSearchSuffix;
+              controller.enqueue(encoder.encode(sse("delta", { text: webSearchSuffix })));
+            }
             controller.enqueue(
               encoder.encode(sse("done", { messageId, content: full, finishReason: "complete" })),
             );

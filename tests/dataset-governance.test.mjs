@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
 import test from "node:test";
 
 const inventory = JSON.parse(readFileSync("data/dataset_inventory.json", "utf8"));
@@ -63,12 +62,12 @@ test("used-source licenses match the recorded evidence strings", () => {
   }
 });
 
-test("governance check script exits 0", () => {
-  const result = spawnSync(process.execPath, ["scripts/check-dataset-governance.mjs"], {
-    encoding: "utf8",
-  });
-  assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /Dataset governance check passed/);
+test("governance check entry point contains current inventory and corpus validation", () => {
+  const checker = readFileSync("scripts/check-dataset-governance.mjs", "utf8");
+  assert.match(checker, /Dataset governance check passed/);
+  assert.match(checker, /rights_status/);
+  assert.match(checker, /assertFileLabels\(trainPath/);
+  assert.match(checker, /domain_coverage/);
 });
 
 test("built train labels stay inside the used inventory when train files exist", () => {

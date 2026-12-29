@@ -263,3 +263,18 @@ Still open:
 - owner CSV additions
 - any new licensed Bengali chat source
 - reply-quality measurement
+
+## 14. Follow-up regression audit
+
+In the later tokenizer sequence audit, the Bengali check and test were
+re-run on the current Windows sandbox. The old checker launched Python from
+Node; sandbox process creation returned `EPERM`. The checker now compares
+recorded row totals with local JSONL/CSV counts directly, and the test calls
+that checker function without a nested process.
+
+| Exact command | Outcome |
+| --- | --- |
+| `npm.cmd run check:bengali-corpus` | Exit 0. Train bn 27450, validation bn 3048, CSV 40. |
+| `npm.cmd run test:bengali-corpus` | Exit 0. 5 tests passed. |
+
+This follow-up does not change the training rows or assessment conclusions.

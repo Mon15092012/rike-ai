@@ -54,7 +54,7 @@ export async function uploadAttachment(input: {
   if (scan.status === "blocked") {
     return { ok: false, error: "File was blocked by malware scanning.", status: 400 };
   }
-  const extracted = extractAttachmentText(checked.mediaType, input.bytes);
+  const extracted = await extractAttachmentText(checked.mediaType, input.bytes);
   const nowMs = input.nowMs ?? Date.now();
   const record: AttachmentRecord = {
     id: crypto.randomUUID(),
@@ -139,4 +139,11 @@ export async function untrustedExtractForOwner(
     sha256: record.sha256,
     text: record.extractedText,
   });
+}
+
+export async function imageForOwner(userId: string, id: string): Promise<string | null> {
+  const record = await loadOwned(userId, id, Date.now());
+  if (!record || !record.mediaType.startsWith("image/")) return null;
+  const bytes = await readStoredBytes(userId, id);
+  return bytes ? Buffer.from(bytes).toString("base64") : null;
 }

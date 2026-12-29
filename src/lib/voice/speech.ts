@@ -28,7 +28,7 @@ export interface RecognitionLike {
   maxAlternatives: number;
   quality?: string;
   unspokenPunctuation?: boolean;
-  start: (audioTrack?: MediaStreamTrack) => void;
+  start: () => void;
   stop: () => void;
   abort: () => void;
   onresult: ((event: RecognitionEventLike) => void) | null;

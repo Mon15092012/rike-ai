@@ -198,5 +198,7 @@ export function normalizeSettings(value: unknown): Settings {
         ? responseStyle
         : "balanced",
     modelSlug: modelSlug === "rike-demo-1" ? "rike-live-1" : modelSlug,
+    reduceMotion: record.reduceMotion === true,
+    highContrast: record.highContrast === true,
   };
 }

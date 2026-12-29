@@ -595,9 +595,11 @@ export default function SidebarContent({
               role="menuitem"
               onClick={() => {
                 setMenuOpen(false);
-                void signOut("local").then(() => {
-                  router.replace("/login");
-                  router.refresh();
+                void signOut("local").then((error) => {
+                  if (!error) {
+                    router.replace("/login");
+                    router.refresh();
+                  }
                 });
               }}
               className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium text-fg transition-colors hover:bg-surface-2"

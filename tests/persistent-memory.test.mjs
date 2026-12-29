@@ -7,7 +7,26 @@ import {
   createMemoryRecord,
   editMemoryRecord,
   normalizeMemoryItem,
+  normalizeSettings,
 } from "../src/lib/memory/records.ts";
+
+test("normalizes profile, conversation, and accessibility preferences", () => {
+  const settings = normalizeSettings({
+    language: "bn",
+    theme: "dark",
+    userName: "A user",
+    responseStyle: "concise",
+    reduceMotion: true,
+    highContrast: true,
+  });
+  assert.equal(settings.language, "bn");
+  assert.equal(settings.theme, "dark");
+  assert.equal(settings.userName, "A user");
+  assert.equal(settings.responseStyle, "concise");
+  assert.equal(settings.reduceMotion, true);
+  assert.equal(settings.highContrast, true);
+  assert.equal(normalizeSettings({ reduceMotion: "true" }).reduceMotion, false);
+});
 
 test("new records carry provenance, confidence, and timestamps", () => {
   const created = createMemoryRecord(

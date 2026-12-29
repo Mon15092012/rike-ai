@@ -217,3 +217,15 @@ Still open for later data work:
 - deletion job
 - English dataset completion
 - Prompt 29 quality and dedup measurements
+
+## 12. Follow-up regression audit
+
+The governance check and test were rerun during the later tokenizer sequence
+audit. The standalone checker passed. Its unit test now checks the CLI entry
+point contract directly instead of spawning a nested Node process, which is
+denied with `EPERM` in this Windows sandbox.
+
+| Exact command | Outcome |
+| --- | --- |
+| `npm.cmd run check:dataset-governance` | Exit 0. 24 sources, 10 used, 13 excluded. |
+| `npm.cmd run test:dataset-governance` | Exit 0. 6 tests passed. |

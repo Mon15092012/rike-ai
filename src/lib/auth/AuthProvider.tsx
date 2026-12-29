@@ -26,7 +26,7 @@ interface AuthContextValue {
   isProtected: boolean;
   isSuperAdmin: boolean;
   refresh: () => Promise<void>;
-  signOut: (scope?: "local" | "global") => Promise<void>;
+  signOut: (scope?: "local" | "global") => Promise<string | null>;
   signInWithProvider: (provider: SocialProvider) => Promise<string | null>;
   linkProvider: (provider: SocialProvider) => Promise<string | null>;
   unlinkProvider: (identity: UserIdentity) => Promise<string | null>;
@@ -49,20 +49,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-    const supabase = createClient();
-    const { data } = await supabase.auth.getUser();
-    const user = data.user;
-    if (!user) {
-      setSession(null);
-      setIdentities([]);
-      setRoleInfo(DEFAULT_ROLE_INFO);
-      return;
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase.auth.getUser();
+      if (error) return;
+      const user = data.user;
+      if (!user) {
+        setSession(null);
+        setIdentities([]);
+        setRoleInfo(DEFAULT_ROLE_INFO);
+        return;
+      }
+      const { data: sessionData } = await supabase.auth.getSession();
+      setSession(sessionData.session);
+      const { data: idData } = await supabase.auth.getUserIdentities();
+      setIdentities(idData?.identities ?? user.identities ?? []);
+      setRoleInfo(await fetchAccountRole(supabase, user.id));
+    } catch {
+      // Keep the last known session state when a transient auth request fails.
+    } finally {
+      setLoading(false);
     }
-    const { data: sessionData } = await supabase.auth.getSession();
-    setSession(sessionData.session);
-    const { data: idData } = await supabase.auth.getUserIdentities();
-    setIdentities(idData?.identities ?? user.identities ?? []);
-    setRoleInfo(await fetchAccountRole(supabase, user.id));
   }, []);
 
   useEffect(() => {
@@ -97,11 +104,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refresh]);
 
   const signOut = useCallback(async (scope: "local" | "global" = "local") => {
-    if (!isSupabaseConfigured) return;
-    await createClient().auth.signOut({ scope });
-    setSession(null);
-    setIdentities([]);
-    setRoleInfo(DEFAULT_ROLE_INFO);
+    if (!isSupabaseConfigured) return "Supabase is not configured.";
+    try {
+      const { error } = await createClient().auth.signOut({ scope });
+      if (error) return error.message;
+      setSession(null);
+      setIdentities([]);
+      setRoleInfo(DEFAULT_ROLE_INFO);
+      return null;
+    } catch {
+      return "network error";
+    }
   }, []);
 
   const startOAuth = useCallback(async (provider: SocialProvider, mode: "signin" | "link") => {

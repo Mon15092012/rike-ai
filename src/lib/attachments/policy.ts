@@ -13,6 +13,8 @@ export const ALLOWED_MEDIA_TYPES = [
   "text/csv",
   "application/json",
   "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ] as const;
 
 export const EXTRACTABLE_MEDIA_TYPES = [
@@ -20,6 +22,9 @@ export const EXTRACTABLE_MEDIA_TYPES = [
   "text/markdown",
   "text/csv",
   "application/json",
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ] as const;
 
 export type AllowedMediaType = (typeof ALLOWED_MEDIA_TYPES)[number];
@@ -38,6 +43,8 @@ const EXT_TO_MEDIA: Record<string, AllowedMediaType> = {
   csv: "text/csv",
   json: "application/json",
   pdf: "application/pdf",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 };
 
 const BLOCKED_EXTENSIONS = new Set([
@@ -108,6 +115,13 @@ export function magicMatches(mediaType: AllowedMediaType, bytes: Uint8Array): bo
   if (mediaType === "application/pdf") {
     return String.fromCharCode(...bytes.slice(0, 4)) === "%PDF";
   }
+  if (
+    [
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ].includes(mediaType)
+  )
+    return startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]);
   return true;
 }
 

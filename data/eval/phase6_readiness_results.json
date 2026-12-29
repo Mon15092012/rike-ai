@@ -1,0 +1,58 @@
+{
+  "plan_version": "phase6-conversation-v1",
+  "decision": "prepared_with_gates_open",
+  "training_started": false,
+  "weights_downloaded": false,
+  "hosted_ai_calls": 0,
+  "evaluation": {
+    "total": 210,
+    "language_counts": {
+      "bn": 70,
+      "en": 70,
+      "mixed": 70
+    },
+    "behavior_counts": {
+      "answer": 78,
+      "clarify": 30,
+      "followup": 42,
+      "refuse": 30,
+      "unknown_or_clarify": 30
+    },
+    "multi_turn_cases": 42,
+    "answer_text_included": false
+  },
+  "tokenizer": {
+    "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_balanced_bn_en_16000.json",
+    "exists": true,
+    "sha256_expected": "4b191da063d8cddbce10e8810a8163858bebe4e1f33a3bc8f4162a323645751a",
+    "sha256_actual": "4b191da063d8cddbce10e8810a8163858bebe4e1f33a3bc8f4162a323645751a",
+    "vocab_size_expected": 16000,
+    "vocab_size_actual": 16000
+  },
+  "corpus_profile": {
+    "available": true,
+    "rows": 58078,
+    "language_counts": {
+      "bn": 27450,
+      "en": 30590,
+      "und": 38
+    },
+    "mixed_script_rows": 27472
+  },
+  "legal_review": "not_done",
+  "used_source_count": 9,
+  "pii_review_blocked_source_ids": [
+    "oasst2",
+    "gsm8k",
+    "tydiqa",
+    "aya",
+    "bquad",
+    "banglaquad",
+    "user"
+  ],
+  "errors": [],
+  "blockers": [
+    "dataset legal review is not approved",
+    "PII scan or mitigation approval is missing for used sources"
+  ]
+}

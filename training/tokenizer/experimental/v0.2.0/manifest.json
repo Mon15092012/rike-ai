@@ -1,0 +1,68 @@
+{
+  "version": "v0.2.0",
+  "purpose": "BPE benchmark research artifacts only",
+  "live_tokenizer_changed": false,
+  "training_corpus": {
+    "path": "training/tokenizer/work/bpe_benchmark_v0.2.0.txt",
+    "lines": 58078,
+    "bytes": 84519447,
+    "sha256": "a755c8756387f2450005f20bea53fd1207735a82805a25ddfe5b45e13034da5c"
+  },
+  "training_source_sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa",
+  "validation_sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9",
+  "trainer_config": {
+    "algorithm": "BPE",
+    "normalizer": "NFC",
+    "target_sizes": [
+      8000,
+      16000
+    ],
+    "special_tokens": [
+      "[UNK]",
+      "[PAD]",
+      "[BOS]",
+      "[EOS]"
+    ],
+    "specials_added_during_encoding": false,
+    "whitespace_pre_tokenizer": "Whitespace",
+    "byte_level_pre_tokenizer": "ByteLevel(add_prefix_space=False)",
+    "byte_level_decoder": "ByteLevel",
+    "seed_supported": false,
+    "training_order": "corpus file order",
+    "tokenizers_version": "0.23.3"
+  },
+  "candidates": {
+    "bpe_whitespace_8000": {
+      "path": "bpe_whitespace_8000.json",
+      "bytes": 463963,
+      "sha256": "e5490d52e55ac39bfbc2434685515c3d9e81be0718e3d284a28fc01151e41ea9",
+      "variant": "whitespace",
+      "target_vocab_size": 8000,
+      "actual_vocab_size": 8000
+    },
+    "bpe_whitespace_16000": {
+      "path": "bpe_whitespace_16000.json",
+      "bytes": 1092367,
+      "sha256": "aff92019a9cbb22fd46fb4859fbc1f89a0d43f996090c82b4068b676dbe54d71",
+      "variant": "whitespace",
+      "target_vocab_size": 16000,
+      "actual_vocab_size": 16000
+    },
+    "bpe_byte_level_8000": {
+      "path": "bpe_byte_level_8000.json",
+      "bytes": 555409,
+      "sha256": "9b67fd93145ded5fc6149a191eb987060b3563df03adffea61884320d68c2bf0",
+      "variant": "byte_level",
+      "target_vocab_size": 8000,
+      "actual_vocab_size": 8000
+    },
+    "bpe_byte_level_16000": {
+      "path": "bpe_byte_level_16000.json",
+      "bytes": 1145721,
+      "sha256": "6035de334f43559255947458d5e06d90141a24e33ae32c7b884133bb49593e24",
+      "variant": "byte_level",
+      "target_vocab_size": 16000,
+      "actual_vocab_size": 16000
+    }
+  }
+}

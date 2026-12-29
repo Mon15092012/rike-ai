@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "purpose": "Prompt 33 requirements measurement for Qwen2.5 tokenizer",
+  "fixtures": [
+    {"id":"tech-01","category":"technical_terms","text":"API, JSON, UTF-8, Unicode, and HTTP status codes."},
+    {"id":"tech-02","category":"technical_terms","text":"Python asyncio, TypeScript generics, SQL JOIN, and regex."},
+    {"id":"tech-03","category":"technical_terms","text":"GPU memory, batch size, gradient checkpointing, and LoRA."},
+    {"id":"tech-04","category":"technical_terms","text":"ডাটাবেস schema, cache invalidation, এবং rate limit বুঝিয়ে বলো।"},
+    {"id":"tech-05","category":"technical_terms","text":"HTTP 429 হলে retry-after header মানতে হবে; request ID লগ করো।"}
+  ]
+}

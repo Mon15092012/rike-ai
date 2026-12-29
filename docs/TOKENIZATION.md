@@ -2,11 +2,12 @@
 
 Date: 2026-12-28
 Step: 15 (Tokenization and multilingual text handling)
-Revision scope: Preliminary. Full engineering TK-01–TK-18 stays in Phase 2 and
-is re-verified at Prompt 90.
-Status: Preliminary measurement complete. Prompt 15 did not freeze the
-tokenizer. Prompt 32 later recorded `retain_qwen_tokenizer_for_adaptation` in
-`docs/TOKENIZER_RESEARCH.md`.
+Revision scope: Historical Prompt 15 baseline; superseded by measured TK-01–
+TK-18 work in Phase 2, documented in `docs/TOKENIZER_SEQUENCE_AUDIT.md`.
+Status: Prompt 15 was preliminary. TK-01–TK-18 are now measured and regression
+checked. The separate Prompt 90 re-verification milestone remains pending; no
+Prompt 90 record is present in this repository. The current Qwen runtime
+compatibility decision is in `docs/adr/ADR-009-tokenizer-architecture.md`.
 
 Sources: `RIKE-AI-FINAL-MASTER-DEVELOPMENT-PLAN.docx`, `docs/MODEL.md`,
 `docs/adr/ADR-002-model-gateway-and-runtime.md`, local Ollama model metadata,
@@ -16,7 +17,8 @@ Hard rules kept in this step:
 
 - No third-party AI inference or agent API.
 - Do not invent results, prices, availability, or durations.
-- Do not freeze a tokenizer decision. TK-01–TK-18 still own that freeze.
+- This historical Prompt 15 baseline did not freeze a tokenizer decision;
+  later evidence and current-runtime scope are recorded in ADR-009.
 - Keep the live chat path unchanged.
 
 ## 1. Purpose
@@ -381,3 +383,10 @@ See section 12. Paid cost: 0.
 ### Next prompt
 
 Prompt 16: context window and conversation assembly.
+
+## 18. Unicode normalization design
+
+Prompt 36 records the Unicode normalization and round-trip contract in
+`docs/UNICODE_NORMALIZATION.md`. The tokenizer applies NFC internally;
+ZWJ/ZWNJ, selected nukta/conjunct sequences, emoji, and control fixtures are
+measured there. This does not rewrite stored message text.

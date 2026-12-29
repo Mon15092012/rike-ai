@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "purpose": "Prompt 36 Unicode normalization and preservation fixtures",
+  "fixtures": [
+    {"id":"norm-nfc-01","category":"normalization","text":"café"},
+    {"id":"norm-decomposed-01","category":"normalization","text":"cafe\u0301"},
+    {"id":"norm-bn-mark-01","category":"normalization","text":"কা ঁ ং ঃ"},
+    {"id":"nukta-01","category":"nukta","text":"ড় ঢ় য়"},
+    {"id":"nukta-02","category":"nukta","text":"ড\u09bc ঢ\u09bc য\u09bc"},
+    {"id":"nukta-word-01","category":"nukta","text":"ড়াই ঢ়াকায় নয়"},
+    {"id":"conjunct-virama-01","category":"conjunct","text":"ক্ষ জ্ঞ শ্র"},
+    {"id":"conjunct-words-01","category":"conjunct","text":"বাক্য, শিক্ষা, লক্ষ্য"},
+    {"id":"joiner-zwj-01","category":"joiner","text":"ক্‍ষ"},
+    {"id":"joiner-zwnj-01","category":"joiner","text":"ক্‌ষ"},
+    {"id":"joiner-bn-word-01","category":"joiner","text":"র‍্যাব ও অ‌্যা"},
+    {"id":"emoji-basic-01","category":"emoji","text":"🙂 🚀"},
+    {"id":"emoji-family-01","category":"emoji","text":"👨‍👩‍👧‍👦"},
+    {"id":"emoji-flag-01","category":"emoji","text":"🏳️‍🌈"},
+    {"id":"emoji-modifier-01","category":"emoji","text":"👍🏽"},
+    {"id":"control-nul-01","category":"control","text":"a\u0000b"},
+    {"id":"control-c0-01","category":"control","text":"a\u0001b\u001f"},
+    {"id":"control-del-01","category":"control","text":"left\u007fright"},
+    {"id":"control-whitespace-01","category":"control","text":"one\t two\r\nthree\n"}
+  ]
+}

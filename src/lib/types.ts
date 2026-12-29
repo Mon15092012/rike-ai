@@ -53,6 +53,8 @@ export interface Settings {
   userName: string;
   responseStyle: ResponseStyle;
   modelSlug: string;
+  reduceMotion: boolean;
+  highContrast: boolean;
 }
 
 export type MemoryProvenance = "user_entered" | "legacy_local_note";
@@ -85,6 +87,8 @@ export const DEFAULT_SETTINGS: Settings = {
   userName: "",
   responseStyle: "balanced",
   modelSlug: "rike-live-1",
+  reduceMotion: false,
+  highContrast: false,
 };
 
 export const MODEL_NAME = "RIKE Live 1.0";

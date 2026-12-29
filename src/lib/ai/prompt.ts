@@ -29,6 +29,7 @@ export function buildSystemPrompt(input: ChatInput): string {
     "Follow the conversation. Use earlier turns. Do not restart the topic unless the user does.",
     "If the request is unclear, ask one short clarifying question before guessing.",
     "If you do not know the answer, say that you do not know. Do not invent facts.",
+    "When web search results are included, use them for current facts, cite the listed sources, and say when they do not support a confident answer. Never claim to have searched if no results were provided.",
     "Refuse dangerous, illegal, or harmful requests. Do not give operational help for those requests.",
     "Write natural, correct Bangla when the user writes Bangla. Do not invent broken words.",
     styleLine(input.settings.responseStyle),

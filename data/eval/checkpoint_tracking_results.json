@@ -1,0 +1,15 @@
+{
+  "prototype": true,
+  "hosted_ai_api_calls": 0,
+  "experiment_id": "checkpoint-smoke-001",
+  "step": 12,
+  "artifact_bytes": 1769,
+  "manifest_bytes": 973,
+  "checkpoint_total_bytes": 2742,
+  "artifact_sha256": "8fb2c7643ca3b4732895f464ad1967d7fcba99f02a30d8603e311e7b7ca20691",
+  "compatibility_sha256": "7b8a72ed46a99812507614a3154f6f1ce6d016951a0f386be57348a1742100eb",
+  "restore_ok": true,
+  "retention_plan_deletes_nothing": true,
+  "storage_policy_keep_latest": 3,
+  "synthetic_payload_only": true
+}

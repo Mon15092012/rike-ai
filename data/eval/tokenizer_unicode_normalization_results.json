@@ -1,0 +1,1048 @@
+{
+  "step": 36,
+  "criteria": {
+    "U36-01": "For every fixture, decode(encode(text)) equals NFC(text); exact equality is additionally required for every NFC input.",
+    "U36-02": "NFC normalization is idempotent and leaves documented ZWJ/ZWNJ code points intact.",
+    "U36-03": "Selected nukta-bearing sequences and conjunct forms are checked for exact scalar preservation; no precomposed Bengali nukta equivalence is assumed.",
+    "U36-04": "Selected emoji sequences round-trip exactly.",
+    "U36-05": "Selected C0/DEL controls, tabs, and line breaks round-trip exactly; this is tokenizer behavior, not an application safety policy.",
+    "U36-06": "No source text mutation, model inference, hosted API, or live tokenizer change."
+  },
+  "tokenizer": {
+    "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "normalizer": {
+      "type": "NFC"
+    },
+    "vocab_size": 151665,
+    "unk_token": null
+  },
+  "normalization_contract": {
+    "operation": "NFC at tokenizer encode normalization stage",
+    "decode_encode_result": "NFC(original_text)",
+    "application_text_mutated": false,
+    "compatibility_normalization_nfkc": false,
+    "joiners_are_removed": false,
+    "controls_are_removed": false,
+    "nfc_is_idempotent_for_all_fixture_inputs": true
+  },
+  "categories": {
+    "conjunct": {
+      "fixtures": 2,
+      "exact_roundtrip": 2,
+      "nfc_roundtrip": 2,
+      "joiner_preservation": 2,
+      "control_preservation": 2,
+      "unknown_token_count": 0
+    },
+    "control": {
+      "fixtures": 4,
+      "exact_roundtrip": 4,
+      "nfc_roundtrip": 4,
+      "joiner_preservation": 4,
+      "control_preservation": 4,
+      "unknown_token_count": 0
+    },
+    "emoji": {
+      "fixtures": 4,
+      "exact_roundtrip": 4,
+      "nfc_roundtrip": 4,
+      "joiner_preservation": 4,
+      "control_preservation": 4,
+      "unknown_token_count": 0
+    },
+    "joiner": {
+      "fixtures": 3,
+      "exact_roundtrip": 3,
+      "nfc_roundtrip": 3,
+      "joiner_preservation": 3,
+      "control_preservation": 3,
+      "unknown_token_count": 0
+    },
+    "normalization": {
+      "fixtures": 3,
+      "exact_roundtrip": 2,
+      "nfc_roundtrip": 3,
+      "joiner_preservation": 3,
+      "control_preservation": 3,
+      "unknown_token_count": 0
+    },
+    "nukta": {
+      "fixtures": 3,
+      "exact_roundtrip": 3,
+      "nfc_roundtrip": 3,
+      "joiner_preservation": 3,
+      "control_preservation": 3,
+      "unknown_token_count": 0
+    }
+  },
+  "nukta_preservation": [
+    {
+      "id": "nukta-01",
+      "input_contains_nukta": true,
+      "decoded_contains_nukta": true,
+      "exact_roundtrip": true
+    },
+    {
+      "id": "nukta-02",
+      "input_contains_nukta": true,
+      "decoded_contains_nukta": true,
+      "exact_roundtrip": true
+    },
+    {
+      "id": "nukta-word-01",
+      "input_contains_nukta": true,
+      "decoded_contains_nukta": true,
+      "exact_roundtrip": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "norm-nfc-01",
+      "category": "normalization",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "decoded_codepoints": [
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "input_sha256": "850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e",
+      "decoded_sha256": "850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 2,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "norm-decomposed-01",
+      "category": "normalization",
+      "input_is_nfc": false,
+      "input_codepoints": [
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+0065",
+        "U+0301"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "decoded_codepoints": [
+        "U+0063",
+        "U+0061",
+        "U+0066",
+        "U+00E9"
+      ],
+      "input_sha256": "81ef060bcd98adc7824eb5c1ada83c32491b16018e11e79f00ab9d09e04b015a",
+      "decoded_sha256": "850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e",
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "token_count": 2,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "norm-bn-mark-01",
+      "category": "normalization",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+0995",
+        "U+09BE",
+        "U+0020",
+        "U+0981",
+        "U+0020",
+        "U+0982",
+        "U+0020",
+        "U+0983"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0995",
+        "U+09BE",
+        "U+0020",
+        "U+0981",
+        "U+0020",
+        "U+0982",
+        "U+0020",
+        "U+0983"
+      ],
+      "decoded_codepoints": [
+        "U+0995",
+        "U+09BE",
+        "U+0020",
+        "U+0981",
+        "U+0020",
+        "U+0982",
+        "U+0020",
+        "U+0983"
+      ],
+      "input_sha256": "45096c92a8dc8a1813eb285c6d808f0a6c68fda918023537bde895a11deedecd",
+      "decoded_sha256": "45096c92a8dc8a1813eb285c6d808f0a6c68fda918023537bde895a11deedecd",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 8,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "nukta-01",
+      "category": "nukta",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+0020",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "expected_nfc_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+0020",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "decoded_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+0020",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "input_sha256": "d729659dd774fd89ad29e9bfec01a53d49d127b7c5cf43bcdf3aa8303f7f1f9b",
+      "decoded_sha256": "d729659dd774fd89ad29e9bfec01a53d49d127b7c5cf43bcdf3aa8303f7f1f9b",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 11,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "nukta-02",
+      "category": "nukta",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+0020",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "expected_nfc_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+0020",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "decoded_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+0020",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "input_sha256": "d729659dd774fd89ad29e9bfec01a53d49d127b7c5cf43bcdf3aa8303f7f1f9b",
+      "decoded_sha256": "d729659dd774fd89ad29e9bfec01a53d49d127b7c5cf43bcdf3aa8303f7f1f9b",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 11,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "nukta-word-01",
+      "category": "nukta",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+09BE",
+        "U+0987",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+09BE",
+        "U+0995",
+        "U+09BE",
+        "U+09AF",
+        "U+09BC",
+        "U+0020",
+        "U+09A8",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "expected_nfc_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+09BE",
+        "U+0987",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+09BE",
+        "U+0995",
+        "U+09BE",
+        "U+09AF",
+        "U+09BC",
+        "U+0020",
+        "U+09A8",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "decoded_codepoints": [
+        "U+09A1",
+        "U+09BC",
+        "U+09BE",
+        "U+0987",
+        "U+0020",
+        "U+09A2",
+        "U+09BC",
+        "U+09BE",
+        "U+0995",
+        "U+09BE",
+        "U+09AF",
+        "U+09BC",
+        "U+0020",
+        "U+09A8",
+        "U+09AF",
+        "U+09BC"
+      ],
+      "input_sha256": "6ece684e51fad3a88a1029e8babddb9336280a36c118f0ba512cb8234fc5feb5",
+      "decoded_sha256": "6ece684e51fad3a88a1029e8babddb9336280a36c118f0ba512cb8234fc5feb5",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 20,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "conjunct-virama-01",
+      "category": "conjunct",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+0020",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+0020",
+        "U+09B6",
+        "U+09CD",
+        "U+09B0"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+0020",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+0020",
+        "U+09B6",
+        "U+09CD",
+        "U+09B0"
+      ],
+      "decoded_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+0020",
+        "U+099C",
+        "U+09CD",
+        "U+099E",
+        "U+0020",
+        "U+09B6",
+        "U+09CD",
+        "U+09B0"
+      ],
+      "input_sha256": "833bfed1958f32469a0daca96911722a2d90763d1cb8d8cd40b2c60d3d5b2faa",
+      "decoded_sha256": "833bfed1958f32469a0daca96911722a2d90763d1cb8d8cd40b2c60d3d5b2faa",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 11,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "conjunct-words-01",
+      "category": "conjunct",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+09AC",
+        "U+09BE",
+        "U+0995",
+        "U+09CD",
+        "U+09AF",
+        "U+002C",
+        "U+0020",
+        "U+09B6",
+        "U+09BF",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BE",
+        "U+002C",
+        "U+0020",
+        "U+09B2",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "expected_nfc_codepoints": [
+        "U+09AC",
+        "U+09BE",
+        "U+0995",
+        "U+09CD",
+        "U+09AF",
+        "U+002C",
+        "U+0020",
+        "U+09B6",
+        "U+09BF",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BE",
+        "U+002C",
+        "U+0020",
+        "U+09B2",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "decoded_codepoints": [
+        "U+09AC",
+        "U+09BE",
+        "U+0995",
+        "U+09CD",
+        "U+09AF",
+        "U+002C",
+        "U+0020",
+        "U+09B6",
+        "U+09BF",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09BE",
+        "U+002C",
+        "U+0020",
+        "U+09B2",
+        "U+0995",
+        "U+09CD",
+        "U+09B7",
+        "U+09CD",
+        "U+09AF"
+      ],
+      "input_sha256": "7be51736751f9797828021c40c1adab5f30b0290bdbe11dc82e8dc2dc8d417ca",
+      "decoded_sha256": "7be51736751f9797828021c40c1adab5f30b0290bdbe11dc82e8dc2dc8d417ca",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 21,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "joiner-zwj-01",
+      "category": "joiner",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+200D",
+        "U+09B7"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+200D",
+        "U+09B7"
+      ],
+      "decoded_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+200D",
+        "U+09B7"
+      ],
+      "input_sha256": "1ac7be0c00df279cb73507cd32f079a46100258024995a0b43db57bd58704fb9",
+      "decoded_sha256": "1ac7be0c00df279cb73507cd32f079a46100258024995a0b43db57bd58704fb9",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 5,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [
+        "U+200D"
+      ],
+      "joiner_decoded_codepoints": [
+        "U+200D"
+      ],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "joiner-zwnj-01",
+      "category": "joiner",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+200C",
+        "U+09B7"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+200C",
+        "U+09B7"
+      ],
+      "decoded_codepoints": [
+        "U+0995",
+        "U+09CD",
+        "U+200C",
+        "U+09B7"
+      ],
+      "input_sha256": "ef7aac70d6cd0bd810ecd91f88fa8d218105b812ce31b80885c26004772d7c5d",
+      "decoded_sha256": "ef7aac70d6cd0bd810ecd91f88fa8d218105b812ce31b80885c26004772d7c5d",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 4,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [
+        "U+200C"
+      ],
+      "joiner_decoded_codepoints": [
+        "U+200C"
+      ],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "joiner-bn-word-01",
+      "category": "joiner",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+09AC",
+        "U+0020",
+        "U+0993",
+        "U+0020",
+        "U+0985",
+        "U+200C",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE"
+      ],
+      "expected_nfc_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+09AC",
+        "U+0020",
+        "U+0993",
+        "U+0020",
+        "U+0985",
+        "U+200C",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE"
+      ],
+      "decoded_codepoints": [
+        "U+09B0",
+        "U+200D",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE",
+        "U+09AC",
+        "U+0020",
+        "U+0993",
+        "U+0020",
+        "U+0985",
+        "U+200C",
+        "U+09CD",
+        "U+09AF",
+        "U+09BE"
+      ],
+      "input_sha256": "747fe1a6149124eb98b1383ed3c8e056e8cea88fe523a4aa9f5b973643db5f14",
+      "decoded_sha256": "747fe1a6149124eb98b1383ed3c8e056e8cea88fe523a4aa9f5b973643db5f14",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 15,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [
+        "U+200D",
+        "U+200C"
+      ],
+      "joiner_decoded_codepoints": [
+        "U+200D",
+        "U+200C"
+      ],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "emoji-basic-01",
+      "category": "emoji",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+1F642",
+        "U+0020",
+        "U+1F680"
+      ],
+      "expected_nfc_codepoints": [
+        "U+1F642",
+        "U+0020",
+        "U+1F680"
+      ],
+      "decoded_codepoints": [
+        "U+1F642",
+        "U+0020",
+        "U+1F680"
+      ],
+      "input_sha256": "3f4a7754e976928e1e06c9f52dd6a20635fb6ab39c2274def681057eb4af3442",
+      "decoded_sha256": "3f4a7754e976928e1e06c9f52dd6a20635fb6ab39c2274def681057eb4af3442",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 4,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "emoji-family-01",
+      "category": "emoji",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+1F468",
+        "U+200D",
+        "U+1F469",
+        "U+200D",
+        "U+1F467",
+        "U+200D",
+        "U+1F466"
+      ],
+      "expected_nfc_codepoints": [
+        "U+1F468",
+        "U+200D",
+        "U+1F469",
+        "U+200D",
+        "U+1F467",
+        "U+200D",
+        "U+1F466"
+      ],
+      "decoded_codepoints": [
+        "U+1F468",
+        "U+200D",
+        "U+1F469",
+        "U+200D",
+        "U+1F467",
+        "U+200D",
+        "U+1F466"
+      ],
+      "input_sha256": "32b7d42dae221e37043eef14ee3525ad7c3c081364c26eb3652709873ee78f15",
+      "decoded_sha256": "32b7d42dae221e37043eef14ee3525ad7c3c081364c26eb3652709873ee78f15",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 10,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [
+        "U+200D",
+        "U+200D",
+        "U+200D"
+      ],
+      "joiner_decoded_codepoints": [
+        "U+200D",
+        "U+200D",
+        "U+200D"
+      ],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "emoji-flag-01",
+      "category": "emoji",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+1F3F3",
+        "U+FE0F",
+        "U+200D",
+        "U+1F308"
+      ],
+      "expected_nfc_codepoints": [
+        "U+1F3F3",
+        "U+FE0F",
+        "U+200D",
+        "U+1F308"
+      ],
+      "decoded_codepoints": [
+        "U+1F3F3",
+        "U+FE0F",
+        "U+200D",
+        "U+1F308"
+      ],
+      "input_sha256": "d79edc6529e4114d5bb4a05211d5928437ffae5a8c78007fd96967d73b4ee178",
+      "decoded_sha256": "d79edc6529e4114d5bb4a05211d5928437ffae5a8c78007fd96967d73b4ee178",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 5,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [
+        "U+200D"
+      ],
+      "joiner_decoded_codepoints": [
+        "U+200D"
+      ],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "emoji-modifier-01",
+      "category": "emoji",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+1F44D",
+        "U+1F3FD"
+      ],
+      "expected_nfc_codepoints": [
+        "U+1F44D",
+        "U+1F3FD"
+      ],
+      "decoded_codepoints": [
+        "U+1F44D",
+        "U+1F3FD"
+      ],
+      "input_sha256": "01a5f86b6044eee022d2ee109e38bd9d845e7a650fb9f4a413e60aeb858ecae4",
+      "decoded_sha256": "01a5f86b6044eee022d2ee109e38bd9d845e7a650fb9f4a413e60aeb858ecae4",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 2,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [],
+      "control_decoded_codepoints": [],
+      "controls_preserved": true
+    },
+    {
+      "id": "control-nul-01",
+      "category": "control",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+0061",
+        "U+0000",
+        "U+0062"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0061",
+        "U+0000",
+        "U+0062"
+      ],
+      "decoded_codepoints": [
+        "U+0061",
+        "U+0000",
+        "U+0062"
+      ],
+      "input_sha256": "59b271ae1bbcb1d31d41929817f4b16fb439eb4f31520b5ad1d5ce98920a7138",
+      "decoded_sha256": "59b271ae1bbcb1d31d41929817f4b16fb439eb4f31520b5ad1d5ce98920a7138",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 3,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [
+        "U+0000"
+      ],
+      "control_decoded_codepoints": [
+        "U+0000"
+      ],
+      "controls_preserved": true
+    },
+    {
+      "id": "control-c0-01",
+      "category": "control",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+0061",
+        "U+0001",
+        "U+0062",
+        "U+001F"
+      ],
+      "expected_nfc_codepoints": [
+        "U+0061",
+        "U+0001",
+        "U+0062",
+        "U+001F"
+      ],
+      "decoded_codepoints": [
+        "U+0061",
+        "U+0001",
+        "U+0062",
+        "U+001F"
+      ],
+      "input_sha256": "a2f7f5c8fe727dabd59757e30b36c3fe5e1bff4fd14fe343f164cafc996ce2e5",
+      "decoded_sha256": "a2f7f5c8fe727dabd59757e30b36c3fe5e1bff4fd14fe343f164cafc996ce2e5",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 4,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [
+        "U+0001",
+        "U+001F"
+      ],
+      "control_decoded_codepoints": [
+        "U+0001",
+        "U+001F"
+      ],
+      "controls_preserved": true
+    },
+    {
+      "id": "control-del-01",
+      "category": "control",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+006C",
+        "U+0065",
+        "U+0066",
+        "U+0074",
+        "U+007F",
+        "U+0072",
+        "U+0069",
+        "U+0067",
+        "U+0068",
+        "U+0074"
+      ],
+      "expected_nfc_codepoints": [
+        "U+006C",
+        "U+0065",
+        "U+0066",
+        "U+0074",
+        "U+007F",
+        "U+0072",
+        "U+0069",
+        "U+0067",
+        "U+0068",
+        "U+0074"
+      ],
+      "decoded_codepoints": [
+        "U+006C",
+        "U+0065",
+        "U+0066",
+        "U+0074",
+        "U+007F",
+        "U+0072",
+        "U+0069",
+        "U+0067",
+        "U+0068",
+        "U+0074"
+      ],
+      "input_sha256": "6b7aae0ef7078c4301048a18b8e04c42baddfa52276135d39f17a03b2b5a33f3",
+      "decoded_sha256": "6b7aae0ef7078c4301048a18b8e04c42baddfa52276135d39f17a03b2b5a33f3",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 3,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [
+        "U+007F"
+      ],
+      "control_decoded_codepoints": [
+        "U+007F"
+      ],
+      "controls_preserved": true
+    },
+    {
+      "id": "control-whitespace-01",
+      "category": "control",
+      "input_is_nfc": true,
+      "input_codepoints": [
+        "U+006F",
+        "U+006E",
+        "U+0065",
+        "U+0009",
+        "U+0020",
+        "U+0074",
+        "U+0077",
+        "U+006F",
+        "U+000D",
+        "U+000A",
+        "U+0074",
+        "U+0068",
+        "U+0072",
+        "U+0065",
+        "U+0065",
+        "U+000A"
+      ],
+      "expected_nfc_codepoints": [
+        "U+006F",
+        "U+006E",
+        "U+0065",
+        "U+0009",
+        "U+0020",
+        "U+0074",
+        "U+0077",
+        "U+006F",
+        "U+000D",
+        "U+000A",
+        "U+0074",
+        "U+0068",
+        "U+0072",
+        "U+0065",
+        "U+0065",
+        "U+000A"
+      ],
+      "decoded_codepoints": [
+        "U+006F",
+        "U+006E",
+        "U+0065",
+        "U+0009",
+        "U+0020",
+        "U+0074",
+        "U+0077",
+        "U+006F",
+        "U+000D",
+        "U+000A",
+        "U+0074",
+        "U+0068",
+        "U+0072",
+        "U+0065",
+        "U+0065",
+        "U+000A"
+      ],
+      "input_sha256": "4eaae9b74d039d421cb66bcd8e624e567440c0ff113992187b77fb716749de3f",
+      "decoded_sha256": "4eaae9b74d039d421cb66bcd8e624e567440c0ff113992187b77fb716749de3f",
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "token_count": 6,
+      "unknown_token_count": 0,
+      "joiner_input_codepoints": [],
+      "joiner_decoded_codepoints": [],
+      "joiners_preserved": true,
+      "control_input_codepoints": [
+        "U+0009",
+        "U+000D",
+        "U+000A",
+        "U+000A"
+      ],
+      "control_decoded_codepoints": [
+        "U+0009",
+        "U+000D",
+        "U+000A",
+        "U+000A"
+      ],
+      "controls_preserved": true
+    }
+  ],
+  "resource_record": {
+    "elapsed_seconds": 0.2680712000001222,
+    "paid_cost": 0,
+    "inference_calls": 0,
+    "hosted_ai_api_calls": 0
+  }
+}

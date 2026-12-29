@@ -58,9 +58,11 @@ operator identity management.
 ## Measured storage record
 
 `data/eval/checkpoint_tracking_results.json` records a synthetic local payload
-measurement, restore result, hashes, and actual state/manifest byte counts.
-The demo removes its temporary test checkpoint after recording the result.
-This is not a full model checkpoint size and is not a monthly storage price.
+measurement, restore result, hashes, and actual state/manifest byte counts. The
+measured state file was 1,769 bytes and manifest 973 bytes (2,742 bytes total)
+for a tiny synthetic checkpoint. The demo removes its temporary test
+checkpoint after recording the result. This is not a full model checkpoint
+size and is not a monthly storage price.
 For real experiments, use measured checkpoint bytes from the manifest and
 multiply by retained copy count and actual provider storage pricing only after
 provider and region selection; this step invents no price or availability.
@@ -75,9 +77,17 @@ npm run test:checkpoint-store
 
 The demonstration uses local CPU serialization of a tiny synthetic state.
 There are no new dependencies, network requests, hosted inference calls, or
-GPU jobs. Its measured elapsed time is recorded by the demo only if added to a
-future result schema; no duration is claimed here.
+GPU jobs. No storage price or cloud availability is asserted.
 
 ## Verification record
 
 Exact commands and outcomes are recorded in the end-of-prompt report.
+
+| Command | Outcome |
+| --- | --- |
+| `npm.cmd run demo:checkpoint-store` | Pass; measured 1,769 artifact bytes, 973 manifest bytes, 2,742 total; restore and non-deleting retention plan passed. |
+| `npm.cmd run check:checkpoint-store` | Pass. |
+| `npm.cmd run test:checkpoint-store` | Pass: 5 tests. |
+| `npm.cmd run test:architecture-prototype` | Pass: 5 tests. |
+| `npm.cmd run check:pretrain-prototype` | Pass. |
+| `npm.cmd run check:training-pipeline` | Pass. |

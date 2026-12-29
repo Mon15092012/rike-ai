@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "step": "TK-10",
+  "description": "Curated Bengali word and sentence fixtures for tokenizer fragmentation checks.",
+  "words": [
+    {"id":"bnf-01","class":"common","text":"বাংলা"},
+    {"id":"bnf-02","class":"common","text":"বাংলাদেশ"},
+    {"id":"bnf-03","class":"common","text":"পৃথিবী"},
+    {"id":"bnf-04","class":"common","text":"বিদ্যালয়"},
+    {"id":"bnf-05","class":"conjunct","text":"ক্ষুদ্র"},
+    {"id":"bnf-06","class":"conjunct","text":"জ্ঞানের"},
+    {"id":"bnf-07","class":"conjunct","text":"শ্রদ্ধাশীল"},
+    {"id":"bnf-08","class":"conjunct","text":"স্ত্রীলোক"},
+    {"id":"bnf-09","class":"conjunct","text":"দৃষ্টিভঙ্গি"},
+    {"id":"bnf-10","class":"conjunct","text":"স্বাধীনতা"},
+    {"id":"bnf-11","class":"conjunct","text":"ব্যবস্থা"},
+    {"id":"bnf-12","class":"conjunct","text":"প্রযুক্তি"},
+    {"id":"bnf-13","class":"inflection","text":"বইগুলোতে"},
+    {"id":"bnf-14","class":"inflection","text":"মানুষগুলোর"},
+    {"id":"bnf-15","class":"inflection","text":"কাজগুলোরই"},
+    {"id":"bnf-16","class":"inflection","text":"করেছিলাম"},
+    {"id":"bnf-17","class":"inflection","text":"করছিলেন"},
+    {"id":"bnf-18","class":"inflection","text":"পড়াশোনাগুলো"},
+    {"id":"bnf-19","class":"inflection","text":"ঘরবাড়িগুলোতে"},
+    {"id":"bnf-20","class":"inflection","text":"সমস্যাগুলোর"},
+    {"id":"bnf-21","class":"long_compound","text":"আন্তর্জাতিকীকরণ"},
+    {"id":"bnf-22","class":"long_compound","text":"দায়িত্বশীলতাগুলো"},
+    {"id":"bnf-23","class":"long_compound","text":"প্রতিযোগিতামূলকভাবে"},
+    {"id":"bnf-24","class":"long_compound","text":"অবকাঠামোগত"},
+    {"id":"bnf-25","class":"diacritic","text":"চাঁদগুলো"},
+    {"id":"bnf-26","class":"diacritic","text":"দুঃখগুলো"},
+    {"id":"bnf-27","class":"diacritic","text":"পড়েছেন"},
+    {"id":"bnf-28","class":"nukta","text":"ড়িগুলো"},
+    {"id":"bnf-29","class":"nukta","text":"ঢ়াই"},
+    {"id":"bnf-30","class":"common","text":"পরীক্ষাগারে"}
+  ],
+  "sentences": [
+    {"id":"bns-01","text":"ক্ষুদ্র প্রযুক্তিগত পরিবর্তনগুলো পরীক্ষাগারে যাচাই করা হয়েছিল।"},
+    {"id":"bns-02","text":"বাংলাদেশের বিদ্যালয়গুলোতে দায়িত্বশীলতার সঙ্গে কাজগুলো সম্পন্ন করা হয়।"},
+    {"id":"bns-03","text":"প্রতিযোগিতামূলকভাবে তৈরি এই ব্যবস্থাগুলোর কার্যকারিতা পরিমাপ করা হয়েছে।"}
+  ]
+}

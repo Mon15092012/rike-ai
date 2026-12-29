@@ -22,6 +22,11 @@
 > [SFT implementation](docs/SFT_IMPLEMENTATION.md), and
 > [Preference data](docs/PREFERENCE_DATA.md).
 
+Phase 6 multilingual conversation preparation is documented in
+[docs/PHASE6_CONVERSATION_READINESS.md](docs/PHASE6_CONVERSATION_READINESS.md).
+Chat web search setup and privacy behavior are documented in
+[docs/WEB_SEARCH.md](docs/WEB_SEARCH.md).
+
 RIKE-AI is an independent AI chat assistant for Bengali, English and mixed
 conversations.
 

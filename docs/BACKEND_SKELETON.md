@@ -75,14 +75,19 @@ return values, keys, or exception text. Failure examples: `missing`,
 - Public path.
 - Checks config validation first. If config is invalid, dependency probes are
   skipped and readiness fails.
-- Probes both dependencies in parallel with a 2000 ms timeout:
+- Probes authentication, database, and model dependencies in parallel with a
+  2000 ms timeout:
   - Supabase Auth: `GET {NEXT_PUBLIC_SUPABASE_URL}/auth/v1/health` with the
     publishable key in the `apikey` header.
+  - Supabase PostgREST: a read-only `GET /rest/v1/app_control?select=id&limit=1`
+    using the publishable key and the table's public-read policy. This checks
+    the application's database API and required control table without sending
+    the service-role key.
   - Local model: `GET {OLLAMA_BASE_URL}/api/tags`.
-- `200` body: `{ "status": "ready", "checks": { "config": "ok", "supabase": "ok", "model": "ok" } }`.
+- `200` body: `{ "status": "ready", "checks": { "config": "ok", "supabase": "ok", "database": "ok", "model": "ok" } }`.
 - `503` body uses the shared error envelope with
   `code: "service_unavailable"`, `retryable: true`, and `details` entries such
-  as `{ "field": "supabase", "issue": "unreachable" }`.
+    as `{ "field": "database", "issue": "unreachable" }`.
 - Probes are injectable for tests. No secret, key, URL credential, or
   dependency error message is returned.
 
@@ -142,6 +147,19 @@ return values, keys, or exception text. Failure examples: `missing`,
 - UI parsers for admin errors, account delete, chat, and attachment upload
   accept both the old string value and the new `error.message` object.
 
+## 6.1 API versioning
+
+- Stable client-facing conversation and tenant operations use `/api/v1`; their
+  request/response rules are documented in `docs/CONVERSATION_API_V1.md`.
+- `/api/chat/stream` is the current app-specific streaming route and has not
+  been moved under the v1 path. Keep it compatible for the existing web client;
+  introduce a versioned route before promising a stable contract to another
+  client, then retain a documented compatibility window for existing clients.
+- Health/readiness, auth callbacks, and internal admin/settings routes are
+  application/operations endpoints, not the public conversation API. Avoid
+  breaking changes to any externally consumed route without a version or
+  migration plan.
+
 ## 7. Pre-stated acceptance criteria
 
 | ID | Criterion | Method | Pass condition |
@@ -191,6 +209,25 @@ dev server on port 3000. The existing process was left running.
 
 The Node test runner prints module-type warnings for extensionless TypeScript
 imports. They do not change the exit status.
+
+### Backend foundation follow-up
+
+The readiness endpoint now includes a read-only PostgREST check for the public
+`app_control` row. Current follow-up checks:
+
+| Command | Outcome |
+| --- | --- |
+| `npm run test:backend` | Exit 0; 16 tests passed, including a database probe contract test. |
+| `npm run typecheck` | Exit 0. |
+| `npm run lint` | Exit 0. |
+| `npx prettier --check src/lib/backend/readiness.ts tests/backend-skeleton.test.mjs docs/BACKEND_SKELETON.md` | Exit 0. |
+| `npm run build` | Failed because the environment could not fetch the existing Hind Siliguri, JetBrains Mono, and Manrope Google Fonts. Next.js also reported the existing dynamic filesystem tracing warning in `src/lib/attachments/extract.ts`. |
+| `npm run test:phase1` | Failed in the existing Python training-pipeline fixture test: `TemporaryDirectory` could not create/clean a nested directory on Windows (`PermissionError`). The same failure occurred with `TEMP`/`TMP` redirected to the workspace `.tmp`; the backend tests in that suite passed. |
+
+The database probe was exercised with an injected fetch stub; no live PostgREST
+probe was performed in this follow-up. A production build should be rerun in an
+environment that can access the configured font source or after fonts are
+self-hosted through an approved project change.
 
 ## 9. Cost and resource record
 
@@ -258,3 +295,12 @@ helper, error envelope, and model gateway. New backend routes should use
 `withApiHandler`, return `errorResponse` or `statusError` on failure, validate
 JSON with `readJsonBody`/`readJsonObject`, and call `createLocalModelGateway()`
 only through `ModelGateway`.
+
+### Follow-up update — database readiness
+
+`GET /api/ready` now checks the Supabase PostgREST API with a read-only request
+to the public `app_control` row in addition to the Supabase Auth health and
+local Ollama probes. The database check uses only the publishable key and
+returns a fixed `database: ok|fail|skipped` status. The earlier runtime smoke
+check recorded in section 8 predates this addition; the updated route has not
+been live-probed in this follow-up.

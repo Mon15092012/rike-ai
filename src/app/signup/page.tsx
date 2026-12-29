@@ -46,15 +46,21 @@ export default function SignupPage() {
     }
     setBusy(true);
     const trimmedEmail = email.trim();
-    const { error: signError } = await createClient().auth.signUp({
-      email: trimmedEmail,
-      password,
-      options: {
-        data: { full_name: name.trim() },
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
-    setBusy(false);
+    let signError: { message: string } | null;
+    try {
+      ({ error: signError } = await createClient().auth.signUp({
+        email: trimmedEmail,
+        password,
+        options: {
+          data: { full_name: name.trim() },
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+        },
+      }));
+    } catch {
+      signError = { message: "network error" };
+    } finally {
+      setBusy(false);
+    }
     if (signError) {
       const text = signError.message.toLowerCase();
       if (text.includes("already") || text.includes("registered")) {

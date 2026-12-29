@@ -18,11 +18,12 @@ export interface AssembleRequest {
   memory?: unknown;
   summary?: unknown;
   workingMemory?: WorkingMemoryItem[] | null;
+  externalContext?: string | null;
   inputBudgetTokens?: number;
 }
 
 export interface AssembledContext {
-  messages: Array<{ role: "system" | "user" | "assistant"; content: string }>;
+  messages: Array<{ role: "system" | "user" | "assistant"; content: string; images?: string[] }>;
   inputTokens: number;
   inputBudgetTokens: number;
   droppedTurns: number;
@@ -76,10 +77,13 @@ function omittedNote(count: number): { role: "system"; content: string } {
   };
 }
 
-function toMessages(turns: ChatTurn[]): Array<{ role: "user" | "assistant"; content: string }> {
+function toMessages(
+  turns: ChatTurn[],
+): Array<{ role: "user" | "assistant"; content: string; images?: string[] }> {
   return turns.map((turn) => ({
     role: turn.role,
     content: turn.role === "user" ? turnContent(turn) : turn.content,
+    ...(turn.images?.length ? { images: turn.images } : {}),
   }));
 }
 
@@ -110,6 +114,8 @@ export function assembleContext(request: AssembleRequest): AssembledContext {
   if (workingMemoryText) {
     prefix.push({ role: "system", content: workingMemoryText });
   }
+  const externalContext = sanitizeSummary(request.externalContext);
+  if (externalContext) prefix.push({ role: "system", content: externalContext });
 
   let latestUserIndex = -1;
   for (let index = history.length - 1; index >= 0; index -= 1) {

@@ -55,6 +55,7 @@ export function useRikeApp() {
   const [memory, setMemory] = useState<MemoryItem[]>([]);
   const [streaming, setStreaming] = useState<StreamingRef | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
   const [panel, setPanel] = useState<PanelContent | null>(null);
 
   // Refs mirror state so stream callbacks never read stale values.
@@ -150,6 +151,8 @@ export function useRikeApp() {
 
   useEffect(() => {
     const root = document.documentElement;
+    root.dataset.reduceMotion = settings.reduceMotion ? "true" : "false";
+    root.dataset.contrast = settings.highContrast ? "high" : "normal";
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
       const resolved =
@@ -161,7 +164,7 @@ export function useRikeApp() {
     if (settings.theme !== "system") return;
     media.addEventListener("change", apply);
     return () => media.removeEventListener("change", apply);
-  }, [settings.theme]);
+  }, [settings.theme, settings.reduceMotion, settings.highContrast]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -180,10 +183,7 @@ export function useRikeApp() {
   }, []);
 
   const persistConversation = useCallback(
-    async (
-      conversation: Conversation,
-      optimisticSnapshot: Conversation = conversation,
-    ): Promise<boolean> => {
+    async (conversation: Conversation): Promise<boolean> => {
       try {
         const saved = await storage.saveConversation(conversation);
         persistedConversationsRef.current.set(saved.id, saved);
@@ -198,27 +198,36 @@ export function useRikeApp() {
         return true;
       } catch (err) {
         setNotice(err instanceof Error ? err.message : storageError);
-        const current = conversationsRef.current.find((item) => item.id === conversation.id);
-        if (
-          current &&
-          current.updatedAt === optimisticSnapshot.updatedAt &&
-          current.title === optimisticSnapshot.title &&
-          JSON.stringify(current.messages) === JSON.stringify(optimisticSnapshot.messages)
-        ) {
-          const previous = persistedConversationsRef.current.get(conversation.id);
-          const next = previous
-            ? conversationsRef.current.map((item) =>
-                item.id === conversation.id ? previous : item,
-              )
-            : conversationsRef.current.filter((item) => item.id !== conversation.id);
-          commitConversations(next);
-          if (!previous && activeIdRef.current === conversation.id) setActive(next[0]?.id ?? null);
-        }
+        // Keep the optimistic snapshot in memory so the notice's retry action can
+        // submit it after connectivity or the backend recovers.
         return false;
       }
     },
-    [commitConversations, storageError, setActive, storage],
+    [commitConversations, storageError, storage],
   );
+
+  const retrySync = useCallback(async () => {
+    if (syncing) return;
+    setSyncing(true);
+    try {
+      const current = conversationsRef.current;
+      if (current.length === 0) {
+        const saved = await storage.listConversations();
+        persistedConversationsRef.current = new Map(saved.map((item) => [item.id, item]));
+        commitConversations(saved);
+        setActive(saved[0]?.id ?? null);
+      } else {
+        const saved = await Promise.all(current.map((item) => storage.saveConversation(item)));
+        persistedConversationsRef.current = new Map(saved.map((item) => [item.id, item]));
+        commitConversations(saved);
+      }
+      setNotice(null);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : storageError);
+    } finally {
+      setSyncing(false);
+    }
+  }, [commitConversations, setActive, storage, storageError, syncing]);
 
   const patchConversation = useCallback(
     (
@@ -289,7 +298,12 @@ export function useRikeApp() {
   }, [patchConversation, patchMessage, persistConversation]);
 
   const streamReply = useCallback(
-    (conversation: Conversation, baseMessages: Message[], history: ChatTurn[]) => {
+    (
+      conversation: Conversation,
+      baseMessages: Message[],
+      history: ChatTurn[],
+      webSearch = true,
+    ) => {
       const now = new Date().toISOString();
       const assistantId = uid();
       const placeholder: Message = {
@@ -327,7 +341,7 @@ export function useRikeApp() {
         }
       };
 
-      void persistConversation(durableBase, withPlaceholder).then((saved) => {
+      void persistConversation(durableBase).then((saved) => {
         if (!saved || streamingRef.current?.messageId !== assistantId) {
           if (!saved && streamingRef.current?.messageId === assistantId) {
             streamingRef.current = null;
@@ -345,6 +359,7 @@ export function useRikeApp() {
             },
             model: settingsRef.current.modelSlug,
             memory: consentedMemoryNotes(memoryRef.current),
+            webSearch,
           },
           {
             onDelta: (delta) => {
@@ -478,7 +493,7 @@ export function useRikeApp() {
   );
 
   const sendMessage = useCallback(
-    (rawText: string, attachments: AttachmentDraft[] = []) => {
+    (rawText: string, attachments: AttachmentDraft[] = [], webSearch = true) => {
       const text = rawText.trim();
       if (!text && attachments.length === 0) return;
       if (streamingRef.current) return;
@@ -520,7 +535,7 @@ export function useRikeApp() {
         convWithTitle,
         ...conversationsRef.current.filter((item) => item.id !== convWithTitle.id),
       ]);
-      streamReply(convWithTitle, baseMessages, history);
+      streamReply(convWithTitle, baseMessages, history, webSearch);
     },
     [commitConversations, createTitleFallback, setActive, streamReply],
   );
@@ -721,6 +736,8 @@ export function useRikeApp() {
     isStreaming,
     streaming,
     notice,
+    syncing,
+    retrySync,
     panel,
     dismissNotice: () => setNotice(null),
     selectConversation,

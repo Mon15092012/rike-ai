@@ -1,0 +1,3 @@
+# Install with: python -m pip install -r requirements-attachments.txt
+pypdf>=5.0
+openpyxl>=3.1

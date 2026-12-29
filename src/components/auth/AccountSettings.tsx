@@ -43,7 +43,12 @@ export default function AccountSettings({ dict }: { dict: Dict }) {
       setError(dict.authPasswordMismatch);
       return;
     }
-    const message = await updatePassword(password);
+    let message: string | null;
+    try {
+      message = await updatePassword(password);
+    } catch {
+      message = "network error";
+    }
     if (message) {
       setError(mapAuthError(message, dict));
       return;
@@ -61,7 +66,14 @@ export default function AccountSettings({ dict }: { dict: Dict }) {
     if (!user?.email || deleteEmail.trim().toLowerCase() !== user.email.toLowerCase()) return;
     setDeleting(true);
     setError(null);
-    const response = await fetch("/api/account/delete", { method: "POST" });
+    let response: Response;
+    try {
+      response = await fetch("/api/account/delete", { method: "POST" });
+    } catch {
+      setDeleting(false);
+      setError(dict.authNetworkError);
+      return;
+    }
     setDeleting(false);
     if (!response.ok) {
       const body = (await response.json().catch(() => null)) as {
@@ -71,7 +83,11 @@ export default function AccountSettings({ dict }: { dict: Dict }) {
       setError(message || dict.authGenericError);
       return;
     }
-    await signOut("global");
+    const signOutError = await signOut("global");
+    if (signOutError) {
+      setError(mapAuthError(signOutError, dict));
+      return;
+    }
     router.replace("/login");
     router.refresh();
   };
@@ -168,7 +184,11 @@ export default function AccountSettings({ dict }: { dict: Dict }) {
         <button
           type="button"
           onClick={async () => {
-            await signOut("local");
+            const message = await signOut("local");
+            if (message) {
+              setError(mapAuthError(message, dict));
+              return;
+            }
             router.replace("/login");
             router.refresh();
           }}
@@ -179,7 +199,11 @@ export default function AccountSettings({ dict }: { dict: Dict }) {
         <button
           type="button"
           onClick={async () => {
-            await signOut("global");
+            const message = await signOut("global");
+            if (message) {
+              setError(mapAuthError(message, dict));
+              return;
+            }
             router.replace("/login");
             router.refresh();
           }}

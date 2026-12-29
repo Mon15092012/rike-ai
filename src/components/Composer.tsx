@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowUp, ChevronDown, FileText, Image as ImageIcon, Square, X } from "lucide-react";
+import { ArrowUp, ChevronDown, FileText, Globe, Image as ImageIcon, Square, X } from "lucide-react";
 import { fill, type Dict } from "@/lib/i18n";
 import type { AiModel } from "@/lib/control/types";
 import type { AttachmentDraft } from "@/lib/types";
@@ -24,7 +24,9 @@ interface ComposerProps {
   voiceEnabled: boolean;
   attachmentsEnabled: boolean;
   pasteImagesEnabled: boolean;
-  onSend: (text: string) => void;
+  webSearchEnabled: boolean;
+  onToggleWebSearch: () => void;
+  onSend: (text: string, webSearchEnabled: boolean) => void;
   onStop: () => void;
   onAddFiles: (files: File[]) => void;
   onRemoveAttachment: (id: string) => void;
@@ -43,6 +45,8 @@ export default function Composer({
   voiceEnabled,
   attachmentsEnabled,
   pasteImagesEnabled,
+  webSearchEnabled,
+  onToggleWebSearch,
   onSend,
   onStop,
   onAddFiles,
@@ -81,7 +85,7 @@ export default function Composer({
 
   const submit = () => {
     if (isStreaming || !canSend) return;
-    onSend(text);
+    onSend(text, webSearchEnabled);
     setText("");
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
@@ -207,7 +211,7 @@ export default function Composer({
           )}
         />
 
-        <div className="mt-1.5 flex items-center gap-1.5">
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
           {attachmentsEnabled && (
             <>
               <input
@@ -274,6 +278,23 @@ export default function Composer({
               }}
             />
           )}
+
+          <button
+            type="button"
+            onClick={onToggleWebSearch}
+            aria-pressed={webSearchEnabled}
+            aria-label={webSearchEnabled ? dict.webSearchOn : dict.webSearchOff}
+            title={webSearchEnabled ? dict.webSearchPrivacy : dict.webSearchOff}
+            className={cn(
+              "inline-flex h-8 items-center gap-1 rounded-full border px-2 text-[11px] font-medium transition-colors",
+              webSearchEnabled
+                ? "border-accent/40 bg-accent-soft text-accent"
+                : "border-border text-muted hover:bg-surface-2 hover:text-fg",
+            )}
+          >
+            <Globe size={14} aria-hidden="true" />
+            <span>{dict.webSearchShort}</span>
+          </button>
 
           <div className="relative ml-auto">
             <button

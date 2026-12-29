@@ -13,6 +13,8 @@ independent of the mobile drawer. The root document language follows the
 selected English or Bengali interface. Message text and Markdown can break long
 unspaced strings; code blocks keep their own horizontal scrolling. Hind
 Siliguri Bengali and Latin font subsets are self-hosted by `next/font`.
+The message history is a named, keyboard-focusable region, and composer controls
+wrap onto additional rows when the viewport is too narrow for a single toolbar.
 
 Message and code copy controls expose success and failure through polite live
 regions. Chat notices use alert semantics. Failed partial replies retain normal

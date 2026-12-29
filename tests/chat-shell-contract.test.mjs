@@ -31,3 +31,11 @@ test("chat shell exposes loading, empty, and streaming status states", () => {
   assert.match(chatView, /messageCount === 0/);
   assert.match(chatView, /dict\.responding/);
 });
+
+test("message history is a named keyboard-focusable region", () => {
+  assert.match(chatView, /role="region"\s+aria-label=\{headerTitle\}\s+tabIndex=\{0\}/);
+});
+
+test("composer toolbar wraps its controls on narrow screens", () => {
+  assert.match(composer, /mt-1\.5 flex flex-wrap items-center gap-1\.5/);
+});

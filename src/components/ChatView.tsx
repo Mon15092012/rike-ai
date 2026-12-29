@@ -44,6 +44,7 @@ export default function ChatView({
   const [attachments, setAttachments] = useState<AttachmentDraft[]>([]);
   const attachmentsRef = useRef<AttachmentDraft[]>([]);
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
+  const [webSearchEnabled, setWebSearchEnabled] = useState(true);
   const [dragOver, setDragOver] = useState(false);
   const dragDepthRef = useRef(0);
 
@@ -149,9 +150,9 @@ export default function ChatView({
   );
 
   const handleSend = useCallback(
-    (text: string) => {
+    (text: string, useWebSearch: boolean) => {
       const pending = attachmentsRef.current;
-      app.sendMessage(text, pending);
+      app.sendMessage(text, pending, useWebSearch);
       updateAttachments(() => []);
       setAttachmentError(null);
     },
@@ -267,6 +268,14 @@ export default function ChatView({
           <span className="min-w-0 flex-1">{app.notice}</span>
           <button
             type="button"
+            onClick={() => void app.retrySync()}
+            disabled={app.syncing}
+            className="rounded-md px-1.5 py-0.5 font-medium text-muted hover:bg-surface-2 hover:text-fg disabled:opacity-60"
+          >
+            {app.syncing ? dict.syncing : dict.retry}
+          </button>
+          <button
+            type="button"
             onClick={app.dismissNotice}
             className="rounded-md px-1.5 py-0.5 font-medium text-muted hover:bg-surface-2 hover:text-fg"
           >
@@ -311,6 +320,8 @@ export default function ChatView({
                 voiceEnabled={control.voiceEnabled}
                 attachmentsEnabled={control.attachmentsEnabled}
                 pasteImagesEnabled={control.pasteImagesEnabled}
+                webSearchEnabled={webSearchEnabled}
+                onToggleWebSearch={() => setWebSearchEnabled((enabled) => !enabled)}
                 onSend={handleSend}
                 onStop={app.stopStreaming}
                 onAddFiles={(files) => void addFiles(files)}
@@ -340,11 +351,14 @@ export default function ChatView({
         <>
           <div
             ref={scrollRef}
+            role="region"
+            aria-label={headerTitle}
+            tabIndex={0}
             onScroll={(e) => {
               const el = e.currentTarget;
               stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
             }}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[-2px]"
           >
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-7 px-4 pb-8 pt-4 sm:px-6">
               {messages.map((message) => (
@@ -382,6 +396,8 @@ export default function ChatView({
                 voiceEnabled={control.voiceEnabled}
                 attachmentsEnabled={control.attachmentsEnabled}
                 pasteImagesEnabled={control.pasteImagesEnabled}
+                webSearchEnabled={webSearchEnabled}
+                onToggleWebSearch={() => setWebSearchEnabled((enabled) => !enabled)}
                 onSend={handleSend}
                 onStop={app.stopStreaming}
                 onAddFiles={(files) => void addFiles(files)}

@@ -1,0 +1,771 @@
+{
+  "step": 33,
+  "criteria": {
+    "REQ-01": "At least 4 fixtures each for Bengali, English, Banglish, numerals, punctuation, technical terms, code, and mixed text.",
+    "REQ-02": "Every NFC fixture decodes exactly; non-NFC fixtures decode to NFC and exact preservation is reported separately.",
+    "REQ-03": "Unknown-token policy is explicit and measured on five held-aside Unicode/control probes.",
+    "REQ-04": "Configured chat/tool markers encode to their configured dedicated token IDs.",
+    "REQ-05": "Qwen base compatibility requires tokenizer identity and matching vocabulary; no live tokenizer change is made.",
+    "REQ-06": "Local-only measurement; zero model inference and zero hosted AI/API calls."
+  },
+  "tokenizer": {
+    "path": "training/tokenizer/vendor/qwen2.5/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "vocab_size": 151665,
+    "unk_token": null,
+    "normalizer": "as configured in tokenizer.json",
+    "model_max_length_config": 131072
+  },
+  "categories": {
+    "banglish": {
+      "items": 4,
+      "tokens": 45,
+      "chars": 120,
+      "tokens_per_char": 0.375,
+      "exact_roundtrip": 4,
+      "nfc_roundtrip": 4,
+      "unk_tokens": 0
+    },
+    "bengali_script": {
+      "items": 5,
+      "tokens": 99,
+      "chars": 92,
+      "tokens_per_char": 1.076086956521739,
+      "exact_roundtrip": 4,
+      "nfc_roundtrip": 5,
+      "unk_tokens": 0
+    },
+    "code": {
+      "items": 5,
+      "tokens": 72,
+      "chars": 219,
+      "tokens_per_char": 0.3287671232876712,
+      "exact_roundtrip": 5,
+      "nfc_roundtrip": 5,
+      "unk_tokens": 0
+    },
+    "conjunct": {
+      "items": 6,
+      "tokens": 128,
+      "chars": 122,
+      "tokens_per_char": 1.0491803278688525,
+      "exact_roundtrip": 6,
+      "nfc_roundtrip": 6,
+      "unk_tokens": 0
+    },
+    "diacritic": {
+      "items": 7,
+      "tokens": 171,
+      "chars": 158,
+      "tokens_per_char": 1.0822784810126582,
+      "exact_roundtrip": 3,
+      "nfc_roundtrip": 7,
+      "unk_tokens": 0
+    },
+    "english": {
+      "items": 5,
+      "tokens": 45,
+      "chars": 216,
+      "tokens_per_char": 0.20833333333333334,
+      "exact_roundtrip": 5,
+      "nfc_roundtrip": 5,
+      "unk_tokens": 0
+    },
+    "mixed": {
+      "items": 6,
+      "tokens": 146,
+      "chars": 258,
+      "tokens_per_char": 0.5658914728682171,
+      "exact_roundtrip": 5,
+      "nfc_roundtrip": 6,
+      "unk_tokens": 0
+    },
+    "numerals": {
+      "items": 4,
+      "tokens": 85,
+      "chars": 74,
+      "tokens_per_char": 1.1486486486486487,
+      "exact_roundtrip": 4,
+      "nfc_roundtrip": 4,
+      "unk_tokens": 0
+    },
+    "punctuation": {
+      "items": 6,
+      "tokens": 102,
+      "chars": 117,
+      "tokens_per_char": 0.8717948717948718,
+      "exact_roundtrip": 6,
+      "nfc_roundtrip": 6,
+      "unk_tokens": 0
+    },
+    "technical_terms": {
+      "items": 5,
+      "tokens": 112,
+      "chars": 286,
+      "tokens_per_char": 0.3916083916083916,
+      "exact_roundtrip": 4,
+      "nfc_roundtrip": 5,
+      "unk_tokens": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "bn-01",
+      "category": "bengali_script",
+      "chars": 5,
+      "utf8_bytes": 15,
+      "tokens": 5,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bn-02",
+      "category": "bengali_script",
+      "chars": 4,
+      "utf8_bytes": 12,
+      "tokens": 5,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bn-03",
+      "category": "bengali_script",
+      "chars": 24,
+      "utf8_bytes": 68,
+      "tokens": 25,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bn-04",
+      "category": "bengali_script",
+      "chars": 27,
+      "utf8_bytes": 73,
+      "tokens": 27,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bn-05",
+      "category": "bengali_script",
+      "chars": 32,
+      "utf8_bytes": 86,
+      "tokens": 37,
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cj-01",
+      "category": "conjunct",
+      "chars": 3,
+      "utf8_bytes": 9,
+      "tokens": 3,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cj-02",
+      "category": "conjunct",
+      "chars": 5,
+      "utf8_bytes": 15,
+      "tokens": 5,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cj-03",
+      "category": "conjunct",
+      "chars": 7,
+      "utf8_bytes": 21,
+      "tokens": 7,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cj-04",
+      "category": "conjunct",
+      "chars": 42,
+      "utf8_bytes": 114,
+      "tokens": 43,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cj-05",
+      "category": "conjunct",
+      "chars": 33,
+      "utf8_bytes": 91,
+      "tokens": 36,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cj-06",
+      "category": "conjunct",
+      "chars": 32,
+      "utf8_bytes": 86,
+      "tokens": 34,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "dc-01",
+      "category": "diacritic",
+      "chars": 29,
+      "utf8_bytes": 69,
+      "tokens": 36,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "dc-02",
+      "category": "diacritic",
+      "chars": 11,
+      "utf8_bytes": 31,
+      "tokens": 12,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "dc-03",
+      "category": "diacritic",
+      "chars": 21,
+      "utf8_bytes": 57,
+      "tokens": 23,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "dc-04",
+      "category": "diacritic",
+      "chars": 20,
+      "utf8_bytes": 56,
+      "tokens": 27,
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "dc-05",
+      "category": "diacritic",
+      "chars": 39,
+      "utf8_bytes": 103,
+      "tokens": 45,
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "dc-06",
+      "category": "diacritic",
+      "chars": 17,
+      "utf8_bytes": 19,
+      "tokens": 4,
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "dc-07",
+      "category": "diacritic",
+      "chars": 21,
+      "utf8_bytes": 39,
+      "tokens": 24,
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "pn-01",
+      "category": "punctuation",
+      "chars": 17,
+      "utf8_bytes": 47,
+      "tokens": 17,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "pn-02",
+      "category": "punctuation",
+      "chars": 13,
+      "utf8_bytes": 33,
+      "tokens": 14,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "pn-03",
+      "category": "punctuation",
+      "chars": 7,
+      "utf8_bytes": 19,
+      "tokens": 7,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "pn-04",
+      "category": "punctuation",
+      "chars": 22,
+      "utf8_bytes": 56,
+      "tokens": 21,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "pn-05",
+      "category": "punctuation",
+      "chars": 35,
+      "utf8_bytes": 87,
+      "tokens": 35,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "pn-06",
+      "category": "punctuation",
+      "chars": 23,
+      "utf8_bytes": 25,
+      "tokens": 8,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "en-01",
+      "category": "english",
+      "chars": 13,
+      "utf8_bytes": 13,
+      "tokens": 4,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "en-02",
+      "category": "english",
+      "chars": 35,
+      "utf8_bytes": 35,
+      "tokens": 8,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "en-03",
+      "category": "english",
+      "chars": 51,
+      "utf8_bytes": 51,
+      "tokens": 8,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "en-04",
+      "category": "english",
+      "chars": 57,
+      "utf8_bytes": 57,
+      "tokens": 11,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "en-05",
+      "category": "english",
+      "chars": 60,
+      "utf8_bytes": 60,
+      "tokens": 14,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cd-01",
+      "category": "code",
+      "chars": 32,
+      "utf8_bytes": 32,
+      "tokens": 12,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cd-02",
+      "category": "code",
+      "chars": 73,
+      "utf8_bytes": 73,
+      "tokens": 26,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cd-03",
+      "category": "code",
+      "chars": 44,
+      "utf8_bytes": 44,
+      "tokens": 12,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cd-04",
+      "category": "code",
+      "chars": 32,
+      "utf8_bytes": 32,
+      "tokens": 11,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "cd-05",
+      "category": "code",
+      "chars": 38,
+      "utf8_bytes": 38,
+      "tokens": 11,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "mx-01",
+      "category": "mixed",
+      "chars": 37,
+      "utf8_bytes": 51,
+      "tokens": 21,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "mx-02",
+      "category": "mixed",
+      "chars": 37,
+      "utf8_bytes": 75,
+      "tokens": 27,
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "mx-03",
+      "category": "mixed",
+      "chars": 41,
+      "utf8_bytes": 69,
+      "tokens": 24,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "mx-04",
+      "category": "mixed",
+      "chars": 62,
+      "utf8_bytes": 70,
+      "tokens": 19,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "mx-05",
+      "category": "mixed",
+      "chars": 45,
+      "utf8_bytes": 87,
+      "tokens": 35,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "mx-06",
+      "category": "mixed",
+      "chars": 36,
+      "utf8_bytes": 64,
+      "tokens": 20,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bl-01",
+      "category": "banglish",
+      "chars": 18,
+      "utf8_bytes": 18,
+      "tokens": 8,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bl-02",
+      "category": "banglish",
+      "chars": 36,
+      "utf8_bytes": 36,
+      "tokens": 12,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bl-03",
+      "category": "banglish",
+      "chars": 36,
+      "utf8_bytes": 36,
+      "tokens": 14,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "bl-04",
+      "category": "banglish",
+      "chars": 30,
+      "utf8_bytes": 30,
+      "tokens": 11,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "nm-01",
+      "category": "numerals",
+      "chars": 11,
+      "utf8_bytes": 21,
+      "tokens": 14,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "nm-02",
+      "category": "numerals",
+      "chars": 11,
+      "utf8_bytes": 11,
+      "tokens": 9,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "nm-03",
+      "category": "numerals",
+      "chars": 17,
+      "utf8_bytes": 43,
+      "tokens": 25,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "nm-04",
+      "category": "numerals",
+      "chars": 35,
+      "utf8_bytes": 63,
+      "tokens": 37,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "tech-01",
+      "category": "technical_terms",
+      "chars": 49,
+      "utf8_bytes": 49,
+      "tokens": 15,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "tech-02",
+      "category": "technical_terms",
+      "chars": 57,
+      "utf8_bytes": 57,
+      "tokens": 12,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "tech-03",
+      "category": "technical_terms",
+      "chars": 57,
+      "utf8_bytes": 57,
+      "tokens": 14,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "tech-04",
+      "category": "technical_terms",
+      "chars": 62,
+      "utf8_bytes": 102,
+      "tokens": 37,
+      "roundtrip_exact": false,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    },
+    {
+      "id": "tech-05",
+      "category": "technical_terms",
+      "chars": 61,
+      "utf8_bytes": 95,
+      "tokens": 34,
+      "roundtrip_exact": true,
+      "roundtrip_nfc": true,
+      "unk_tokens": 0
+    }
+  ],
+  "unknown_policy": {
+    "policy": "byte-level coverage; no unknown token configured",
+    "probes": [
+      {
+        "id": "unseen-1",
+        "category": "unseen_unicode",
+        "chars": 1,
+        "utf8_bytes": 4,
+        "tokens": 1,
+        "roundtrip_exact": true,
+        "roundtrip_nfc": true,
+        "unk_tokens": 0
+      },
+      {
+        "id": "unseen-2",
+        "category": "unseen_unicode",
+        "chars": 2,
+        "utf8_bytes": 6,
+        "tokens": 2,
+        "roundtrip_exact": true,
+        "roundtrip_nfc": true,
+        "unk_tokens": 0
+      },
+      {
+        "id": "unseen-3",
+        "category": "unseen_unicode",
+        "chars": 7,
+        "utf8_bytes": 25,
+        "tokens": 10,
+        "roundtrip_exact": true,
+        "roundtrip_nfc": true,
+        "unk_tokens": 0
+      },
+      {
+        "id": "unseen-4",
+        "category": "unseen_unicode",
+        "chars": 3,
+        "utf8_bytes": 3,
+        "tokens": 3,
+        "roundtrip_exact": true,
+        "roundtrip_nfc": true,
+        "unk_tokens": 0
+      },
+      {
+        "id": "unseen-5",
+        "category": "unseen_unicode",
+        "chars": 1,
+        "utf8_bytes": 3,
+        "tokens": 2,
+        "roundtrip_exact": true,
+        "roundtrip_nfc": true,
+        "unk_tokens": 0
+      }
+    ],
+    "all_roundtrip_nfc": true,
+    "unk_tokens": 0
+  },
+  "special_tokens": [
+    {
+      "token": "<|im_start|>",
+      "configured_id": 151644,
+      "encoded_ids": [
+        151644
+      ],
+      "single_dedicated_token": true
+    },
+    {
+      "token": "<|im_end|>",
+      "configured_id": 151645,
+      "encoded_ids": [
+        151645
+      ],
+      "single_dedicated_token": true
+    },
+    {
+      "token": "<|endoftext|>",
+      "configured_id": 151643,
+      "encoded_ids": [
+        151643
+      ],
+      "single_dedicated_token": true
+    },
+    {
+      "token": "<tool_call>",
+      "configured_id": 151657,
+      "encoded_ids": [
+        151657
+      ],
+      "single_dedicated_token": true
+    },
+    {
+      "token": "</tool_call>",
+      "configured_id": 151658,
+      "encoded_ids": [
+        151658
+      ],
+      "single_dedicated_token": true
+    },
+    {
+      "token": "<tool_response>",
+      "configured_id": null,
+      "encoded_ids": [
+        27,
+        14172,
+        9655,
+        29
+      ],
+      "single_dedicated_token": false
+    }
+  ],
+  "base_model_constraints": {
+    "known_targets": [
+      "Qwen2.5-1.5B-Instruct (local serving lineage)",
+      "Qwen2.5-7B-Instruct (planned adaptation base)"
+    ],
+    "compatibility_evidence": "Prompt 15 records identical tokenizer hashes for both official base tokenizer packages; this step rechecks the vendored hash.",
+    "embedding_resize_required_for_vocab_change": true,
+    "model_weights_or_hidden_size_inspected": false
+  },
+  "resource_record": {
+    "python": "3.14.8",
+    "tokenizers": "0.23.3",
+    "tokenizer_bytes": 7031645,
+    "elapsed_seconds": 0.3170191999997769,
+    "paid_cost": 0,
+    "inference_calls": 0,
+    "hosted_ai_api_calls": 0
+  }
+}

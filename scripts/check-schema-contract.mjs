@@ -9,6 +9,14 @@ const managementSql = readFileSync(
   resolve("supabase/migrations/20261227200000_conversation_management.sql"),
   "utf8",
 ).toLowerCase();
+const ownerRlsSql = readFileSync(
+  resolve("supabase/migrations/20261229010000_owner_scoped_conversation_rls.sql"),
+  "utf8",
+).toLowerCase();
+const tenantTestSql = readFileSync(
+  resolve("supabase/tests/tenant_isolation.test.sql"),
+  "utf8",
+).toLowerCase();
 const expectedTables = [
   "profiles",
   "tenants",
@@ -52,6 +60,26 @@ for (const required of [
   "to service_role",
 ]) {
   if (!managementSql.includes(required)) failures.push(`missing management contract: ${required}`);
+}
+
+for (const required of [
+  "create policy conversations_owner_access",
+  "created_by = (select auth.uid())",
+  "create policy messages_owner_access",
+  "create policy attachments_owner_access",
+  "public.has_tenant_membership(c.tenant_id)",
+]) {
+  if (!ownerRlsSql.includes(required)) failures.push(`missing owner RLS contract: ${required}`);
+}
+
+for (const required of [
+  "select extensions.plan(22)",
+  "tenant c sees its shared tenant",
+  "tenant member cannot read another owner conversation",
+  "tenant member cannot read another owner messages or feedback",
+]) {
+  if (!tenantTestSql.includes(required))
+    failures.push(`missing tenant isolation test: ${required}`);
 }
 
 for (const required of [

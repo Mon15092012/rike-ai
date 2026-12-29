@@ -28,11 +28,17 @@ function LoginForm() {
     event.preventDefault();
     setError(null);
     setBusy(true);
-    const { error: signError } = await createClient().auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-    setBusy(false);
+    let signError: { message: string } | null;
+    try {
+      ({ error: signError } = await createClient().auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      }));
+    } catch {
+      signError = { message: "network error" };
+    } finally {
+      setBusy(false);
+    }
     if (signError) {
       const mapped = mapAuthError(signError.message, dict);
       if (signError.message.toLowerCase().includes("email not confirmed")) {

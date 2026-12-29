@@ -89,11 +89,11 @@ test("default scanner does not invent a clean result", async () => {
   assert.equal(uploaded.value.scanStatus, "not_configured");
 });
 
-test("text extract runs only for supported formats", () => {
-  const text = extractAttachmentText("text/plain", new TextEncoder().encode("plain text"));
+test("text extract runs only for supported formats", async () => {
+  const text = await extractAttachmentText("text/plain", new TextEncoder().encode("plain text"));
   assert.equal(text.status, "extracted");
   assert.equal(text.text, "plain text");
-  const image = extractAttachmentText("image/png", PNG);
+  const image = await extractAttachmentText("image/png", PNG);
   assert.equal(image.status, "unsupported");
   assert.equal(image.text, "");
 });

@@ -404,13 +404,22 @@ test("readiness: fails closed on bad config, reports dependency status, and neve
       probesCalled += 1;
       return true;
     },
+    probeDatabase: async () => {
+      probesCalled += 1;
+      return true;
+    },
     probeModel: async () => {
       probesCalled += 1;
       return true;
     },
   });
   assert.equal(invalid.ready, false);
-  assert.deepEqual(invalid.checks, { config: "fail", supabase: "skipped", model: "skipped" });
+  assert.deepEqual(invalid.checks, {
+    config: "fail",
+    supabase: "skipped",
+    database: "skipped",
+    model: "skipped",
+  });
   assert.ok(invalid.issues.length >= 3);
   assert.equal(probesCalled, 0);
 
@@ -418,29 +427,63 @@ test("readiness: fails closed on bad config, reports dependency status, and neve
   const ready = await checkReadiness({
     config,
     probeSupabase: async () => true,
+    probeDatabase: async () => true,
     probeModel: async () => true,
   });
   assert.deepEqual(ready, {
     ready: true,
-    checks: { config: "ok", supabase: "ok", model: "ok" },
+    checks: { config: "ok", supabase: "ok", database: "ok", model: "ok" },
     issues: [],
   });
 
   const notReady = await checkReadiness({
     config,
     probeSupabase: async () => false,
+    probeDatabase: async () => false,
     probeModel: async () => {
       throw new Error("provider secret detail");
     },
   });
   assert.equal(notReady.ready, false);
-  assert.deepEqual(notReady.checks, { config: "ok", supabase: "fail", model: "fail" });
+  assert.deepEqual(notReady.checks, {
+    config: "ok",
+    supabase: "fail",
+    database: "fail",
+    model: "fail",
+  });
   assert.deepEqual(notReady.issues, [
     { field: "supabase", issue: "unreachable" },
+    { field: "database", issue: "unreachable" },
     { field: "model", issue: "unreachable" },
   ]);
   assert.equal(JSON.stringify(notReady).includes("sb_secret_test_value_must_not_leak"), false);
   assert.equal(JSON.stringify(notReady).includes("provider secret detail"), false);
+});
+
+test("readiness: probes the database with the public key and a read-only control query", async () => {
+  const config = getBackendConfig(VALID_ENV);
+  const requests = [];
+  const report = await checkReadiness({
+    config,
+    fetchImpl: async (input, init = {}) => {
+      requests.push({ url: String(input), headers: new Headers(init.headers) });
+      return new Response("[]", { status: 200 });
+    },
+  });
+
+  assert.equal(report.ready, true);
+  assert.equal(requests.length, 3);
+  const databaseRequest = requests.find(({ url }) => url.includes("/rest/v1/app_control"));
+  assert.ok(databaseRequest);
+  const databaseUrl = new URL(databaseRequest.url);
+  assert.equal(databaseUrl.searchParams.get("select"), "id");
+  assert.equal(databaseUrl.searchParams.get("limit"), "1");
+  assert.equal(
+    databaseRequest.headers.get("apikey"),
+    VALID_ENV.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
+  assert.equal(databaseRequest.headers.get("authorization"), null);
+  assert.equal(databaseRequest.url.includes("sb_secret_test_value_must_not_leak"), false);
 });
 
 test("health: liveness payload has no dependency calls or configuration secrets", () => {

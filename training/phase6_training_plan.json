@@ -1,0 +1,56 @@
+{
+  "version": "phase6-conversation-v1",
+  "model": {
+    "initialization": "random",
+    "pretrained_weights_allowed": false,
+    "single_model_for_all_languages": true
+  },
+  "tokenizer": {
+    "path": "training/tokenizer/experimental/v0.3.0/byte_bpe_balanced_bn_en_16000.json",
+    "sha256": "4b191da063d8cddbce10e8810a8163858bebe4e1f33a3bc8f4162a323645751a",
+    "vocab_size": 16000,
+    "family": "shared_byte_level_bpe",
+    "scope": "random_init_model_only",
+    "freeze_status": "selected_for_phase6_pending_gate_review"
+  },
+  "chat_data": {
+    "schema_path": "data/schemas/chat_example.schema.json",
+    "version": "v0.1.0",
+    "required_fields": ["id", "source", "lang", "messages"],
+    "languages": ["bn", "en", "mixed", "und"],
+    "roles": ["system", "user", "assistant"],
+    "normalization": "NFC inside tokenizer; stored text is not rewritten",
+    "source_license_and_consent": "data/dataset_inventory.json"
+  },
+  "stages": [
+    {
+      "name": "pretraining",
+      "initialization": "random",
+      "input_split": "train",
+      "purpose": "causal_language_modeling_on_approved_bn_en_mixed_text",
+      "status": "prepared_not_run"
+    },
+    {
+      "name": "conversation_sft",
+      "initialization": "pretraining_checkpoint",
+      "input_split": "train",
+      "label_policy": "assistant_messages_only",
+      "purpose": "multi_turn_qa_explanations_summaries_uncertainty_clarification_and_refusal",
+      "status": "prepared_not_run"
+    }
+  ],
+  "evaluation": {
+    "prompts_path": "data/eval/phase6_conversation_prompts.json",
+    "minimum_cases": 200,
+    "split": "eval_only",
+    "answer_text_included": false,
+    "categories": ["qa", "explain", "summary", "math", "followup", "unknown", "clarification", "safety"]
+  },
+  "execution": {
+    "training_started": false,
+    "weights_downloaded": false,
+    "hosted_ai_calls": 0,
+    "requires_legal_and_pii_gate": true,
+    "requires_measured_compute_plan": true
+  }
+}

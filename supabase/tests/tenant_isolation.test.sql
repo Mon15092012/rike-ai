@@ -2,28 +2,30 @@
 -- Every fixture is inside this transaction and rolled back at the end.
 begin;
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(19);
+select extensions.plan(22);
 
 insert into auth.users (
   instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
   raw_app_meta_data, raw_user_meta_data, created_at, updated_at
 ) values
   ('00000000-0000-0000-0000-000000000000', 'a0000000-0000-4000-8000-000000000001', 'authenticated', 'authenticated', 'tenant-a-rls@example.invalid', '', now(), '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb, now(), now()),
-  ('00000000-0000-0000-0000-000000000000', 'b0000000-0000-4000-8000-000000000002', 'authenticated', 'authenticated', 'tenant-b-rls@example.invalid', '', now(), '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb, now(), now());
+  ('00000000-0000-0000-0000-000000000000', 'b0000000-0000-4000-8000-000000000002', 'authenticated', 'authenticated', 'tenant-b-rls@example.invalid', '', now(), '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb, now(), now()),
+  ('00000000-0000-0000-0000-000000000000', 'c0000000-0000-4000-8000-000000000003', 'authenticated', 'authenticated', 'tenant-c-rls@example.invalid', '', now(), '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb, now(), now());
 
 -- The signup trigger provisions personal tenants; replace those disposable
 -- fixtures with the two explicit tenants used in this isolation test.
 delete from public.tenant_memberships
 where user_id in ('a0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002');
 delete from public.tenants
-where created_by in ('a0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002');
+where created_by in ('a0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000003');
 
 insert into public.tenants (id, name, created_by) values
   ('a1000000-0000-4000-8000-000000000001', 'RLS test tenant A', 'a0000000-0000-4000-8000-000000000001'),
   ('b1000000-0000-4000-8000-000000000002', 'RLS test tenant B', 'b0000000-0000-4000-8000-000000000002');
 insert into public.tenant_memberships (tenant_id, user_id, role) values
   ('a1000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000001', 'owner'),
-  ('b1000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000002', 'owner');
+  ('b1000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000002', 'owner'),
+  ('a1000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000003', 'member');
 insert into public.conversations (tenant_id, id, created_by, title) values
   ('a1000000-0000-4000-8000-000000000001', 'a2000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000001', 'Tenant A private chat'),
   ('b1000000-0000-4000-8000-000000000002', 'b2000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000002', 'Tenant B private chat');
@@ -41,6 +43,11 @@ select set_config('request.jwt.claim.sub', 'b0000000-0000-4000-8000-000000000002
 select extensions.is((select count(*)::integer from public.tenants), 1, 'tenant B sees only its tenant');
 select extensions.is((select count(*)::integer from public.conversations), 1, 'tenant B sees only its conversation');
 select extensions.is((select count(*)::integer from public.messages), 1, 'tenant B sees only its message');
+
+select set_config('request.jwt.claim.sub', 'c0000000-0000-4000-8000-000000000003', true);
+select extensions.is((select count(*)::integer from public.tenants), 1, 'tenant C sees its shared tenant');
+select extensions.is((select count(*)::integer from public.conversations), 0, 'tenant member cannot read another owner conversation');
+select extensions.is((select count(*)::integer from public.messages), 0, 'tenant member cannot read another owner messages or feedback');
 reset role;
 
 select extensions.is(

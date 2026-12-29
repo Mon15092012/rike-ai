@@ -21,7 +21,12 @@ Session lifecycle:
 - Supabase SSR cookies are refreshed in `src/lib/supabase/proxy.ts` using the
   installed Next.js 16 Proxy convention.
 - Sign out locally ends the current session; sign out globally asks Supabase
-  Auth to revoke all of the user's sessions.
+  Auth to revoke all of the user's sessions. The client clears its local auth
+  state and navigates away only after Supabase reports success; rejected
+  requests surface as generic network or provider errors.
+- Initial client session hydration settles its loading state even when an auth
+  request rejects. Login and signup handle rejected network requests without
+  leaving submit controls stuck in a busy state.
 - Server routes verify the current user with `auth.getUser()` before work.
 - `public.app_sessions` is metadata only and must not replace Supabase Auth
   sessions or contain their tokens.

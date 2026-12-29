@@ -170,6 +170,8 @@ export default function VoicePad({
     const Ctor = getSpeechRecognition();
     if (!Ctor) {
       if (!whisperRef.current) setError(dict.voiceUnsupported);
+      setListening(false);
+      wantListenRef.current = false;
       return;
     }
 
@@ -221,21 +223,27 @@ export default function VoicePad({
       }
       if (event.error === "not-allowed" || event.error === "service-not-allowed") {
         setError(dict.voiceMicDenied);
-        wantListenRef.current = false;
+        stopAll();
         return;
       }
       if (event.error === "audio-capture") {
         if (whisperRef.current) return;
         setError(dict.voiceCapture);
-        wantListenRef.current = false;
+        stopAll();
         return;
       }
       if (event.error === "network") {
         networkRetryRef.current += 1;
-        if (!whisperRef.current && networkRetryRef.current >= 3) setError(dict.voiceNetwork);
+        if (!whisperRef.current && networkRetryRef.current >= 3) {
+          setError(dict.voiceNetwork);
+          stopAll();
+        }
         return;
       }
-      if (!whisperRef.current) setError(dict.voiceError);
+      if (!whisperRef.current) {
+        setError(dict.voiceError);
+        stopAll();
+      }
     };
     recognition.onend = () => {
       if (recognitionRef.current !== recognition) return;
@@ -263,27 +271,19 @@ export default function VoicePad({
     recognitionRef.current = recognition;
     wantListenRef.current = true;
     audioStartedRef.current = false;
-    const track = chainRef.current?.track;
     try {
-      if (track && track.readyState === "live") recognition.start(track);
-      else recognition.start();
+      recognition.start();
       setListening(true);
     } catch {
       window.setTimeout(() => {
         if (!wantListenRef.current) return;
         try {
-          if (track && track.readyState === "live") recognition.start(track);
-          else recognition.start();
+          recognition.start();
           setListening(true);
         } catch {
-          try {
-            recognition.start();
-            setListening(true);
-          } catch {
-            if (!whisperRef.current) {
-              setError(dict.voiceError);
-              setListening(false);
-            }
+          if (!whisperRef.current) {
+            setError(dict.voiceError);
+            stopAll();
           }
         }
       }, 120);
@@ -305,33 +305,26 @@ export default function VoicePad({
     continuousRef.current = true;
     instantEndsRef.current = 0;
 
-    try {
-      const status = await fetch("/api/transcribe");
-      const payload = (await status.json().catch(() => null)) as { available?: boolean } | null;
-      whisperRef.current = Boolean(payload?.available);
-    } catch {
-      whisperRef.current = false;
+    // No server transcription target is configured; do not delay opening the
+    // microphone with a request that cannot enable another recognition path.
+    whisperRef.current = false;
+    const hasRecognition = Boolean(getSpeechRecognition());
+    if (!hasRecognition && !whisperRef.current) {
+      setError(dict.voiceUnsupported);
+      setListening(false);
+      return;
     }
 
-    try {
-      const chain = await openListenChain();
-      chainRef.current = chain;
-      startMeter(chain);
-    } catch (err) {
-      const name = err instanceof DOMException ? err.name : "";
-      if (name === "NotAllowedError" || name === "SecurityError") {
-        setError(dict.voiceMicDenied);
-        setListening(false);
-        return;
-      }
-      if (!getSpeechRecognition()) {
+    if (whisperRef.current) {
+      try {
+        const chain = await openListenChain();
+        chainRef.current = chain;
+        startMeter(chain);
+      } catch {
         setError(dict.voiceCapture);
         setListening(false);
         return;
       }
-    }
-
-    if (whisperRef.current) {
       const raw = chainRef.current?.raw;
       if (!raw) {
         setError(dict.voiceCapture);
@@ -343,7 +336,23 @@ export default function VoicePad({
       return;
     }
 
+    // Start from the button's activation before awaiting mic and meter setup.
     startRecognition();
+    try {
+      const chain = await openListenChain();
+      if (!wantListenRef.current) {
+        chain.stop();
+        return;
+      }
+      chainRef.current = chain;
+      startMeter(chain);
+    } catch (err) {
+      const name = err instanceof DOMException ? err.name : "";
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        setError(dict.voiceMicDenied);
+        stopAll();
+      }
+    }
   };
 
   const blobFromRecorder = (): Promise<Blob | null> => {

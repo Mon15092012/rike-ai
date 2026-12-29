@@ -1,0 +1,629 @@
+{
+  "step": 35,
+  "criteria": {
+    "C35-01": "Record file bytes, SHA-256, row counts, text characters, and UTF-8 text bytes for present train/validation/test splits.",
+    "C35-02": "Measure declared language and Bengali/Latin/mixed script counts, Bengali mark and conjunct marker counts, and NFC variation.",
+    "C35-03": "Report only fixed known spelling pairs and label them partial; do not claim a complete spelling inventory.",
+    "C35-04": "Measure source/domain membership and code/technical surface proxies while preserving source labels and proxy limitations.",
+    "C35-05": "Use current inventory and lawful local corpus only; preserve rights caveats and report unmeasured gaps.",
+    "C35-06": "Aggregate-only local scan; no model inference, hosted API, data mutation, or row-text output."
+  },
+  "method": "Reads local train, validation, optional eval_full, inventory, and owner CSV. System turns excluded. Outputs aggregate counts and source hashes only.",
+  "input_files": {
+    "train": {
+      "path": "data/train.jsonl",
+      "bytes": 109255163,
+      "sha256": "35fb5fe9faa212aae8d2795e3c269160e706da2f8b347d0e5d5d79546c4f54fa"
+    },
+    "validation": {
+      "path": "data/validation.jsonl",
+      "bytes": 12066509,
+      "sha256": "72b6e868537728188e0609277a0c24bbf22e6363e9cf3a7bd3afa7c2c15047c9"
+    },
+    "test": {
+      "path": "data/eval/eval_full.jsonl",
+      "bytes": 12168046,
+      "sha256": "a2ff5d9606f40bd5b72996175e65487a9ab3bcc76d1550df92c1cd970d5fd608"
+    }
+  },
+  "splits": {
+    "train": {
+      "totals": {
+        "rows": 58078,
+        "chars": 48120534,
+        "utf8_bytes": 84463724,
+        "bengali_script_chars": 17953464,
+        "latin_ascii_letters": 20192380,
+        "bengali_mark_codepoints": 6724187,
+        "rows_with_bengali_marks": 27471,
+        "bengali_conjunct_marker_count": 1488682,
+        "rows_with_conjunct_marker": 27461,
+        "non_nfc_rows": 3482,
+        "mixed_script_rows": 2658,
+        "latin_only_declared_bn_rows": 1,
+        "latin_only_und_rows": 21,
+        "code_syntax_proxy_rows": 1042,
+        "technical_keyword_proxy_rows": 7560
+      },
+      "language_rows": {
+        "bn": 27450,
+        "en": 30590,
+        "und": 38
+      },
+      "script_rows": {
+        "bengali_only": 24814,
+        "latin_only": 30593,
+        "mixed_bengali_latin": 2658,
+        "other": 13
+      },
+      "language_by_script_rows": {
+        "bn": {
+          "bengali_only": 24801,
+          "latin_only": 1,
+          "mixed_bengali_latin": 2648
+        },
+        "en": {
+          "latin_only": 30571,
+          "mixed_bengali_latin": 6,
+          "other": 13
+        },
+        "und": {
+          "bengali_only": 13,
+          "latin_only": 21,
+          "mixed_bengali_latin": 4
+        }
+      },
+      "source_rows": {
+        "aya": 2469,
+        "banglaquad": 14725,
+        "bquad": 9884,
+        "dolly": 13489,
+        "gsm8k": 6718,
+        "mbpp": 418,
+        "oasst2": 4840,
+        "tydiqa": 5497,
+        "user": 38
+      },
+      "domain_row_memberships_by_source_label": {
+        "bengali": 37453,
+        "code": 418,
+        "english": 33469,
+        "general_knowledge": 50942,
+        "math": 6718
+      },
+      "source_profile": {
+        "aya": {
+          "chars": 1337657,
+          "domain:bengali": 2469,
+          "domain:english": 2469,
+          "domain:general_knowledge": 2469,
+          "rows": 2469
+        },
+        "banglaquad": {
+          "chars": 11895749,
+          "domain:bengali": 14725,
+          "domain:general_knowledge": 14725,
+          "rows": 14725
+        },
+        "bquad": {
+          "chars": 7655312,
+          "domain:bengali": 9884,
+          "domain:general_knowledge": 9884,
+          "rows": 9884
+        },
+        "dolly": {
+          "chars": 10559768,
+          "domain:english": 13489,
+          "domain:general_knowledge": 13489,
+          "rows": 13489
+        },
+        "gsm8k": {
+          "chars": 3516050,
+          "domain:english": 6718,
+          "domain:math": 6718,
+          "rows": 6718
+        },
+        "mbpp": {
+          "chars": 107486,
+          "domain:code": 418,
+          "domain:english": 418,
+          "rows": 418
+        },
+        "oasst2": {
+          "chars": 9153507,
+          "domain:bengali": 4840,
+          "domain:english": 4840,
+          "domain:general_knowledge": 4840,
+          "rows": 4840
+        },
+        "tydiqa": {
+          "chars": 3889822,
+          "domain:bengali": 5497,
+          "domain:english": 5497,
+          "domain:general_knowledge": 5497,
+          "rows": 5497
+        },
+        "user": {
+          "chars": 5183,
+          "domain:bengali": 38,
+          "domain:english": 38,
+          "domain:general_knowledge": 38,
+          "rows": 38
+        }
+      },
+      "spelling_pair_surface_counts": {
+        "হয়েছে|হয়েছে": {
+          "left_tokens": 6282,
+          "right_tokens": 44,
+          "rows_with_either": 4413
+        },
+        "কি|কী": {
+          "left_tokens": 6021,
+          "right_tokens": 3623,
+          "rows_with_either": 8526
+        },
+        "করেছে|করছে": {
+          "left_tokens": 3318,
+          "right_tokens": 682,
+          "rows_with_either": 2942
+        },
+        "বাংলা|বাঙলা": {
+          "left_tokens": 2666,
+          "right_tokens": 21,
+          "rows_with_either": 1119
+        }
+      },
+      "technical_keyword_proxy_rows_by_term": {
+        "algorithm": 238,
+        "api": 1374,
+        "cache": 14,
+        "class": 1568,
+        "database": 142,
+        "function": 892,
+        "gpu": 10,
+        "http": 263,
+        "javascript": 51,
+        "json": 38,
+        "model": 629,
+        "network": 355,
+        "python": 406,
+        "regex": 20,
+        "server": 126,
+        "sql": 25,
+        "typescript": 1,
+        "unicode": 3,
+        "utf-8": 6,
+        "অ্যালগরিদম": 28,
+        "কোড": 464,
+        "ডাটাবেস": 55,
+        "নেটওয়ার্ক": 315,
+        "প্রোগ্রাম": 498,
+        "সার্ভার": 39
+      },
+      "code_syntax_proxy_note": "Regex surface indicator only; source-domain code count is reported separately."
+    },
+    "validation": {
+      "totals": {
+        "rows": 6454,
+        "chars": 5321553,
+        "utf8_bytes": 9312896,
+        "bengali_script_chars": 1972867,
+        "latin_ascii_letters": 2240172,
+        "bengali_mark_codepoints": 738778,
+        "rows_with_bengali_marks": 3049,
+        "bengali_conjunct_marker_count": 162917,
+        "rows_with_conjunct_marker": 3049,
+        "non_nfc_rows": 356,
+        "mixed_script_rows": 306,
+        "latin_only_declared_bn_rows": 0,
+        "latin_only_und_rows": 2,
+        "code_syntax_proxy_rows": 113,
+        "technical_keyword_proxy_rows": 853
+      },
+      "language_rows": {
+        "bn": 3048,
+        "en": 3404,
+        "und": 2
+      },
+      "script_rows": {
+        "bengali_only": 2743,
+        "latin_only": 3405,
+        "mixed_bengali_latin": 306
+      },
+      "language_by_script_rows": {
+        "bn": {
+          "bengali_only": 2743,
+          "mixed_bengali_latin": 305
+        },
+        "en": {
+          "latin_only": 3403,
+          "mixed_bengali_latin": 1
+        },
+        "und": {
+          "latin_only": 2
+        }
+      },
+      "source_rows": {
+        "aya": 285,
+        "banglaquad": 1627,
+        "bquad": 1128,
+        "dolly": 1506,
+        "gsm8k": 755,
+        "mbpp": 46,
+        "oasst2": 517,
+        "tydiqa": 588,
+        "user": 2
+      },
+      "domain_row_memberships_by_source_label": {
+        "bengali": 4147,
+        "code": 46,
+        "english": 3699,
+        "general_knowledge": 5653,
+        "math": 755
+      },
+      "source_profile": {
+        "aya": {
+          "chars": 152626,
+          "domain:bengali": 285,
+          "domain:english": 285,
+          "domain:general_knowledge": 285,
+          "rows": 285
+        },
+        "banglaquad": {
+          "chars": 1308231,
+          "domain:bengali": 1627,
+          "domain:general_knowledge": 1627,
+          "rows": 1627
+        },
+        "bquad": {
+          "chars": 866389,
+          "domain:bengali": 1128,
+          "domain:general_knowledge": 1128,
+          "rows": 1128
+        },
+        "dolly": {
+          "chars": 1198596,
+          "domain:english": 1506,
+          "domain:general_knowledge": 1506,
+          "rows": 1506
+        },
+        "gsm8k": {
+          "chars": 392350,
+          "domain:english": 755,
+          "domain:math": 755,
+          "rows": 755
+        },
+        "mbpp": {
+          "chars": 12247,
+          "domain:code": 46,
+          "domain:english": 46,
+          "rows": 46
+        },
+        "oasst2": {
+          "chars": 985245,
+          "domain:bengali": 517,
+          "domain:english": 517,
+          "domain:general_knowledge": 517,
+          "rows": 517
+        },
+        "tydiqa": {
+          "chars": 405759,
+          "domain:bengali": 588,
+          "domain:english": 588,
+          "domain:general_knowledge": 588,
+          "rows": 588
+        },
+        "user": {
+          "chars": 110,
+          "domain:bengali": 2,
+          "domain:english": 2,
+          "domain:general_knowledge": 2,
+          "rows": 2
+        }
+      },
+      "spelling_pair_surface_counts": {
+        "হয়েছে|হয়েছে": {
+          "left_tokens": 750,
+          "right_tokens": 5,
+          "rows_with_either": 540
+        },
+        "কি|কী": {
+          "left_tokens": 668,
+          "right_tokens": 413,
+          "rows_with_either": 966
+        },
+        "করেছে|করছে": {
+          "left_tokens": 369,
+          "right_tokens": 82,
+          "rows_with_either": 340
+        },
+        "বাংলা|বাঙলা": {
+          "left_tokens": 370,
+          "right_tokens": 1,
+          "rows_with_either": 128
+        }
+      },
+      "technical_keyword_proxy_rows_by_term": {
+        "algorithm": 26,
+        "api": 146,
+        "class": 181,
+        "database": 16,
+        "function": 99,
+        "gpu": 3,
+        "http": 34,
+        "javascript": 6,
+        "json": 2,
+        "model": 74,
+        "network": 34,
+        "python": 43,
+        "regex": 2,
+        "server": 17,
+        "sql": 4,
+        "অ্যালগরিদম": 2,
+        "কোড": 52,
+        "ডাটাবেস": 11,
+        "নেটওয়ার্ক": 26,
+        "প্রোগ্রাম": 69,
+        "সার্ভার": 6
+      },
+      "code_syntax_proxy_note": "Regex surface indicator only; source-domain code count is reported separately."
+    },
+    "test": {
+      "totals": {
+        "rows": 6190,
+        "chars": 4568640,
+        "utf8_bytes": 9492018,
+        "bengali_script_chars": 2433761,
+        "latin_ascii_letters": 1134726,
+        "bengali_mark_codepoints": 914530,
+        "rows_with_bengali_marks": 3610,
+        "bengali_conjunct_marker_count": 194323,
+        "rows_with_conjunct_marker": 3610,
+        "non_nfc_rows": 562,
+        "mixed_script_rows": 102,
+        "latin_only_declared_bn_rows": 1,
+        "latin_only_und_rows": 0,
+        "code_syntax_proxy_rows": 533,
+        "technical_keyword_proxy_rows": 856
+      },
+      "language_rows": {
+        "bn": 3611,
+        "en": 2579
+      },
+      "script_rows": {
+        "bengali_only": 3508,
+        "latin_only": 2580,
+        "mixed_bengali_latin": 102
+      },
+      "language_by_script_rows": {
+        "bn": {
+          "bengali_only": 3508,
+          "latin_only": 1,
+          "mixed_bengali_latin": 102
+        },
+        "en": {
+          "latin_only": 2579
+        }
+      },
+      "source_rows": {
+        "aya": 117,
+        "banglaquad": 2952,
+        "bquad": 515,
+        "gsm8k": 1319,
+        "mbpp": 500,
+        "oasst2": 234,
+        "tydiqa": 553
+      },
+      "domain_row_memberships_by_source_label": {
+        "bengali": 4371,
+        "code": 500,
+        "english": 2723,
+        "general_knowledge": 4371,
+        "math": 1319
+      },
+      "source_profile": {
+        "aya": {
+          "chars": 54754,
+          "domain:bengali": 117,
+          "domain:english": 117,
+          "domain:general_knowledge": 117,
+          "rows": 117
+        },
+        "banglaquad": {
+          "chars": 2447930,
+          "domain:bengali": 2952,
+          "domain:general_knowledge": 2952,
+          "rows": 2952
+        },
+        "bquad": {
+          "chars": 395270,
+          "domain:bengali": 515,
+          "domain:general_knowledge": 515,
+          "rows": 515
+        },
+        "gsm8k": {
+          "chars": 704019,
+          "domain:english": 1319,
+          "domain:math": 1319,
+          "rows": 1319
+        },
+        "mbpp": {
+          "chars": 131219,
+          "domain:code": 500,
+          "domain:english": 500,
+          "rows": 500
+        },
+        "oasst2": {
+          "chars": 438990,
+          "domain:bengali": 234,
+          "domain:english": 234,
+          "domain:general_knowledge": 234,
+          "rows": 234
+        },
+        "tydiqa": {
+          "chars": 396458,
+          "domain:bengali": 553,
+          "domain:english": 553,
+          "domain:general_knowledge": 553,
+          "rows": 553
+        }
+      },
+      "spelling_pair_surface_counts": {
+        "হয়েছে|হয়েছে": {
+          "left_tokens": 1276,
+          "right_tokens": 20,
+          "rows_with_either": 778
+        },
+        "কি|কী": {
+          "left_tokens": 1125,
+          "right_tokens": 306,
+          "rows_with_either": 1275
+        },
+        "করেছে|করছে": {
+          "left_tokens": 442,
+          "right_tokens": 107,
+          "rows_with_either": 451
+        },
+        "বাংলা|বাঙলা": {
+          "left_tokens": 859,
+          "right_tokens": 0,
+          "rows_with_either": 423
+        }
+      },
+      "technical_keyword_proxy_rows_by_term": {
+        "algorithm": 11,
+        "api": 79,
+        "class": 82,
+        "database": 3,
+        "function": 356,
+        "http": 12,
+        "javascript": 3,
+        "json": 1,
+        "model": 21,
+        "network": 17,
+        "python": 170,
+        "regex": 14,
+        "server": 6,
+        "utf-8": 1,
+        "কোড": 19,
+        "ডাটাবেস": 1,
+        "নেটওয়ার্ক": 21,
+        "প্রোগ্রাম": 36,
+        "সার্ভার": 3
+      },
+      "code_syntax_proxy_note": "Regex surface indicator only; source-domain code count is reported separately."
+    }
+  },
+  "owner_csv": {
+    "path": "data/my_examples.csv",
+    "bytes": 8650,
+    "sha256": "3e1d46ec140520508b6c309cad2bfaf593ed2b26eda3222559b60b1cdb8baa45",
+    "totals": {
+      "rows": 40,
+      "chars": 5293,
+      "utf8_bytes": 8477,
+      "bengali_script_chars": 1560,
+      "latin_ascii_letters": 2472,
+      "bengali_mark_codepoints": 573,
+      "rows_with_bengali_marks": 16,
+      "bengali_conjunct_marker_count": 80,
+      "rows_with_conjunct_marker": 14,
+      "non_nfc_rows": 0,
+      "mixed_script_rows": 4,
+      "latin_only_declared_bn_rows": 0,
+      "latin_only_und_rows": 23,
+      "code_syntax_proxy_rows": 1,
+      "technical_keyword_proxy_rows": 6
+    },
+    "language_rows": {
+      "und": 40
+    },
+    "script_rows": {
+      "bengali_only": 13,
+      "latin_only": 23,
+      "mixed_bengali_latin": 4
+    },
+    "language_by_script_rows": {
+      "und": {
+        "bengali_only": 13,
+        "latin_only": 23,
+        "mixed_bengali_latin": 4
+      }
+    },
+    "source_rows": {
+      "user": 40
+    },
+    "domain_row_memberships_by_source_label": {
+      "bengali": 40,
+      "english": 40,
+      "general_knowledge": 40
+    },
+    "source_profile": {
+      "user": {
+        "chars": 5293,
+        "domain:bengali": 40,
+        "domain:english": 40,
+        "domain:general_knowledge": 40,
+        "rows": 40
+      }
+    },
+    "spelling_pair_surface_counts": {
+      "হয়েছে|হয়েছে": {
+        "left_tokens": 0,
+        "right_tokens": 0,
+        "rows_with_either": 0
+      },
+      "কি|কী": {
+        "left_tokens": 1,
+        "right_tokens": 4,
+        "rows_with_either": 5
+      },
+      "করেছে|করছে": {
+        "left_tokens": 0,
+        "right_tokens": 0,
+        "rows_with_either": 0
+      },
+      "বাংলা|বাঙলা": {
+        "left_tokens": 0,
+        "right_tokens": 0,
+        "rows_with_either": 0
+      }
+    },
+    "technical_keyword_proxy_rows_by_term": {
+      "python": 3,
+      "কোড": 3
+    },
+    "code_syntax_proxy_note": "Regex surface indicator only; source-domain code count is reported separately."
+  },
+  "domain_semantics": "Counts are row memberships by each inventory source domain; one row can belong to more than one domain. These are source labels, not topic classification.",
+  "profile_limits": [
+    "Banglish cannot be cleanly separated from English in lang=und owner CSV or from English/code words inside mixed-script rows.",
+    "Technical keyword and code syntax counts are surface proxies, not validated semantic or code-quality labels.",
+    "Spelling variation covers four preselected Bengali token pairs only.",
+    "No dialect/region labels are present; regional coverage is unmeasured.",
+    "Inventory records legal review as not done and passage-rights/consent/PII caveats for several sources; this profile does not resolve them."
+  ],
+  "lawful_scope": {
+    "inventory_legal_review": "not_done",
+    "included_source_ids": [
+      "aya",
+      "banglaquad",
+      "bquad",
+      "dolly",
+      "gsm8k",
+      "mbpp",
+      "oasst2",
+      "tydiqa",
+      "user"
+    ],
+    "excluded_sources_added": false,
+    "new_downloads": 0,
+    "inference_calls": 0,
+    "hosted_ai_api_calls": 0
+  },
+  "resource_record": {
+    "elapsed_seconds": 28.053394699998535,
+    "paid_cost": 0,
+    "new_dependencies": 0
+  }
+}

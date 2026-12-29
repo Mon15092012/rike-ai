@@ -35,6 +35,8 @@ export function mapPreferenceRow(row: Record<string, unknown> | null): Settings 
     userName: row.user_name,
     responseStyle: row.response_style,
     modelSlug: row.model_slug,
+    reduceMotion: row.reduce_motion,
+    highContrast: row.high_contrast,
   });
 }
 

@@ -123,7 +123,11 @@ export function createOllamaModelAdapter(options: OllamaModelAdapterOptions = {}
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             model,
-            messages: request.messages,
+            messages: request.messages.map((message) => ({
+              role: message.role,
+              content: message.content,
+              ...(message.images?.length ? { images: message.images } : {}),
+            })),
             stream: true,
             keep_alive: "30m",
             options: { num_ctx: request.contextWindowTokens ?? contextWindowTokens },

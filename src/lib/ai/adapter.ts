@@ -1,6 +1,7 @@
 export interface ModelMessage {
   role: string;
   content: string;
+  images?: string[];
 }
 
 export interface ModelMetadata {

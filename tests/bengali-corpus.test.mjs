@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
 import test from "node:test";
+import { validateBengaliCorpus } from "../scripts/check-bengali-corpus.mjs";
 
 const report = JSON.parse(readFileSync("data/bengali_corpus_assessment.json", "utf8"));
 const doc = readFileSync("docs/BENGALI_CORPUS_ASSESSMENT.md", "utf8");
@@ -48,10 +48,8 @@ test("published bn counts match local train files when those files exist", () =>
   assert.equal(report.axes.domain_diversity.train_bn_domain_counts.reading_qa, 26777);
 });
 
-test("bengali corpus check script exits 0", () => {
-  const result = spawnSync(process.execPath, ["scripts/check-bengali-corpus.mjs"], {
-    encoding: "utf8",
-  });
-  assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /Bengali corpus check passed/);
+test("Bengali corpus checker validates report against local corpus counts", () => {
+  const result = validateBengaliCorpus();
+  assert.deepEqual(result.failures, []);
+  assert.match(result.message, /Bengali corpus check passed/);
 });

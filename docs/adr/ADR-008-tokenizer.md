@@ -47,7 +47,7 @@ Use option A.
 - Label: `retain_qwen_tokenizer_for_adaptation`.
 - Keep the vendored Qwen2.5 tokenizer on the live chat path.
 - Keep experimental tokenizers as research artifacts under
-  `training/tokenizer/experimental/v0.1.0/`.
+  `training/tokenizer/experimental/v0.1.0/`, `v0.2.0/`, and `v0.3.0/`.
 - Do not load experimental tokenizers in chat.
 - Do not create separate Bengali and English tokenizers.
 - If a later from-scratch path is approved, `hf_byte_bpe_16000` is the
@@ -87,3 +87,6 @@ Use option A.
 ## Related requirements
 
 `FR-01`, `NFR-15`. Prompt 15, Prompt 16, Prompt 32, TK-01–TK-18, Prompt 90.
+The later TK-11–TK-18 evidence and scoped compatibility addendum are in
+`docs/adr/ADR-009-tokenizer-architecture.md`. Prompt 90 re-verification is
+still pending.

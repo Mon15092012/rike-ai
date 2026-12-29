@@ -43,6 +43,8 @@ export async function PUT(request: Request) {
       user_name: settings.userName,
       response_style: settings.responseStyle,
       model_slug: settings.modelSlug,
+      reduce_motion: settings.reduceMotion,
+      high_contrast: settings.highContrast,
       updated_at: now,
     });
     if (memoryTableMissing(error)) return statusError(requestId, 503, MISSING_MESSAGE);
