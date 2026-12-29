@@ -101,10 +101,14 @@ export function validateBengaliCorpus(root = process.cwd()) {
   if (!doc.includes("model-written"))
     fail("assessment doc does not forbid model-written gap filling");
 
-  if (existsSync(trainPath) && existsSync(valPath) && existsSync(csvPath)) {
+  if (!existsSync(csvPath)) fail("owner CSV input is absent");
+  else if (countCsvRows(csvPath) !== report.user_csv.rows) fail("recomputed csv row count changed");
+
+  // Train and validation JSONL are gitignored local artifacts. CI checks the
+  // committed assessment; recount only when those files are present.
+  if (existsSync(trainPath) && existsSync(valPath)) {
     const train = countJsonl(trainPath);
     const validation = countJsonl(valPath);
-    const csvRows = countCsvRows(csvPath);
     if (train.rows !== report.train.rows)
       fail("recomputed train row count differs from assessment");
     if (train.langCounts.get("bn") !== report.train.bn_rows)
@@ -113,9 +117,6 @@ export function validateBengaliCorpus(root = process.cwd()) {
       fail("recomputed validation row count differs from assessment");
     if (validation.langCounts.get("bn") !== report.validation.bn_rows)
       fail("recomputed validation bn_rows changed");
-    if (csvRows !== report.user_csv.rows) fail("recomputed csv row count changed");
-  } else {
-    fail("train, validation, or owner CSV input is absent");
   }
 
   return {
