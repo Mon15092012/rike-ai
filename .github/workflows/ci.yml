@@ -139,3 +139,5 @@ jobs:
           name: rike-ai-next-build
           path: .next
           if-no-files-found: error
+          # upload-artifact v4.4+ skips dot-directories unless this is set.
+          include-hidden-files: true
