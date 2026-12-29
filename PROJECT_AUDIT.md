@@ -12,17 +12,17 @@ This audit is based on source inspection, project configuration, migrations, and
 
 ## Languages, frameworks, and tools
 
-| Area | Observed technologies |
-| --- | --- |
-| Web UI and server | TypeScript, React 19, Next.js 16 App Router and Route Handlers |
-| Styling | Tailwind CSS 4, project CSS variables and styles |
-| Database/auth client | Supabase JS and Supabase SSR packages; PostgreSQL schema and migrations |
-| Markdown and code display | `react-markdown`, `remark-gfm`, `rehype-highlight`, `highlight.js` |
-| Other runtime packages | `@huggingface/tokenizers`, `clsx`, `lucide-react` |
-| Development/build | Node.js/npm, TypeScript, ESLint, Prettier, Next.js build tooling |
+| Area                           | Observed technologies                                                                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Web UI and server              | TypeScript, React 19, Next.js 16 App Router and Route Handlers                                                                          |
+| Styling                        | Tailwind CSS 4, project CSS variables and styles                                                                                        |
+| Database/auth client           | Supabase JS and Supabase SSR packages; PostgreSQL schema and migrations                                                                 |
+| Markdown and code display      | `react-markdown`, `remark-gfm`, `rehype-highlight`, `highlight.js`                                                                      |
+| Other runtime packages         | `@huggingface/tokenizers`, `clsx`, `lucide-react`                                                                                       |
+| Development/build              | Node.js/npm, TypeScript, ESLint, Prettier, Next.js build tooling                                                                        |
 | Offline data and model tooling | Python, JSON/JSONL, CSV, notebooks; selected scripts use PyMuPDF/PyArrow and the attachment requirements include `pypdf` and `openpyxl` |
-| Local search service | SearXNG, configured through Docker Compose |
-| Tests/checks | Node.js test scripts, Python `unittest`, SQL tests, and repository-specific check scripts |
+| Local search service           | SearXNG, configured through Docker Compose                                                                                              |
+| Tests/checks                   | Node.js test scripts, Python `unittest`, SQL tests, and repository-specific check scripts                                               |
 
 The authoritative JavaScript dependency declarations are in `package.json` and `package-lock.json`. Python dependencies are not consolidated into one complete lockfile: the repository has a small attachment requirements file and training notebooks/scripts with their own dependency assumptions.
 
@@ -79,17 +79,17 @@ Feature presence in source does not prove production availability, correct exter
 
 Route handlers are under `src/app/api/`. The repository includes:
 
-| Route family | Purpose from source structure and documentation |
-| --- | --- |
-| `/api/chat/stream` | Authenticated streaming chat path to the configured local model runtime |
-| `/api/v1/tenants/current`, `/api/v1/conversations/**` | Tenant resolution and conversation/message persistence and management |
-| `/api/attachments/**` | Attachment upload, metadata/content access, and deletion |
-| `/api/memory/**`, `/api/settings` | Memory and settings-related endpoints |
-| `/api/bootstrap`, `/api/public-control` | Client bootstrap and public application-control state |
-| `/api/health`, `/api/ready` | Health/readiness endpoints |
-| `/api/admin/**` | Admin overview and user/model/plan/control/telemetry operations |
-| `/api/account/delete` | Account deletion flow |
-| `/api/transcribe` | Transcription endpoint; availability is conditional and should not be assumed from route presence |
+| Route family                                          | Purpose from source structure and documentation                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `/api/chat/stream`                                    | Authenticated streaming chat path to the configured local model runtime                           |
+| `/api/v1/tenants/current`, `/api/v1/conversations/**` | Tenant resolution and conversation/message persistence and management                             |
+| `/api/attachments/**`                                 | Attachment upload, metadata/content access, and deletion                                          |
+| `/api/memory/**`, `/api/settings`                     | Memory and settings-related endpoints                                                             |
+| `/api/bootstrap`, `/api/public-control`               | Client bootstrap and public application-control state                                             |
+| `/api/health`, `/api/ready`                           | Health/readiness endpoints                                                                        |
+| `/api/admin/**`                                       | Admin overview and user/model/plan/control/telemetry operations                                   |
+| `/api/account/delete`                                 | Account deletion flow                                                                             |
+| `/api/transcribe`                                     | Transcription endpoint; availability is conditional and should not be assumed from route presence |
 
 Supabase is the auth/database integration. Ollama is the local inference integration. SearXNG is an optional local search integration. No production dependency on a hosted AI inference provider is declared in the reviewed app dependencies or environment template. The current model choice and hard local-runtime policy are described in `src/lib/ai/` and `docs/MODEL_ADAPTER.md` / `docs/MODEL.md`.
 

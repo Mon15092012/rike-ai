@@ -154,7 +154,9 @@ export async function POST(request: Request) {
         : "en";
     let webSearchOutcome: WebSearchOutcome | null = null;
     if (webSearchRequested && !webSearchSkippedForAttachment && latestUserTurn?.content.trim()) {
-      webSearchOutcome = await searchWeb(latestUserTurn.content, { language: inferredSearchLanguage });
+      webSearchOutcome = await searchWeb(latestUserTurn.content, {
+        language: inferredSearchLanguage,
+      });
     }
     const hasImages = history.some((turn) => turn.images?.length);
     const model = await gateway.resolveModel(hasImages ? "rike-vision" : input.model);
