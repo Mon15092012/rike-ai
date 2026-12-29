@@ -1,0 +1,3 @@
+# Checksummed tokenizer artifacts must keep LF so Windows and Linux hashes match.
+*.vocab text eol=lf
+training/tokenizer/experimental/**/*.json text eol=lf

@@ -1863,8 +1863,8 @@
           "bytes": 334382
         },
         "sentencepiece_unigram_16000.vocab": {
-          "sha256": "df5f142e021e0c1d2c62411b93676252cc53f1e1aa58d26a40c834ca675ca266",
-          "bytes": 364412
+          "sha256": "f09206b8b76d8fa676d3830a66bca75d3b98e3b5538c4fddd9f35a165ac0e095",
+          "bytes": 348412
         }
       }
     }
